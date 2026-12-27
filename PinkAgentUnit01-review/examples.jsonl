@@ -1,0 +1,8 @@
+{"id":"a","task":"chat","lane":0,"text":"露点とは？"}
+{"id":"b","task":"chat","lane":1,"lang":"en","text":"evidence: Why does the moon shine?"}
+{"id":"c","task":"chat","lane":1,"lang":"en","text":"evidence: yes"}
+{"id":"d","task":"science","text":"質量 8 kg、加速度 3 m/s² のときの力は？"}
+{"id":"e","task":"advanced","topic":"stress","input":{"force":12,"area":3}}
+{"id":"f","task":"math","text":"二点五kg+500g"}
+{"id":"g","task":"define","text":"露点とは？"}
+{"id":"h","task":"math","text":"1/0"}
