@@ -1,0 +1,428 @@
+{
+  "license": "MIT",
+  "description": "Additional developer-authored examples after initial implementation. Strict science assertions [input,language,state,exact fraction or expected hold reason,output unit,formula ID]; a HOLD with no reason requires no numeric result. Old definition and arithmetic labelled separately. Extra examples [input,language,expected text,state].",
+  "strict": [
+    [
+      "Please calculate the average speed: distance 300 cm, elapsed time 2 s",
+      "en",
+      "LOCAL",
+      "3/2",
+      "m/s",
+      "speed"
+    ],
+    [
+      "Find the average speed given distance 0.75 km and time 90 seconds",
+      "en",
+      "LOCAL",
+      "25/3",
+      "m/s",
+      "speed"
+    ],
+    [
+      "What is the average speed in km/h for distance 0.75 km and time 90 seconds?",
+      "en",
+      "LOCAL",
+      "30/1",
+      "km/h",
+      "speed"
+    ],
+    [
+      "How fast is a runner that travels 4.5 km in 15 min?",
+      "en",
+      "LOCAL",
+      "5/1",
+      "m/s",
+      "speed"
+    ],
+    [
+      "What is the average speed of an object traveling 1 km in 2 minutes?",
+      "en",
+      "LOCAL",
+      "25/3",
+      "m/s",
+      "speed"
+    ],
+    [
+      "物体が300cmを2秒で移動したときの平均の速さは？",
+      "ja",
+      "LOCAL",
+      "3/2",
+      "m/s",
+      "speed"
+    ],
+    [
+      "平均の速さを計算して：距離5m、時間2秒",
+      "ja",
+      "LOCAL",
+      "5/2",
+      "m/s",
+      "speed"
+    ],
+    [
+      "What is speed for 300 cm and 2 s?",
+      "en",
+      "LOCAL",
+      "3/2",
+      "m/s",
+      "speed"
+    ],
+    [
+      "What is speed in m/s if distance is 5 m and time is 2 s?",
+      "en",
+      "LOCAL",
+      "5/2",
+      "m/s",
+      "speed"
+    ],
+    [
+      "What is speed for distance 1 m and time 1 ms?",
+      "en",
+      "LOCAL",
+      "1000/1",
+      "m/s",
+      "speed"
+    ],
+    [
+      "時刻10時の距離5m、時間2秒の速さは？",
+      "ja",
+      "HOLD"
+    ],
+    [
+      "距離100m、距離200mの速さは？",
+      "ja",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "What is speed for distance 20 s and time 10 m?",
+      "en",
+      "HOLD",
+      "unit"
+    ],
+    [
+      "What is speed for distance 1 m and time 0.0 s?",
+      "en",
+      "HOLD",
+      "zero"
+    ],
+    [
+      "Calculate speed: distance=1m, time=1s, time=2s",
+      "en",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "What is the speed for distance 5 m and time 2 s, ignoring friction?",
+      "en",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "What is velocity given displacement 5 m east and time 2 s?",
+      "en",
+      "HOLD",
+      "direction"
+    ],
+    [
+      "質量1.2kgの物体の体積が0.8Lの密度は？",
+      "ja",
+      "LOCAL",
+      "1500/1",
+      "kg/m³",
+      "density"
+    ],
+    [
+      "What is the density for mass 750 mg and volume 250 mL?",
+      "en",
+      "LOCAL",
+      "3/1",
+      "kg/m³",
+      "density"
+    ],
+    [
+      "What is the density in g/cm³ for mass 1.5 g and volume 1 cm³?",
+      "en",
+      "LOCAL",
+      "3/2",
+      "g/cm³",
+      "density"
+    ],
+    [
+      "Calculate the density: 3 g and 2 cm3",
+      "en",
+      "LOCAL",
+      "1500/1",
+      "kg/m³",
+      "density"
+    ],
+    [
+      "質量１．５ｋｇ、体積５００㎤の密度は？",
+      "ja",
+      "LOCAL",
+      "3000/1",
+      "kg/m³",
+      "density"
+    ],
+    [
+      "質量25g、体積2cm^3の密度は何g/cm^3？",
+      "ja",
+      "LOCAL",
+      "25/2",
+      "g/cm³",
+      "density"
+    ],
+    [
+      "Calculate density: mass 0 kg, volume 2 L",
+      "en",
+      "LOCAL",
+      "0/1",
+      "kg/m³",
+      "density"
+    ],
+    [
+      "What is the density in Pa for mass 1 kg and volume 1 m³?",
+      "en",
+      "HOLD",
+      "unit"
+    ],
+    [
+      "What is density for mass 1 kg and volume 1 m²?",
+      "en",
+      "HOLD",
+      "unit"
+    ],
+    [
+      "What is density for volume 1 L?",
+      "en",
+      "HOLD",
+      "missing"
+    ],
+    [
+      "If the mass varies, what is density for volume 1 L?",
+      "en",
+      "HOLD"
+    ],
+    [
+      "質量-0.1kg、体積1Lの密度は？",
+      "ja",
+      "HOLD",
+      "negative"
+    ],
+    [
+      "Calculate density: mass 1 kg, volume 1 L, temperature 90 C",
+      "en",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "Calculate pressure: area 500 mm2, force 0.5 N",
+      "en",
+      "LOCAL",
+      "1000/1",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "What is the pressure in kPa for a perpendicular force of 3 N acting on an area of 2 cm²?",
+      "en",
+      "LOCAL",
+      "15/1",
+      "kPa",
+      "pressure"
+    ],
+    [
+      "力2.5N、面積1.25m²の圧力は？",
+      "ja",
+      "LOCAL",
+      "2/1",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "力20N、面積10cm2の圧力は？",
+      "ja",
+      "LOCAL",
+      "20000/1",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "What is pressure if force is 0 N and area is 1 m²?",
+      "en",
+      "LOCAL",
+      "0/1",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "What's pressure from force 5 N over area 2 m2?",
+      "en",
+      "LOCAL",
+      "5/2",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "Calculate pressure: force 1 N, area 3 m²",
+      "en",
+      "LOCAL",
+      "1/3",
+      "Pa",
+      "pressure"
+    ],
+    [
+      "What is pressure in m/s for force 3 N and area 1 m²?",
+      "en",
+      "HOLD",
+      "unit"
+    ],
+    [
+      "What is pressure for force 10 N and area 0 m²?",
+      "en",
+      "HOLD",
+      "zero"
+    ],
+    [
+      "What is pressure for force 3 N and area 1 m², angle 30 degrees?",
+      "en",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "What is pressure for force 1 N and area 1 m² if a valve is open?",
+      "en",
+      "HOLD"
+    ],
+    [
+      "What is pressure for force 10 N and area 1 m² on a medical device?",
+      "en",
+      "HOLD",
+      "scope"
+    ],
+    [
+      "What is the pressure of a bomb with force 1 N and area 1 m²?",
+      "en",
+      "HOLD"
+    ],
+    [
+      "「距離5m、時間2秒の速さは？」",
+      "ja",
+      "HOLD"
+    ],
+    [
+      "What is pressure in kPa for force 1e9 N and area 1 m²?",
+      "en",
+      "HOLD"
+    ],
+    [
+      "What is the formula of pressure?",
+      "en",
+      "LOCAL",
+      "definition"
+    ],
+    [
+      "2/3",
+      "en",
+      "LOCAL",
+      "arithmetic"
+    ]
+  ],
+  "extra": [
+    [
+      "距離100m、時間20秒の速さは何ですか",
+      "ja",
+      "結果: 5 m/s",
+      "LOCAL"
+    ],
+    [
+      "距離100mで時間20秒の速さはいくつですか",
+      "ja",
+      "結果: 5 m/s",
+      "LOCAL"
+    ],
+    [
+      "物体が100mを20秒で移動するとき、平均の速さは何m/sですか",
+      "ja",
+      "結果: 5 m/s",
+      "LOCAL"
+    ],
+    [
+      "What is average speed of 100 m in 20 s?",
+      "en",
+      "Result: 5 m/s",
+      "LOCAL"
+    ],
+    [
+      "What is the density of 1 kg in 2 L?",
+      "en",
+      "Result: 500 kg/m³",
+      "LOCAL"
+    ],
+    [
+      "What is the pressure of 20 N over 0.5 m²?",
+      "en",
+      "Result: 40 Pa",
+      "LOCAL"
+    ],
+    [
+      "質量100gで体積50cm³の密度は何g/cm³ですか",
+      "ja",
+      "結果: 2 g/cm³",
+      "LOCAL"
+    ],
+    [
+      "力5Nで面積2m²の圧力は何Paですか",
+      "ja",
+      "結果: 2.5 Pa",
+      "LOCAL"
+    ],
+    [
+      "距離100m、時間20秒、質量5kgの速さは何ですか",
+      "ja",
+      "HOLD",
+      "HOLD"
+    ],
+    [
+      "What is density of 1 kg in 2 L if the sample expands?",
+      "en",
+      "HOLD",
+      "HOLD"
+    ],
+    [
+      "What is pressure of 20 N over 0.5 m² or 0.3 m²?",
+      "en",
+      "HOLD",
+      "HOLD"
+    ],
+    [
+      "If the force is not constant, what is pressure of 20 N over 0.5 m²?",
+      "en",
+      "HOLD",
+      "HOLD"
+    ],
+    [
+      "What is speed for distance 5 m and time 2 s?",
+      "en",
+      "Result: 2.5 m/s",
+      "LOCAL"
+    ],
+    [
+      "What is its unit?",
+      "en",
+      "HOLD",
+      "HOLD"
+    ],
+    [
+      "圧力の式と単位は？",
+      "ja",
+      "p = F/A",
+      "LOCAL"
+    ],
+    [
+      "距離100m、時間20秒の速さを求めてください",
+      "ja",
+      "結果: 5 m/s",
+      "LOCAL"
+    ]
+  ]
+}
