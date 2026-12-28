@@ -1,0 +1,541 @@
+{
+  "description": "Frozen before 06 implementation; selected synthetic inputs and expected response substrings/states.",
+  "scenarios": [
+    [
+      [
+        "蒸発というのは何ですか",
+        "ja",
+        "液体の表面",
+        "LOCAL"
+      ],
+      [
+        "もう少し簡単に",
+        "ja",
+        "表面から気体",
+        "LOCAL"
+      ],
+      [
+        "具体的にはどんな例？",
+        "ja",
+        "濡れた布",
+        "LOCAL"
+      ],
+      [
+        "他にはどういう例がある？",
+        "ja",
+        "水たまり",
+        "LOCAL"
+      ],
+      [
+        "話は変わりますが、凝結とはどういう現象ですか",
+        "ja",
+        "気体が液体",
+        "LOCAL"
+      ],
+      [
+        "What does it mean?",
+        "en",
+        "gas to liquid",
+        "LOCAL"
+      ],
+      [
+        "And how does it happen?",
+        "en",
+        "supersaturated",
+        "LOCAL"
+      ],
+      [
+        "「他にはどういう例がある？」",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "その例は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "Could you tell me what acceleration is?",
+        "en",
+        "rate of change of velocity",
+        "LOCAL"
+      ],
+      [
+        "What are its unit and formula?",
+        "en",
+        "Average acceleration = Δv/Δt",
+        "LOCAL"
+      ],
+      [
+        "What is frequency and what is its unit?",
+        "en",
+        "Hz",
+        "LOCAL"
+      ],
+      [
+        "Could you tell me the formula for frequency?",
+        "en",
+        "f = 1/T",
+        "LOCAL"
+      ],
+      [
+        "周波数を説明してください",
+        "ja",
+        "繰り返される回数",
+        "LOCAL"
+      ],
+      [
+        "それの単位と公式は？",
+        "ja",
+        "f = 1/T",
+        "LOCAL"
+      ],
+      [
+        "話題を変えます。",
+        "ja",
+        "次は何",
+        "LOCAL"
+      ],
+      [
+        "What is its unit and formula?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "水の化学式と酸素の元素記号を教えてください",
+        "ja",
+        "酸素 · 記号: O",
+        "LOCAL"
+      ],
+      [
+        "圧力の式と単位は何ですか",
+        "ja",
+        "Pa = N/m²",
+        "LOCAL"
+      ],
+      [
+        "圧力と密度の単位と式を教えて",
+        "ja",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "その単位と公式は？",
+        "ja",
+        "どちら",
+        "HOLD"
+      ],
+      [
+        "密度",
+        "ja",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "その定義は？",
+        "ja",
+        "単位体積あたり",
+        "LOCAL"
+      ],
+      [
+        "炭素の記号と月の公式は？",
+        "ja",
+        "炭素",
+        "PARTIAL"
+      ],
+      [
+        "その単位と式は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What are the unit and formula for pressure?",
+        "en",
+        "p = F/A",
+        "LOCAL"
+      ],
+      [
+        "Tell me the formula of pressure and the unit of force.",
+        "en",
+        "newton",
+        "LOCAL"
+      ],
+      [
+        "What are the formula and unit of pressure and density?",
+        "en",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "And what are their units?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "What is its formula?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "the first one",
+        "en",
+        "p = F/A",
+        "LOCAL"
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "perpendicular force",
+        "LOCAL"
+      ],
+      [
+        "What is the formula of carbon and the unit of pressure?",
+        "en",
+        "pascal",
+        "PARTIAL"
+      ],
+      [
+        "What is its formula?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "Could you explain what a molecule means?",
+        "en",
+        "bonded atoms",
+        "LOCAL"
+      ],
+      [
+        "What does ion mean?",
+        "en",
+        "net electric charge",
+        "LOCAL"
+      ],
+      [
+        "電荷を持つ粒子の話じゃなくて、原子とは何ですか",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is it?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Can you explain the meaning of atom?",
+        "en",
+        "nucleus",
+        "LOCAL"
+      ],
+      [
+        "Could you give me an example of it?",
+        "en",
+        "Hydrogen and oxygen",
+        "LOCAL"
+      ],
+      [
+        "もう1つの例を教えてください",
+        "ja",
+        "炭素原子",
+        "LOCAL"
+      ],
+      [
+        "If the atom is charged, what does it mean?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Another example?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "Please explain what climate means.",
+        "en",
+        "long periods",
+        "LOCAL"
+      ],
+      [
+        "By the way, what is weather?",
+        "en",
+        "place and time",
+        "LOCAL"
+      ],
+      [
+        "How are weather and climate different?",
+        "en",
+        "long-term statistics",
+        "LOCAL"
+      ],
+      [
+        "Which one has a definition?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What does weather mean?",
+        "en",
+        "place and time",
+        "LOCAL"
+      ],
+      [
+        "By the way, what is its definition?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Tell me more.",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is the definition of climate and a blorple?",
+        "en",
+        "climate",
+        "PARTIAL"
+      ]
+    ],
+    [
+      [
+        "水の化学式とフロブルの単位は？",
+        "ja",
+        "H₂O",
+        "PARTIAL"
+      ],
+      [
+        "単位と式は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is the unit of mass and the formula of blorple?",
+        "en",
+        "kilogram",
+        "PARTIAL"
+      ],
+      [
+        "What is the unit of mass and the formula of force?",
+        "en",
+        "F = ma",
+        "LOCAL"
+      ],
+      [
+        "What is its unit and formula?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "force",
+        "en",
+        "F = ma",
+        "LOCAL"
+      ],
+      [
+        "What is the unit of force and the formula of moon?",
+        "en",
+        "newton",
+        "PARTIAL"
+      ],
+      [
+        "What are the units of force and density yesterday?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "Tell me what photosynthesis is.",
+        "en",
+        "chemical energy",
+        "LOCAL"
+      ],
+      [
+        "光合成とはどんなものですか",
+        "ja",
+        "化学エネルギー",
+        "LOCAL"
+      ],
+      [
+        "How does that work?",
+        "en",
+        "Light-absorbing pigments",
+        "LOCAL"
+      ],
+      [
+        "その具体例を挙げてください",
+        "ja",
+        "緑色植物",
+        "LOCAL"
+      ],
+      [
+        "別の話をします。 それの理由は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "圧力と密度の単位は？",
+        "ja",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "両方の公式は？",
+        "ja",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "じゃあ未登録概念の単位は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "その公式は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is the unit of acceleration and not the formula of speed?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "圧力の式と単位を実行してください",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is the definition of force if mass is constant?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "光と音の違いを消去してください",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "By the way, what is the unit of pressure?",
+        "en",
+        "pascal",
+        "LOCAL"
+      ],
+      [
+        "What about its formula and unit?",
+        "en",
+        "p = F/A",
+        "LOCAL"
+      ],
+      [
+        "What are its unit and formula or symbol?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is pressure and what is density?",
+        "en",
+        "unit volume",
+        "LOCAL"
+      ],
+      [
+        "Can you give the formulas for both?",
+        "en",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "And their units?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "Can you make one of those simpler?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "density",
+        "en",
+        "mass is in a given volume",
+        "LOCAL"
+      ],
+      [
+        "What is the formula and meaning of it?",
+        "en",
+        "mass per unit volume",
+        "LOCAL"
+      ],
+      [
+        "Change the subject: what does a triangle mean?",
+        "en",
+        "three sides",
+        "LOCAL"
+      ],
+      [
+        "What are its unit and formula?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What does it mean?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ]
+  ]
+}

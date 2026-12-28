@@ -1,0 +1,566 @@
+{
+  "license": "MIT",
+  "description": "Developer-authored additional cases after frozen set. Evidence tests are [input,lang,state,expected educational source IDs without education-demo/ prefix,optional text substring]. Clarification tests [input,lang,expected substring/state,expected state]. Semantic groups [input,lang,group]; expected projection and encoded structure identical within group, distinct across groups.",
+  "evidenceScenarios": [
+    [
+      [
+        "加速度の式及び単位は？",
+        "ja",
+        "LOCAL",
+        [
+          "acceleration/formula",
+          "acceleration/unit"
+        ]
+      ],
+      [
+        "And what are its formula and unit?",
+        "en",
+        "LOCAL",
+        [
+          "acceleration/formula",
+          "acceleration/unit"
+        ]
+      ],
+      [
+        "Could you tell me the meaning of acceleration?",
+        "en",
+        "LOCAL",
+        [
+          "acceleration/definition"
+        ]
+      ],
+      [
+        "その式と単位は？",
+        "ja",
+        "LOCAL",
+        [
+          "acceleration/formula",
+          "acceleration/unit"
+        ]
+      ],
+      [
+        "別の話をします。蒸発というのは何ですか",
+        "ja",
+        "LOCAL",
+        [
+          "evaporation/definition"
+        ]
+      ],
+      [
+        "And how does that work?",
+        "en",
+        "LOCAL",
+        [
+          "evaporation/why"
+        ]
+      ],
+      [
+        "What is its formula and unit?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "その例は",
+        "ja",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "Tell me the unit of force and the color of the moon.",
+        "en",
+        "PARTIAL",
+        [
+          "force/unit"
+        ]
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "水の化学式と月の色は？",
+        "ja",
+        "PARTIAL",
+        [
+          "water/formula"
+        ]
+      ],
+      [
+        "Tell me the formula of blorple and definition of triangle.",
+        "en",
+        "PARTIAL",
+        [
+          "triangle/definition"
+        ]
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Would you give me the units and formulas for mass and density?",
+        "en",
+        "PARTIAL",
+        [
+          "mass/unit",
+          "density/unit",
+          "density/formula"
+        ]
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "What is an atom and what is a molecule?",
+        "en",
+        "LOCAL",
+        [
+          "atom/definition",
+          "molecule/definition"
+        ]
+      ],
+      [
+        "What are their examples?",
+        "en",
+        "LOCAL",
+        [
+          "atom/example",
+          "molecule/example"
+        ]
+      ],
+      [
+        "その例と定義は？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "後者",
+        "ja",
+        "LOCAL",
+        [
+          "molecule/example",
+          "molecule/definition"
+        ]
+      ],
+      [
+        "別の例は？",
+        "ja",
+        "LOCAL",
+        [
+          "molecule/example/alternative"
+        ]
+      ],
+      [
+        "What is its formula and unit?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "圧力の定義と単位、密度の定義と単位は？",
+        "ja",
+        "LOCAL",
+        [
+          "pressure/definition",
+          "pressure/unit",
+          "density/definition",
+          "density/unit"
+        ]
+      ],
+      [
+        "両方の式は？",
+        "ja",
+        "LOCAL",
+        [
+          "pressure/formula",
+          "density/formula"
+        ]
+      ],
+      [
+        "Which one is it?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What are the units or formulas of mass?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the formula of force and what is its unit?",
+        "en",
+        "LOCAL",
+        [
+          "force/formula",
+          "force/unit"
+        ]
+      ],
+      [
+        "If force is constant, what is its unit?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is its formula?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "What is the formula of velocity?",
+        "en",
+        "LOCAL",
+        [
+          "speed/formula"
+        ],
+        "displacement"
+      ],
+      [
+        "速度の式は？",
+        "ja",
+        "LOCAL",
+        [
+          "speed/formula"
+        ],
+        "変位"
+      ],
+      [
+        "How are speed and velocity different?",
+        "en",
+        "LOCAL",
+        [
+          "speed/definition"
+        ],
+        "includes direction"
+      ],
+      [
+        "速さと速度の違いは？",
+        "ja",
+        "LOCAL",
+        [
+          "speed/definition"
+        ],
+        "向き"
+      ],
+      [
+        "What is the difference between weather and climate?",
+        "en",
+        "LOCAL",
+        [
+          "weather/definition",
+          "climate/definition",
+          "contrast/climate|weather"
+        ]
+      ],
+      [
+        "Compare climate and weather today.",
+        "en",
+        "PARTIAL",
+        [
+          "climate/definition"
+        ],
+        "weather today"
+      ],
+      [
+        "Tell me what weather is tomorrow.",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "What are the definitions of pressure and density?",
+        "en",
+        "LOCAL",
+        [
+          "pressure/definition",
+          "density/definition"
+        ]
+      ],
+      [
+        "What are its formula and unit?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "density",
+        "en",
+        "LOCAL",
+        [
+          "density/formula",
+          "density/unit"
+        ]
+      ],
+      [
+        "話題は変わりますが、単位は？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "Tell me what water means.",
+        "en",
+        "LOCAL",
+        [
+          "water/definition"
+        ]
+      ],
+      [
+        "What is water and what is its formula?",
+        "en",
+        "LOCAL",
+        [
+          "water/definition",
+          "water/formula"
+        ]
+      ],
+      [
+        "What is water and what is its private record?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "光合成とはどんな現象ですか",
+        "ja",
+        "LOCAL",
+        [
+          "photosynthesis/definition"
+        ]
+      ],
+      [
+        "しくみと具体例は？",
+        "ja",
+        "LOCAL",
+        [
+          "photosynthesis/why",
+          "photosynthesis/example"
+        ]
+      ],
+      [
+        "Could you give me an example of it?",
+        "en",
+        "LOCAL",
+        [
+          "photosynthesis/example"
+        ]
+      ],
+      [
+        "One more example",
+        "en",
+        "LOCAL",
+        [
+          "photosynthesis/example/alternative"
+        ]
+      ],
+      [
+        "No",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is its mechanism and example?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the meaning of ion and the mechanism of friction?",
+        "en",
+        "LOCAL",
+        [
+          "ion/definition",
+          "friction/why"
+        ]
+      ]
+    ],
+    [
+      [
+        "What is the unit of force and the formula of speed or density?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "圧力と密度の式と単位と記号は？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the formula of mass and what is the color of blorple?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the definition of sound and its unit?",
+        "en",
+        "PARTIAL",
+        [
+          "sound/definition"
+        ]
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the unit of mass and the unit of force?",
+        "en",
+        "LOCAL",
+        [
+          "mass/unit",
+          "force/unit"
+        ]
+      ],
+      [
+        "昨日のそれの単位は？",
+        "ja",
+        "HOLD",
+        []
+      ]
+    ]
+  ],
+  "clarificationScenarios": [
+    [
+      [
+        "圧力の単位と式は？",
+        "ja",
+        "p = F/A",
+        "LOCAL"
+      ],
+      [
+        "もっと簡単に",
+        "ja",
+        "どの属性",
+        "HOLD"
+      ],
+      [
+        "単位",
+        "ja",
+        "Pa = N/m²",
+        "LOCAL"
+      ],
+      [
+        "What are the unit and formula of density and pressure?",
+        "en",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "Make it simpler",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "density",
+        "en",
+        "Which property",
+        "HOLD"
+      ],
+      [
+        "formula",
+        "en",
+        "ρ = m/V",
+        "LOCAL"
+      ]
+    ]
+  ],
+  "semanticGroups": [
+    [
+      "What are the formula and unit of pressure?",
+      "en",
+      "A"
+    ],
+    [
+      "圧力の単位と公式は？",
+      "ja",
+      "A"
+    ],
+    [
+      "Could you give me the units and equations of pressure?",
+      "en",
+      "A"
+    ],
+    [
+      "What are the units and formulas for pressure and density?",
+      "en",
+      "B"
+    ],
+    [
+      "圧力と密度の公式と単位は？",
+      "ja",
+      "B"
+    ],
+    [
+      "密度と圧力の単位および式を教えてください",
+      "ja",
+      "B"
+    ],
+    [
+      "Tell me the formula of pressure and the unit of density",
+      "en",
+      "C"
+    ],
+    [
+      "圧力の式と密度の単位は？",
+      "ja",
+      "C"
+    ],
+    [
+      "密度の単位、圧力の公式を教えて",
+      "ja",
+      "C"
+    ],
+    [
+      "Tell me the unit of pressure and the formula of density",
+      "en",
+      "D"
+    ],
+    [
+      "圧力の単位と密度の公式は？",
+      "ja",
+      "D"
+    ],
+    [
+      "密度の式、圧力の単位を教えて",
+      "ja",
+      "D"
+    ]
+  ]
+}
