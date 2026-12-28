@@ -1,0 +1,593 @@
+{
+  "description": "Before Chat09 implementation. Synthetic non-numeric education dialogues; each series begins cleared. [input,lang,expected substring/state,expected state].",
+  "scenarios": [
+    [
+      [
+        "蒸発という言葉はどういう意味ですか",
+        "ja",
+        "液体の表面",
+        "LOCAL"
+      ],
+      [
+        "なるほど、どうしてそうなるの？",
+        "ja",
+        "液面付近",
+        "LOCAL"
+      ],
+      [
+        "もっとかみ砕いて",
+        "ja",
+        "表面の分子",
+        "LOCAL"
+      ],
+      [
+        "例えばどんなもの？",
+        "ja",
+        "濡れた布",
+        "LOCAL"
+      ],
+      [
+        "他には？",
+        "ja",
+        "水たまり",
+        "LOCAL"
+      ],
+      [
+        "ありがとう、他には？",
+        "ja",
+        "これ以上",
+        "HOLD"
+      ],
+      [
+        "そういえば、凝結って何を指すんですか",
+        "ja",
+        "気体が液体",
+        "LOCAL"
+      ],
+      [
+        "ところで、それの例は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "I'm curious what friction means.",
+        "en",
+        "opposes relative motion",
+        "LOCAL"
+      ],
+      [
+        "Thanks, why is that?",
+        "en",
+        "Microscopic",
+        "LOCAL"
+      ],
+      [
+        "Can you put that in simpler words?",
+        "en",
+        "surface texture",
+        "LOCAL"
+      ],
+      [
+        "Could you give a simple example?",
+        "en",
+        "box slowing",
+        "LOCAL"
+      ],
+      [
+        "What else?",
+        "en",
+        "shoes",
+        "LOCAL"
+      ],
+      [
+        "Another topic: what exactly is sound?",
+        "en",
+        "mechanical wave",
+        "LOCAL"
+      ],
+      [
+        "Can sound travel through a vacuum?",
+        "en",
+        "requires matter",
+        "LOCAL"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "原子と分子は同じですか",
+        "ja",
+        "原子が結合",
+        "LOCAL"
+      ],
+      [
+        "それぞれ具体例は？",
+        "ja",
+        "水分子",
+        "LOCAL"
+      ],
+      [
+        "前者の定義は？",
+        "ja",
+        "原子核",
+        "LOCAL"
+      ],
+      [
+        "後者の例は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "酸素の元素記号は？",
+        "ja",
+        "O",
+        "LOCAL"
+      ],
+      [
+        "炭素の場合は？",
+        "ja",
+        "炭素",
+        "LOCAL"
+      ],
+      [
+        "分子の場合は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "個人の記憶を調べて",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is the distinction between weather and climate?",
+        "en",
+        "long-term statistics",
+        "LOCAL"
+      ],
+      [
+        "What are examples of both?",
+        "en",
+        "long-term patterns",
+        "LOCAL"
+      ],
+      [
+        "The former's definition?",
+        "en",
+        "particular place and time",
+        "LOCAL"
+      ],
+      [
+        "How does weather differ from climate?",
+        "en",
+        "long-term statistics",
+        "LOCAL"
+      ],
+      [
+        "And the latter's definition?",
+        "en",
+        "long periods",
+        "LOCAL"
+      ],
+      [
+        "What is the difference between weather and climate tomorrow?",
+        "en",
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      [
+        "What would be an example?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "圧力の単位は？",
+        "ja",
+        "パスカル",
+        "LOCAL"
+      ],
+      [
+        "違います、密度のことです",
+        "ja",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "どうしてそうなるの？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "圧力の式は？",
+        "ja",
+        "F/A",
+        "LOCAL"
+      ],
+      [
+        "圧力ではなく密度のことです",
+        "ja",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "光ではなく音のことです",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "その式は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is the unit of force?",
+        "en",
+        "newton",
+        "LOCAL"
+      ],
+      [
+        "No, I meant mass.",
+        "en",
+        "kilogram",
+        "LOCAL"
+      ],
+      [
+        "And density?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "I meant pressure, not density.",
+        "en",
+        "pascal",
+        "LOCAL"
+      ],
+      [
+        "I meant light, not mass.",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Could you define mass for me?",
+        "en",
+        "inertia",
+        "LOCAL"
+      ],
+      [
+        "No, don't answer mass.",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "周波数と振動数は同じですか",
+        "ja",
+        "同じ学習項目",
+        "LOCAL"
+      ],
+      [
+        "速さと速度は同じですか",
+        "ja",
+        "向き",
+        "LOCAL"
+      ],
+      [
+        "光と音はどう違いますか",
+        "ja",
+        "真空",
+        "LOCAL"
+      ],
+      [
+        "両方の例は？",
+        "ja",
+        "太陽",
+        "LOCAL"
+      ],
+      [
+        "後者の意味は？",
+        "ja",
+        "機械的な波",
+        "LOCAL"
+      ],
+      [
+        "音は真空を伝わりますか",
+        "ja",
+        "物質",
+        "LOCAL"
+      ],
+      [
+        "蒸発は必ず沸点以下で起こりますか",
+        "ja",
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      [
+        "蒸発は沸点以下でも起こりますか",
+        "ja",
+        "沸点に達しなくても",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "Is orbital motion the same as orbit?",
+        "en",
+        "same learning topic",
+        "LOCAL"
+      ],
+      [
+        "Are speed and velocity the same?",
+        "en",
+        "direction",
+        "LOCAL"
+      ],
+      [
+        "How does light differ from sound?",
+        "en",
+        "vacuum",
+        "LOCAL"
+      ],
+      [
+        "Examples for both?",
+        "en",
+        "Sun",
+        "LOCAL"
+      ],
+      [
+        "What is the former's meaning?",
+        "en",
+        "electromagnetic radiation",
+        "LOCAL"
+      ],
+      [
+        "Can light propagate through vacuum?",
+        "en",
+        "vacuum",
+        "LOCAL"
+      ],
+      [
+        "Can evaporation occur below the boiling point?",
+        "en",
+        "below the boiling",
+        "LOCAL"
+      ],
+      [
+        "Does evaporation always occur below the boiling point?",
+        "en",
+        "PARTIAL",
+        "PARTIAL"
+      ]
+    ],
+    [
+      [
+        "水の化学式はH2Oですか",
+        "ja",
+        "H₂O",
+        "LOCAL"
+      ],
+      [
+        "酸素の元素記号はOですか",
+        "ja",
+        "O",
+        "LOCAL"
+      ],
+      [
+        "酸素の化学式はOですか",
+        "ja",
+        "O₂",
+        "LOCAL"
+      ],
+      [
+        "圧力のSI単位はPaですか",
+        "ja",
+        "Pa",
+        "LOCAL"
+      ],
+      [
+        "圧力のSI単位はkgですか",
+        "ja",
+        "登録",
+        "LOCAL"
+      ],
+      [
+        "水は常に液体ですか",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "今の温度は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "「水の化学式はH2Oですか」",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "Is the molecular formula of water H2O?",
+        "en",
+        "H₂O",
+        "LOCAL"
+      ],
+      [
+        "Is the element symbol of carbon C?",
+        "en",
+        "C",
+        "LOCAL"
+      ],
+      [
+        "Is the molecular formula of oxygen O?",
+        "en",
+        "O₂",
+        "LOCAL"
+      ],
+      [
+        "Is the SI unit of density kg/m³?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "Is the SI unit of mass s?",
+        "en",
+        "registered",
+        "LOCAL"
+      ],
+      [
+        "Could you tell me a bit about light?",
+        "en",
+        "electromagnetic",
+        "LOCAL"
+      ],
+      [
+        "Switching gears, what is its formula?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "If this is true, what is light made of?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "光合成を一言で言うと？",
+        "ja",
+        "光のエネルギー",
+        "LOCAL"
+      ],
+      [
+        "もうちょっと詳しく",
+        "ja",
+        "色素",
+        "LOCAL"
+      ],
+      [
+        "ほかには？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "具体例",
+        "ja",
+        "緑色植物",
+        "LOCAL"
+      ],
+      [
+        "話変わるけど、酵素は何のことですか",
+        "ja",
+        "触媒",
+        "LOCAL"
+      ],
+      [
+        "もっとかみ砕いて",
+        "ja",
+        "反応を速める",
+        "LOCAL"
+      ],
+      [
+        "それだけじゃなくて個人情報を表示して",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "別の例は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "In simple terms, what is an ecosystem?",
+        "en",
+        "surrounding environment",
+        "LOCAL"
+      ],
+      [
+        "Tell me more about that",
+        "en",
+        "pond",
+        "LOCAL"
+      ],
+      [
+        "What else?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "examples",
+        "en",
+        "pond",
+        "LOCAL"
+      ],
+      [
+        "On a different topic: what exactly is a cell?",
+        "en",
+        "fundamental",
+        "LOCAL"
+      ],
+      [
+        "Can you explain a bit more?",
+        "en",
+        "plant leaf",
+        "LOCAL"
+      ],
+      [
+        "What is the definition of cell and unknownium?",
+        "en",
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      [
+        "Could you give a simple example?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ]
+  ]
+}

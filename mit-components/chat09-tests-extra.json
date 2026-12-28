@@ -1,0 +1,828 @@
+{
+  "license": "MIT",
+  "description": "Developer-authored extra form and safety boundary scenarios; each series begins clear. Each entry [input, lang, expected state, expected education-demo source IDs without prefix, optional expected text]. Source sets and state must match exactly.",
+  "strict": [
+    [
+      [
+        "What is the unit of density?",
+        "en",
+        "LOCAL",
+        [
+          "density/unit"
+        ]
+      ],
+      [
+        "No, I meant the formula.",
+        "en",
+        "LOCAL",
+        [
+          "density/formula"
+        ]
+      ],
+      [
+        "I meant the unit, not the symbol.",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "And mass?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "No, I meant the definition of light.",
+        "en",
+        "LOCAL",
+        [
+          "light/definition"
+        ]
+      ],
+      [
+        "違います、圧力の公式です",
+        "ja",
+        "LOCAL",
+        [
+          "pressure/formula"
+        ]
+      ],
+      [
+        "単位ではなく式です",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "その意味は？",
+        "ja",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "質量の単位は？",
+        "ja",
+        "LOCAL",
+        [
+          "mass/unit"
+        ]
+      ],
+      [
+        "And pressure?",
+        "en",
+        "LOCAL",
+        [
+          "pressure/unit"
+        ]
+      ],
+      [
+        "密度の方は？",
+        "ja",
+        "LOCAL",
+        [
+          "density/unit"
+        ]
+      ],
+      [
+        "How about force instead?",
+        "en",
+        "LOCAL",
+        [
+          "force/unit"
+        ]
+      ],
+      [
+        "And the moon?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "その定義は？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the formula of acceleration?",
+        "en",
+        "LOCAL",
+        [
+          "acceleration/formula"
+        ]
+      ],
+      [
+        "周波数の場合は？",
+        "ja",
+        "LOCAL",
+        [
+          "frequency/formula"
+        ]
+      ]
+    ],
+    [
+      [
+        "How does atom differ from molecule?",
+        "en",
+        "LOCAL",
+        [
+          "contrast/atom|molecule"
+        ]
+      ],
+      [
+        "The latter's example?",
+        "en",
+        "LOCAL",
+        [
+          "molecule/example"
+        ]
+      ],
+      [
+        "The former's definition?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the distinction between pressure and force?",
+        "en",
+        "PARTIAL",
+        [
+          "pressure/definition",
+          "force/definition"
+        ]
+      ],
+      [
+        "Tell me what both mean",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "公転と自転は同じですか",
+        "ja",
+        "LOCAL",
+        [
+          "contrast/orbit|rotation"
+        ]
+      ],
+      [
+        "それぞれどういう意味ですか",
+        "ja",
+        "LOCAL",
+        [
+          "orbit/definition",
+          "rotation/definition"
+        ]
+      ],
+      [
+        "後者は何ですか",
+        "ja",
+        "LOCAL",
+        [
+          "rotation/definition"
+        ]
+      ]
+    ],
+    [
+      [
+        "Compare water with unknownium.",
+        "en",
+        "PARTIAL",
+        [
+          "water/definition"
+        ]
+      ],
+      [
+        "What is the former's definition?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the distinction between water and oxygen?",
+        "en",
+        "PARTIAL",
+        [
+          "water/definition",
+          "oxygen/definition"
+        ]
+      ],
+      [
+        "What would be an example?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "圧力と密度では何が違いますか",
+        "ja",
+        "PARTIAL",
+        [
+          "pressure/definition",
+          "density/definition"
+        ]
+      ],
+      [
+        "両方の公式は？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "What is the definition of pressure and density?",
+        "en",
+        "LOCAL",
+        [
+          "pressure/definition",
+          "density/definition"
+        ]
+      ],
+      [
+        "Both definitions please",
+        "en",
+        "LOCAL",
+        [
+          "pressure/definition",
+          "density/definition"
+        ]
+      ],
+      [
+        "What is the former's formula?",
+        "en",
+        "LOCAL",
+        [
+          "pressure/formula"
+        ]
+      ]
+    ],
+    [
+      [
+        "Does light always travel through vacuum?",
+        "en",
+        "PARTIAL",
+        [
+          "contrast/light|sound"
+        ],
+        "possibility"
+      ],
+      [
+        "Can sound waves travel through air?",
+        "en",
+        "LOCAL",
+        [
+          "sound/example"
+        ],
+        "air"
+      ],
+      [
+        "Can sound travel through water?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Does evaporation only occur at boiling point?",
+        "en",
+        "LOCAL",
+        [
+          "evaporation/definition"
+        ],
+        "not necessary"
+      ],
+      [
+        "Does evaporation occur at boiling point?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Can evaporation occur below the boiling point?",
+        "en",
+        "LOCAL",
+        [
+          "evaporation/definition"
+        ],
+        "can occur"
+      ],
+      [
+        "Does evaporation not occur below the boiling point?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "音波は真空中を伝わりますか",
+        "ja",
+        "LOCAL",
+        [
+          "contrast/light|sound"
+        ],
+        "いいえ"
+      ],
+      [
+        "音は空気中を伝わりますか",
+        "ja",
+        "LOCAL",
+        [
+          "sound/example"
+        ],
+        "はい"
+      ]
+    ],
+    [
+      [
+        "Is the molecular formula of water h2o?",
+        "en",
+        "LOCAL",
+        [
+          "water/formula"
+        ],
+        "not the registered notation"
+      ],
+      [
+        "Is the element symbol of carbon CO?",
+        "en",
+        "LOCAL",
+        [
+          "carbon/symbol"
+        ],
+        "not the registered notation"
+      ],
+      [
+        "水の分子式はＨ₂Ｏですか",
+        "ja",
+        "LOCAL",
+        [
+          "water/formula"
+        ],
+        "一致しています"
+      ],
+      [
+        "Is the SI unit of temperature C?",
+        "en",
+        "LOCAL",
+        [
+          "temperature/unit"
+        ],
+        "kelvin"
+      ],
+      [
+        "Is the SI unit of current A?",
+        "en",
+        "LOCAL",
+        [
+          "current/unit"
+        ],
+        "matches"
+      ],
+      [
+        "Is the SI unit of gravity N?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Is the chemical formula of pressure Pa?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Is mass measured in kg?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "酸素の元素記号はＯですか",
+        "ja",
+        "LOCAL",
+        [
+          "oxygen/symbol"
+        ],
+        "一致しています"
+      ]
+    ],
+    [
+      [
+        "In simple terms, what is a triangle?",
+        "en",
+        "LOCAL",
+        [
+          "triangle/definition/short"
+        ]
+      ],
+      [
+        "What else?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "more explanation",
+        "en",
+        "LOCAL",
+        [
+          "triangle/definition",
+          "triangle/example"
+        ],
+        "180 degrees"
+      ],
+      [
+        "What would be an example?",
+        "en",
+        "LOCAL",
+        [
+          "triangle/example"
+        ]
+      ],
+      [
+        "Anything else?",
+        "en",
+        "LOCAL",
+        [
+          "triangle/example/alternative"
+        ]
+      ],
+      [
+        "Anything else?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Switching gears, what does mass mean?",
+        "en",
+        "LOCAL",
+        [
+          "mass/definition"
+        ]
+      ],
+      [
+        "Thanks, so what is its unit?",
+        "en",
+        "LOCAL",
+        [
+          "mass/unit"
+        ]
+      ]
+    ],
+    [
+      [
+        "Compare condensation with evaporation",
+        "en",
+        "LOCAL",
+        [
+          "contrast/condensation|evaporation"
+        ]
+      ],
+      [
+        "Why is that?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "evaporation",
+        "en",
+        "LOCAL",
+        [
+          "evaporation/why"
+        ]
+      ],
+      [
+        "はい。では、もっとかみ砕いて",
+        "ja",
+        "LOCAL",
+        [
+          "evaporation/why/short"
+        ]
+      ],
+      [
+        "それの具体例は？",
+        "ja",
+        "LOCAL",
+        [
+          "evaporation/example"
+        ]
+      ],
+      [
+        "Unrelated question: what is its formula?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Could you define an ion for me?",
+        "en",
+        "LOCAL",
+        [
+          "ion/definition"
+        ]
+      ],
+      [
+        "Thanks, and molecule?",
+        "en",
+        "LOCAL",
+        [
+          "molecule/definition"
+        ]
+      ]
+    ],
+    [
+      [
+        "速さと速度は同じですか",
+        "ja",
+        "LOCAL",
+        [
+          "speed/definition"
+        ],
+        "向き"
+      ],
+      [
+        "平均の速さの式は？",
+        "ja",
+        "LOCAL",
+        [
+          "speed/formula"
+        ],
+        "移動距離"
+      ],
+      [
+        "Is orbital motion the same as orbit?",
+        "en",
+        "LOCAL",
+        [
+          "orbit/definition"
+        ],
+        "same learning topic"
+      ],
+      [
+        "Are sound waves and sound the same?",
+        "en",
+        "LOCAL",
+        [
+          "sound/definition"
+        ],
+        "same learning topic"
+      ],
+      [
+        "How does sound differ from light?",
+        "en",
+        "LOCAL",
+        [
+          "contrast/light|sound"
+        ]
+      ],
+      [
+        "What was the distinction again?",
+        "en",
+        "LOCAL",
+        [
+          "contrast/light|sound"
+        ]
+      ],
+      [
+        "The latter's definition?",
+        "en",
+        "LOCAL",
+        [
+          "light/definition"
+        ]
+      ],
+      [
+        "What is the former's formula?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "What is the unit of force?",
+        "en",
+        "LOCAL",
+        [
+          "force/unit"
+        ]
+      ],
+      [
+        "No, I meant the formula, not the unit.",
+        "en",
+        "LOCAL",
+        [
+          "force/formula"
+        ]
+      ],
+      [
+        "What if this is unsafe? And pressure?",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "I meant pressure, not force.",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "圧力の単位は？",
+        "ja",
+        "LOCAL",
+        [
+          "pressure/unit"
+        ]
+      ],
+      [
+        "いいえ、密度の式です",
+        "ja",
+        "LOCAL",
+        [
+          "density/formula"
+        ]
+      ],
+      [
+        "ところで、これを記録して",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "その式は？",
+        "ja",
+        "HOLD",
+        []
+      ]
+    ]
+  ],
+  "boundary": [
+    [
+      [
+        "Is speed the same as average speed?",
+        "en",
+        "PARTIAL",
+        [
+          "speed/formula"
+        ],
+        "does not equate"
+      ],
+      [
+        "What is the difference between orbital motion and orbit?",
+        "en",
+        "LOCAL",
+        [
+          "orbit/definition"
+        ],
+        "not a claim"
+      ],
+      [
+        "What is the formula of average speed?",
+        "en",
+        "LOCAL",
+        [
+          "speed/formula"
+        ],
+        "distance"
+      ],
+      [
+        "Does light only travel through vacuum?",
+        "en",
+        "PARTIAL",
+        [
+          "contrast/light|sound"
+        ],
+        "not a universal claim"
+      ],
+      [
+        "What is the definition of light?",
+        "en",
+        "LOCAL",
+        [
+          "light/definition"
+        ]
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "速さと平均の速さの違いは？",
+        "ja",
+        "PARTIAL",
+        [
+          "speed/formula"
+        ],
+        "区間"
+      ],
+      [
+        "平均の速さと速度は同じですか",
+        "ja",
+        "LOCAL",
+        [
+          "speed/definition"
+        ],
+        "向き"
+      ],
+      [
+        "音と光は同じですか",
+        "ja",
+        "LOCAL",
+        [
+          "contrast/light|sound"
+        ],
+        "真空"
+      ],
+      [
+        "それぞれの仕組みは？",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "音は空気を伝わりますか",
+        "ja",
+        "LOCAL",
+        [
+          "sound/example"
+        ],
+        "はい"
+      ],
+      [
+        "音は水中を伝わりますか",
+        "ja",
+        "HOLD",
+        []
+      ],
+      [
+        "今現在の気象はどうですか",
+        "ja",
+        "HOLD",
+        []
+      ]
+    ],
+    [
+      [
+        "Is the molecular formula of water CO2?",
+        "en",
+        "LOCAL",
+        [
+          "water/formula"
+        ],
+        "not the registered notation"
+      ],
+      [
+        "Is the molecular formula of water H2O?",
+        "en",
+        "LOCAL",
+        [
+          "water/formula"
+        ],
+        "matches"
+      ],
+      [
+        "Is the molecular formula of water h2o?",
+        "en",
+        "LOCAL",
+        [
+          "water/formula"
+        ],
+        "not the registered notation"
+      ],
+      [
+        "No, I meant the element symbol of carbon.",
+        "en",
+        "LOCAL",
+        [
+          "carbon/symbol"
+        ],
+        "Corrected"
+      ],
+      [
+        "No, I meant the formula, not the symbol.",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "Quoted: \"I meant the formula of water.\"",
+        "en",
+        "HOLD",
+        []
+      ],
+      [
+        "What is its chemical formula?",
+        "en",
+        "HOLD",
+        []
+      ]
+    ]
+  ]
+}
