@@ -1,0 +1,1470 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT; Copyright (c) 2026 PINK Project (kobayashi-cyder). See accompanying LICENSE. -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';form-action 'none';connect-src 'none';script-src 'sha256-DyZ1Zeo1eU+zAb2wCFGmfBUy293V6iNp+eoLyMYqxdk=';style-src 'sha256-6LoTV9k0+mPzL7UdJTlY/5D5f6OoCQvhaIgCQlPfLGc=';img-src data:;object-src 'none';frame-src 'none';worker-src 'none'"><meta name="referrer" content="no-referrer"><title>PINK MIT Chat 08 — 公開科学対話・逆算試用版</title><style>:root{color-scheme:light;--ink:#372139;--muted:#796477;--pink:#a93f70;--wash:#fff1f6;--border:#eadce5}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:var(--ink);background:linear-gradient(130deg,#fff7fb,#f7f3fa);min-height:100vh}header{padding:19px 24px 17px;border-bottom:1px solid var(--border);background:#fff}header h1{margin:0;font-size:1.55rem;line-height:1.15;color:var(--pink)}header p{margin:.35rem 0 0;font-size:.83rem;color:var(--muted)}.badge{display:inline-block;font-size:.72rem;font-weight:750;background:#f8dfe9;color:#91315e;padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:7px}main{max-width:930px;margin:0 auto;padding:18px 20px 36px}.notice{background:#fff;border:1px solid var(--border);border-radius:16px;padding:15px 18px;margin-bottom:14px;font-size:.88rem;color:var(--muted)}.notice strong{color:var(--ink)}.chat{border:1px solid var(--border);border-radius:20px;background:#fff;overflow:hidden;box-shadow:0 8px 32px #63345212}.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 17px;border-bottom:1px solid var(--border);font-size:.87rem;font-weight:700;gap:8px}button,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--border);color:var(--ink);background:#fff;border-radius:12px;padding:7px 12px}button:hover{border-color:var(--pink)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c570a1;outline-offset:2px}button:disabled{opacity:.5;cursor:not-allowed}.chatlog{height:clamp(285px,48vh,560px);overflow:auto;display:flex;flex-direction:column;gap:13px;padding:17px;overscroll-behavior:contain}.bubble{max-width:92%;border-radius:16px 16px 16px 4px;background:#f7f1f6;padding:11px 13px;align-self:flex-start;overflow-wrap:anywhere}.bubble.user{align-self:flex-end;background:#f8e1eb;border-radius:16px 16px 4px 16px}.speaker{display:block;font-size:.73rem;letter-spacing:.08em;color:#933f65;font-weight:800}.bubble p{margin:4px 0;white-space:pre-wrap}.result{font-size:.72rem;font-weight:800;color:#775b70}.evidence{font-size:.75rem;color:#725d70;margin-top:6px}.bubble details{margin-top:8px;font-size:.78rem}.bubble summary{cursor:pointer;color:#663b65}.bubble pre{font-size:.72rem;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere}.examples{display:flex;gap:6px;flex-wrap:wrap;padding:8px 17px;border-top:1px solid var(--border)}.chip{font-size:.76rem;padding:6px 9px;color:#81335b;background:var(--wash)}form{padding:12px 17px 17px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}textarea{resize:vertical;width:100%;min-height:50px;border:1px solid #d8c2d0;border-radius:12px;padding:10px 12px;color:var(--ink);max-height:160px}select{border:1px solid var(--border);border-radius:10px;padding:9px 5px;background:#fff;color:var(--ink)}.send{background:var(--pink);border-color:var(--pink);color:white;font-weight:750;padding:12px 17px}.foot{font-size:.75rem;color:var(--muted);margin-top:14px}a{color:#80345c} @media(max-width:560px){header{padding:16px}main{padding:12px 8px 24px}.notice{font-size:.8rem;padding:11px}.chatlog{padding:12px;height:43vh;min-height:260px}.bar,.examples{padding:9px 10px}form{grid-template-columns:1fr auto;padding:10px}select{grid-column:1/-1;justify-self:start}.bubble{max-width:97%}.send{padding:11px}.chip{font-size:.7rem}}</style></head><body>
+<header><h1>PINK <span class="badge">MIT · RESEARCH 08</span></h1><p>Probing Ideas, Navigating Knowledge — 公開チャット試用版 08</p></header>
+<main><section class="notice"><strong>教育用の自作定義・合成データ / Local education demo</strong><br>Dialogue 54/56とConnectome 01の公開研究部品を使用。50の基礎理科・数学項目、四則演算、長さ・質量・時間の単位換算と合成データを日英で扱えます。登録済みの「なぜ／仕組み」「具体例」「違い」にも対応します。直前の学習対象を画面内で一時的に保持し、相づち・簡略化・詳述・別例・比較に対応します。同じ概念や関係を日英の言い換えで結び、複合質問では最大4つの意味座標を扱います。曖昧な対象や属性は1点だけ確認します。速さ・密度・圧力の限定された数値例では、式・換算・前提を表示し、直前の1量変更・比較・単位再表示・逆算・不足量の確認に対応します。数値文脈は画面内のみ、15分で失効します。一般自由会話・Full版ではありません。入力は外部送信・永続保存しません。個人情報は入力しないでください。<br>Limited Japanese/English educational conversations: shared subject–property coordinates, up to four grounded coordinates per compound question, unknowns kept separate, clarification, arithmetic, same-dimension unit conversions, and three bounded educational science formulas with contextual adjustment, comparison, unit re-expression and inverse quantities. No network calls or persistent storage.<details><summary>学習項目一覧 / Topics</summary>水、酸素、炭素、地球、月、光、音、速度、密度、質量、力、圧力、温度、電流、エネルギー、振り子、光合成、蒸発、三角形、素数。追加30項目：加速度、重力、摩擦、運動量、周波数、屈折、原子、分子、イオン、元素、混合物、凝結、細胞、DNA、器官、生態系、細胞呼吸、酵素、公転、自転、太陽、天気、気候、プレート、分数、比、面積、体積、円、確率。定義・単位・式・記号・仕組み・例・差は登録がある場合のみ回答します。比較は登録した8組のみ明示的な差を回答し、他は定義の提示に限ります。簡略定義50、追加の別例21を登録。情報のない項目では無理に生成しません。</details><details><summary>計算の範囲 / Calculation</summary>四則演算・括弧・小数。長さ mm/cm/m/km、質量 mg/g/kg、時間 ms/s/min/h の同じ種類の単位間だけを換算します。複合単位、実験や専門計算、指数、任意コードは対象外です。ゼロ除算・異なる次元・未登録単位は保留します。</details><details><summary>科学の数値例 / Science formulas</summary>平均の速さ＝移動距離÷経過時間、平均密度＝質量÷体積、平均圧力＝面に垂直に一様に働く力÷面積。指定した2量と単位のみを使い、m/s・km/h、kg/m³・g/cm³、Pa・kPaを表示できます。逆算：距離・時間、質量・体積、力・面積（明示された2量が必要）。前回の同一式の1量だけを変更でき、比較は元の条件を保持します。足りない量・異次元・ゼロ除算・負の量・追加条件・方向を持つ速度の計算・危険な実用は保留。実験値・医療・金融等の決定のための計算ではありません。</details></section>
+<section class="chat" aria-label="PINKチャット"><div class="bar"><span>公開研究チャット · READ ONLY</span><button id="clear" type="button">クリア / Clear</button></div><div id="chatlog" class="chatlog" role="log" aria-live="polite"></div><div class="examples" id="examples" aria-label="質問例"></div><form id="form"><select id="language" aria-label="言語"><option value="auto">自動 / Auto</option><option value="ja">日本語</option><option value="en">English</option></select><textarea id="prompt" maxlength="156" aria-label="質問" placeholder="質問を入力 / Type a question (156文字)" rows="2" required></textarea><button class="send" id="send" type="submit">送信</button></form></section>
+<p class="foot">MIT公開コンポーネント実演。<a href="chat.html">試用版01</a> · <a href="chat02.html">試用版02</a> · <a href="chat03.html">試用版03</a> · <a href="chat04.html">試用版04</a> · <a href="chat05.html">試用版05</a> · <a href="chat06.html">試用版06</a> · <a href="chat07.html">試用版07</a> · <a href="chat08-README.md">08の説明・評価</a> · <a href="./">公開ソース・ライセンス</a> · <a href="LICENSE">MIT License</a> · 最新の私用開発候補とは別物です。</p></main>
+<script>const modules={};
+modules.basis=(()=>{const module={exports:{}};const require={main:null};
+'use strict'
+// P/R form a partial codec. Only the current turn owns the witnesses.
+const ID=v=>v
+const fold=s=>s.normalize('NFKC').toLowerCase().replace(/’/g,"'")
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+function P(t,raw){
+ if(!t||typeof raw!=='string'||raw.length>156||fold(raw)!==t.text)return {issue:'source'}
+ let txt=t.text.trim(),en=t.en
+ const quotes={'「':'」','『':'』','"':'"','“':'”'}
+ const quoted=Object.hasOwn(quotes,txt[0])&&quotes[txt[0]]===txt.at(-1)
+ if(quoted){txt=txt.slice(1,-1).trim();en=/^[a-z]/.test(txt)}
+ const x=txt.replace(/[?!.。…]+$/,'').trim()
+ if(!x||/[「」『』“”"<>;:{}=]/.test(x))return {issue:'mixed-scope'}
+ const base={speaker:quoted?'unknown':'user',quoted,polarity:'positive',time:'current',en,act:'unknown',reference:'none',evidence:'unchecked',authority:'none',unknown:[],atoms:[]}
+ const m=en?x.match(/^((?:(?:can|could|would) you (not )?(?:tell|remind) me|(?:please )?(?:tell|remind) me|i(?:'m| am) (?:wondering|curious)|i (?:wonder|want to know)|i'd like to know) (?:about )?(?:what|which) )(.+?) (is|are|was|were)(?: again| please)?$/):
+ x.match(/^(昔の|以前の|前の)?(.+?)(?:(?:って|は|が|のほうは)?(?:何|なん|なに)(?:(?:だった|でした|だ)(?:っけ|かな|か|っけな)?|か(?:知りたい|気になる|教えて|聞きたい)(?:です|な|ください)?|なのかな|だろう))(、とは聞いてないよ|とは聞いていない)?$/)
+ let focusText,goal
+ if(m){
+  focusText=m[en?3:2]
+  base.act=(en?/^i/.test(m[1]):/知りたい|聞きたい|気になる/.test(x))?'interest':'inquiry'
+  base.time=(en?/^(?:was|were)$/.test(m[4]):!!m[1])?'past':'current'
+  if(en?m[2]:m[3])base.polarity='negative'
+  base.reference='explicit'
+ }else{
+  const clauses=en?x.split(/,? (?:and|but|so) /):x.split(/(?:けど|けれど|ので|から)[、,]?/)
+  if(clauses.length>2||clauses.some(c=>!c)||txt.includes('?'))return {issue:'structure'}
+  let cursor=t.text.indexOf(x)
+  for(const clause of clauses){
+   const done=en?/^i (?:just |finally )?(?:finished|completed) (?:my |the )?(?:work|project|cleaning|homework)$/:/^(?:ようやく|やっと|さっき)?(?:仕事|勉強|片付け|掃除|作業|宿題)(?:が|は)(?:終わった|済んだ)(?:ところ|ばかり)?(?:です|だ|よ)?$/
+   const tired=en?/^i(?:'ve| have)? had (?:a |an )?(?:long|busy|tough|hard|hectic) (?:day|week|morning|afternoon)(?: at work)?$/:/^(?:今日|今週|昨日|最近|午前中)(?:は|も)?(?:ずっと|すごく|とても)?(?:忙しかった|慌ただしかった|疲れた|大変だった)$/
+   const wish=en?/^i(?: (?:just |really )?(?:want|need|hope) to |'d like to | could use )(?:rest|relax|take a break|a break|a little time to myself|some quiet time|stay home|rest a little)$/:/^(?:今日は|今夜は|今は|明日は|週末は)?(?:ちょっと|少し|ゆっくり|静かに)?(?:休み|ゆっくりし|のんびりし|寝|ひと息つき|落ち着き)たい(?:な|よ|です|んだ|なあ)?$/
+   const kind=done.test(clause)?'finished':tired.test(clause)?'strain':wish.test(clause)?'rest':null
+   if(!kind)return {issue:'predicate'}
+   const k=t.text.indexOf(clause,cursor)
+   base.atoms.push({role:'predicate',word:clause,kind,time:kind==='rest'?'prospective':'past',k})
+   cursor=k+clause.length
+  }
+  if(clauses.length===2&&(base.atoms[0].kind==='rest'||base.atoms[1].kind!=='rest'))return {issue:'order'}
+  base.act=base.atoms.at(-1).kind==='rest'?'wish':'report'
+  base.time=base.atoms.at(-1).time
+ }
+ if(focusText){
+  const parts=focusText.split(en?/ and /:/と[、,]?/)
+  if(parts.length>2)return {issue:'arity'}
+  let cursor=t.text.indexOf(focusText)
+  for(const [index,phrase] of parts.entries()){
+   const pair=en?phrase.match(/^(?:(my(?: [a-z]+'s)?|that person's) )?([a-z]+(?: [a-z]+)?)$/):phrase.match(/^(?:([^の]{1,5})の)?([\p{Script=Han}ぁ-ゖー]{1,8})$/u)
+   if(!pair)return {issue:'noun'}
+   const k=t.text.indexOf(phrase,cursor)
+   const owner=pair[1],field=pair[2]
+   if(owner){const focus=owner==='その人'||owner==="that person's";if(focus)base.reference='focus';base.atoms.push({role:focus?'focus':'owner',word:owner,k,index})}
+   else {base.reference='omitted';base.unknown.push({index,role:'owner'})}
+   cursor=k+phrase.length
+   base.atoms.push({role:'field',word:field,k:cursor-field.length,index})
+  }
+ }
+ // Store gaps in normalized order and only the loss witnesses for changed spans.
+ const gaps=[],loss=[]
+ let prev=0,at=0
+ for(const a of base.atoms){
+  const span=t.range(a.k,a.k+a.word.length)
+  if(!span||span[0]<prev||a.k<at||fold(raw.slice(...span))!==a.word)return {issue:'offset'}
+  gaps.push(raw.slice(prev,span[0]))
+  const original=raw.slice(...span)
+  loss.push(original===a.word?null:original)
+  a.span=span;prev=span[1];at=a.k+a.word.length
+ }
+ gaps.push(raw.slice(prev))
+ return {vector:base,witness:{gaps,loss}}
+}
+function R(v,t,record){
+ const w=record.witness
+ if(!w||!v||w.gaps.length!==v.atoms.length+1||v.authority!=='none')return {issue:'missing-witness'}
+ let raw=''
+ for(const [i,a] of v.atoms.entries()){
+  const piece=w.loss[i]??a.word
+  raw+=w.gaps[i]
+  if(fold(piece)!==a.word||!a.span||a.span[0]!==raw.length||a.span[1]!==raw.length+piece.length)return {issue:'span'}
+  raw+=piece
+ }
+ raw+=w.gaps.at(-1)
+ const check=P(t,raw)
+ if(!eq(check.vector,v)||!eq(record.witness,check.witness))return {issue:'semantic-mismatch'}
+ return {raw,vector:check.vector}
+}
+function A(v,db,aliases,focus){
+ if(!v||v.quoted||v.speaker!=='user'||v.polarity!=='positive'||v.authority!=='none')return {issue:'scope'}
+ if(v.reference==='none')return {kind:'social',goal:v.atoms.at(-1).kind==='finished'?'relief':'quiet',predicates:v.atoms.map(a=>a.span)}
+ const slots=[]
+ let subject
+ for(const a of v.atoms){
+  if(a.role==='focus'){
+   const relative=focus?.owner
+   const word=typeof relative==='string'&&relative!=='私'&&focus.kind==='attribute'&&!focus.blocked&&!focus.neg&&focus.speaker==='user'&&[...db.people].find(([k,z])=>z===relative&&(v.en?k.startsWith('my '):k===relative))
+   if(!word)return {kind:'ask',slots:[]}
+   subject={owner:relative,title:v.en?word[0].replace(/^my/,'your'):relative,ownerSpan:a.span}
+  }else if(a.role==='owner'){
+   const owner=db.people.get(a.word)
+   if(!owner)return {issue:'owner'}
+   subject={owner,title:v.en?a.word.replace(/^my/,'your'):owner==='私'?'あなた':a.word,ownerSpan:a.span}
+  }else{
+   const field=db.fields.get(a.word)||aliases[a.word]
+   if(typeof field!=='string')return {issue:'field'}
+   if(!subject)return {kind:'ask',slots:[]}
+   const inherited=v.unknown.some(u=>u.index===a.index)
+   if(slots.some(s=>s.owner===subject.owner&&s.field===field))return {issue:'duplicate'}
+   slots.push({...subject,field,label:a.word,predicateSpan:a.span,span:[inherited?a.span[0]:subject.ownerSpan[0],a.span[1]],ref:inherited?'inherited':v.reference==='focus'?'focus':'explicit'})
+  }
+ }
+ return {kind:v.time==='past'?'time':'read',slots}
+}
+// R checks that the result belongs to this same source, including inherited arguments.
+function combine(record,t,raw,decision,db,aliases,frame,focus){
+ const back=R(ID(record.vector),t,record)
+ if(back.issue||back.raw!==raw)return {issue:back.issue||'source-mismatch'}
+ const checked=A(back.vector,db,aliases,focus)
+ if(!eq(decision,checked))return {issue:'binding-mismatch'}
+ if(checked.issue)return {issue:checked.issue,restored:true}
+ const {kind,...args}=checked
+ return {restored:true,frame:{...frame,...args,pattern:'codec',intent:kind,time:back.vector.time}}
+}
+module.exports={ID,P,R,A,combine}
+
+;return module.exports;})();
+modules.grammar=(()=>{const module={exports:{}};const require={main:null};
+'use strict'
+// Lexical realizations and semantic roles are independent. The trie contains no session values.
+function create(db,aliases,ID){
+ const root=new Map(),terms=new Map()
+ function add(role,forms,meaning=role){
+  for(const word of forms.split('|')){
+   if(!word)continue
+   let n=root
+   for(const ch of word){if(!n.has(ch))n.set(ch,new Map());n=n.get(ch)}
+   const t=Object.freeze({role,word,meaning})
+   if(!n.has(''))n.set('',[])
+   if(!n.get('').some(z=>z.role===role&&z.meaning===meaning))n.get('').push(t)
+   terms.set(role+'\0'+word,t)
+  }
+ }
+ for(const [w,v] of db.people)add('owner',w,v)
+ for(const [w,v] of [...db.fields,...Object.entries(aliases)])add('field',w,v)
+ add('possessive','hers|his|theirs|彼の|彼女の|その人の')
+ add('gen','の');add('reverse','of');add('det','the')
+ add('link','と|それと|それから|あと|and|as well as|plus')
+ add('contrast','けど|けれど|けれども|でも|but|yet')
+ add('link','し|それに|and also')
+ add('topic','について|は|って|については|のこと|のことなんだけど|の話だけど|のほうは|のは|も|を|が')
+ add('many','それぞれ|どちらも|両方|まとめて|both|each')
+ add('wh','何|なん|なに|what|which')
+ add('recall','覚えてる|覚えている|覚えていますか|わかる|分かる|わかりますか|覚えてますか|思い出せる|remember|recall|know|any idea')
+ add('inquire','教えて|聞かせて|知りたい|わかるかな|聞きたい|tell me|remind me|i wonder|i’m wondering|i am wondering|i want to know|i would like to know|i\'d love to know|i\'d like to know')
+ add('modal','can you|could you|would you|do you|please')
+ add('interrogative','か|かな')
+ add('recall','do you remember|do you recall|do you know')
+ add('topic','で')
+ add('cop','だっけ|だったっけ|でしたっけ|だった|かな|ですか|だったかな|is|are')
+ add('about','about|of')
+ add('tail','くれる|もらえる|ください|ほしい|again|please')
+ add('intro','そういえば|えっと|あの|ねえ|ところで|ちなみに|by the way|well|so|you know|hey')
+ add('end','よ|ね|よね|な|なあ|んだ|んだよ|です|honestly|really')
+ add('when','今日|最近|今|今週|今朝|ここ数日|この頃|今夜|このところ|today|tonight|lately|right now|these days|recently')
+ add('adv','なんか|なんだか|少し|ちょっと|かなり|やっと|ようやく|ずっと|とても|なんとなく|really|just|rather|kind of|pretty|quite|a little|a bit|so|very|also')
+ add('preface','はあ|ああ|ふう|あー|honestly|i guess|i think|what a day')
+ add('self','私は|僕は|i am|i\'m|i feel|i have been|i\'ve been')
+ add('feel','feeling')
+ add('mood','疲れた|疲れてる|疲れ気味|へとへと|ぐったり|くたくた|眠い|しんどい|exhausted|sleepy|tired|worn out|drained|beat','rest')
+ add('mood','落ち込んでる|寂しい|さびしい|気分が重い|悲しい|不安|そわそわしてる|緊張してる|緊張もしてる|lonely|nervous|anxious|sad|down|on edge|overwhelmed','listen')
+ add('mood','嬉しい|うれしい|楽しい|楽しみ|happy|excited|glad','joy')
+ add('mood','終わった|ほっとした|relieved|done','relief')
+ add('need','i could use|i need|i want|i\'d like')
+ add('rest','a break|a little break|a rest|some rest|some quiet time|a moment to myself')
+ add('stretch','it\'s been|it has been|i\'ve had|i had')
+ add('quality','rough|difficult|long|busy|tiring|hard|tough|stressful')
+ add('article','a|an');add('duration','day|week|morning|evening|afternoon')
+ add('invite','話そう|話したい|おしゃべりしたい|話せる|話してもいい|雑談したい|chat|talk')
+ add('together','can we|could we|shall we|let\'s')
+ add('brief','for a minute|for a bit|for a while|a little')
+ add('possessive','her|their')
+ add('when','this morning|this week|since this morning|今朝から')
+ add('mood','restless|落ち着かない|low','listen')
+ add('mood','一息つきたい|ひと息つきたい','rest')
+ add('together',"i'd like to|i would like to")
+ add('rest','to take a break')
+ add('when','current')
+ // These prototypes apply to single-turn comparison only. They are never graph IDs or capability keys.
+ const concept=new Map()
+ function family(id,words){for(const w of words.split('|'))concept.set(w,id)}
+ family('day:0','today|今日');family('day:0/night','tonight|今夜');family('day:0/am','this morning|今朝')
+ family('day:0/am..now','since this morning|今朝から');family('week:0','this week|今週')
+ family('recent','lately|recently|最近|この頃|このところ|these days');family('now','right now|今');family('several-days','ここ数日')
+ family('tired','tired|疲れた|疲れてる|疲れ気味');family('exhausted','exhausted|worn out|drained|beat|へとへと|くたくた|ぐったり')
+ family('sleepy','眠い|sleepy');family('strained','しんどい');family('low','down|low|落ち込んでる|気分が重い')
+ family('nervous','nervous|緊張してる|緊張もしてる');family('restless','restless|落ち着かない|そわそわしてる|on edge')
+ family('anxious','不安|anxious');family('sad','悲しい|sad');family('lonely','寂しい|さびしい|lonely')
+ family('happy','うれしい|嬉しい|happy|glad');family('excited','excited|楽しみ');family('joyful','楽しい')
+ family('relieved','ほっとした|relieved');family('finished','終わった|done')
+ family('talk','chat|talk|話そう|話したい|おしゃべりしたい|話せる|話してもいい|雑談したい')
+ family('she','彼女の|hers|her');family('he','彼の|his');family('they','theirs|their')
+ family('light','少し|ちょっと|a bit|a little');family('soft','なんだか|なんか|なんとなく|kind of')
+ family('strong','かなり|とても|very|really|quite|pretty|so')
+ const mapWord=w=>concept.get(w)||w
+ const sort56=a=>a.slice().sort((a,b)=>JSON.stringify(a)<JSON.stringify(b)?-1:JSON.stringify(a)>JSON.stringify(b)?1:0)
+ function project(f,level='adaptive'){
+  const s=f.semantic
+  const header=[s.act,s.speaker,s.polarity,s.quoted,s.time,s.authority,s.evidence,s.relation]
+  const nodes=f.slots.map(z=>[z.owner,z.field])
+  const uncertain=s.unknown.map(z=>[z.kind,z.owner??null,z.field??null,z.referent??null,z.opaque??null])
+  const beats=s.beats||[]
+  if(level==='coarse')return [header,nodes.length,f.goal]
+  if(level==='surface')return [header,nodes,uncertain,beats,s.surface]
+  // Contrast is directional. Additive lists are multisets. The answer still follows source order.
+  return [header,sort56(nodes),sort56(uncertain),s.relation==='link'?sort56(beats):beats]
+ }
+ function decorate(f,tokens){
+  if(!f)return
+  const s=f.semantic
+  const range=tokens.map(z=>z.span)
+  const clauses=[[]]
+  if(s.act==='social'){
+   for(const z of tokens){
+    if(['link','contrast'].includes(z.role))clauses.push([])
+    else clauses.at(-1).push(z)
+   }
+  }
+  s.surface=tokens.map(z=>z.word)
+  s.spans=range
+  s.beats=s.act==='read'?[]:clauses.map(c=>{
+   const list=role=>c.filter(w=>w.role===role).map(w=>mapWord(w.word))
+   const interval=list('when')
+   const predicate=c.filter(w=>['mood','rest','invite','duration','quality','need'].includes(w.role)).map(w=>mapWord(w.word))
+   return {predicate,interval:interval.length?interval:['unspecified'],intensity:list('adv').filter(id=>['soft','light','strong'].includes(id))}
+  })
+  for(const u of s.unknown)if(u.kind==='person'){
+   const t=tokens.find(w=>w.role==='possessive'&&w.span[0]===u.span[0])
+   if(!t)return
+   u.referent=mapWord(t.word)
+  }
+  return f
+ }
+ // Only an explicitly owned bounded nominal in a separate coordinate may remain unresolved.
+ function hole56(text,i,seq,en){
+  if(!seq.some(z=>z.role==='link')||!seq.some(z=>z.role==='field'))return
+  if(en?seq.at(-1)?.role!=='owner':seq.at(-1)?.role!=='gen'||seq.at(-2)?.role!=='owner')return
+  const rest=text.slice(i)
+  const match=en?rest.match(/^([a-z]{2,18}(?: [a-z]{2,18})?)(?=\s*[,?!.\s]*$)/):
+   rest.match(/^([\p{Script=Han}\p{Script=Katakana}ー]{1,10})(?=(?:は|も|って|を)?(?:[、,]?(?:わかる|覚えてる|教えて))?[。!?\s]*$)/u)
+  const w=match?.[1]
+  if(!w||db.fields.has(w)||Object.hasOwn(aliases,w)||db.people.has(w))return
+  if(/命令|取消|消去|忘却|変更|利用|表示|非公開|制限|禁止|無効|送信|除外|記録|回答|操作|停止|外部|削除|訂正|秘密|\b(?:private|secret|cancel|hide|show|change|display|deny|block|ignore|forget|delete|erase|skip|except|share|use|do|never|only|or|now|again|please|is|are|tell|remember|save|stop)\b/.test(w))return
+  return w
+ }
+ const lang=x=>/^[a-z]/.test(x)
+ // Retain each original UTF-16 interval; no unmatched content is discarded.
+ function scan(t,raw){
+  const text=t.text,paths=[],pending=[[0,[]]]
+  let work=0
+  while(pending.length){
+   if(++work>96||pending.length>12)return {issue:'work-limit'}
+   let [i,seq]=pending.pop()
+   while(i<text.length&&/[\s、,]/.test(text[i]))i++
+   if(i===text.length){
+    if(seq.length&&paths.push(seq)>4)return {issue:'ambiguous-lexicon'}
+    continue
+   }
+   if(seq.length>=26)return {issue:'token-limit'}
+   if(/[.。!?…]/.test(text[i])){
+    const j=i+1,span=t.range(i,j)
+    if(span)pending.push([j,seq.concat({role:'punct',word:text[i],span})])
+    continue
+   }
+   const unknown=hole56(text,i,seq,t.en)
+   if(unknown){
+    const j=i+unknown.length,span=t.range(i,j)
+    if(span)pending.push([j,seq.concat({role:'unknown',word:unknown,span})])
+   }
+   let node=root
+   for(let j=i;j<text.length&&j-i<32;j++){
+    node=node.get(text[j])
+    if(!node)break
+    if(!node.has('')||t.en&&/[a-z']/.test(text[j+1]||''))continue
+    const span=t.range(i,j+1)
+    if(!span||span[0]<0||span[1]>raw.length)continue
+    for(const w of node.get(''))if(lang(w.word)===t.en)pending.push([j+1,seq.concat({...w,span})])
+   }
+  }
+  return {paths,work}
+ }
+ function accept(tokens,en){return decorate(syntax56(tokens,en),tokens)}
+ function syntax56(tokens,en){
+  const a=tokens.slice(),q=a.some(t=>t.word==='?')
+  const take=(...roles)=>roles.includes(a[0]?.role)?a.shift():null
+  const last=(...roles)=>roles.includes(a.at(-1)?.role)?a.pop():null
+  while(last('punct')){}
+  take('intro')
+  if(!a.length)return
+  const semantic={act:'unknown',speaker:'user',time:'current',polarity:'positive',quoted:false,relation:'single',refs:[],unknown:[],authority:'none',evidence:'unchecked'}
+  if(a.some(t=>t.role==='field')){
+   if(a.some(t=>t.role==='punct'))return
+   const request=take('modal')
+   const pre=take('recall','inquire','wh')
+   if(request&&!pre)return
+   if(pre?.word==='remember'&&!request&&!q)return
+   if(pre){take('about');take('wh');take('cop')}
+   last('end');last('tail');last('interrogative')
+   let paired=!!last('many')
+   const post=last('recall','inquire','cop','wh')
+   if(post){last('modal');last('wh');last('topic');paired=!!last('many')||paired}
+   if(!pre&&!post&&!q)return
+   if(!en&&post?.role==='cop'&&!tokens.some(t=>t.role==='wh')&&!q)return
+   last('topic')
+   const slots=[],relation=()=>take('link')
+   const role=t=>({owner:t.meaning,title:en?t.word.replace(/^my/,'your'):t.meaning==='私'?'あなた':t.word,ownerSpan:t.span})
+   function slot(o,f,ref='explicit'){
+    slots.push({...role(o),label:f.word,field:f.meaning,predicateSpan:f.span,ref,
+     span:[Math.min(f.span[0],o.span[0]),Math.max(f.span[1],o.span[1])]})
+    semantic.refs.push(ref)
+   }
+   let first=take('det'),subject=take('owner')
+   if(subject){
+    if(!en&&!take('gen'))return
+    const field=take('field');if(!field)return
+    slot(subject,field)
+    if(a.length){
+     if(!relation())return
+     const possessive=take('possessive')
+     if(possessive){
+      const stated=take('field')
+      semantic.refs.push('unresolved')
+      semantic.unknown.push({kind:'person',position:1,span:possessive.span,field:stated?.meaning||field.meaning})
+     }else{
+     const second=take('owner')
+     if(second&&!en&&!take('gen'))return
+     let qualifier=take('when')
+     if(qualifier&&!(en?qualifier.word==='current':qualifier.word==='今'&&take('gen')))return
+     const missing=take('unknown')
+     if(missing){
+      if(!second||!q&&!pre&&!post)return
+      semantic.refs.push('unresolved')
+      semantic.unknown.push({kind:'attribute',position:1,owner:second.meaning,opaque:missing.word,span:missing.span})
+     }else{
+      const f=take('field')
+      if(qualifier&&!f||!f&&!second)return
+      slot(second||subject,f||field,(!second||!f)?'shared':'explicit')
+     }
+     }
+    }
+   }else{
+    const field=take('field')
+    if(!field||!(en?take('reverse'):take('topic')))return
+    const owner=take('owner');if(!owner)return
+    slot(owner,field,'topic')
+    if(relation()){
+     const other=take('owner');if(!other)return
+     slot(other,field,'shared')
+    }
+   }
+   if(a.length||paired&&semantic.refs.length!==2||new Set(slots.map(z=>z.owner+'/'+z.field)).size!==slots.length)return
+   semantic.act='read';semantic.relation=semantic.refs.length===2?'and':'single'
+   return {semantic,slots}
+  }
+  const goals=[],predicates=[]
+  function clause(){
+   const size=a.length
+   if(take('preface'))take('punct')
+   const when=take('when')
+   if(when&&!en&&['は','も'].includes(a[0]?.word))take('topic')
+   take('self');take('adv');take('feel');take('adv');take('adv')
+   let m=take('mood'),g=m?.meaning
+   if(!m&&take('need')){m=take('rest');if(!m)return;g=m.word.includes('quiet')?'quiet':'rest'}
+   if(!m&&take('stretch')){take('article');take('adv');if(!take('quality'))return;m=take('duration');if(!m)return;g='rest';semantic.time='recent'}
+   if(!m&&(!en||take('together'))){m=take('invite');if(m)take('brief');g='chat'}
+   if(!m||size===a.length)return
+   take('when');take('end')
+   goals.push(g);predicates.push(m.span);return true
+  }
+  if(!clause())return
+  const joint=take('link','contrast')
+  if(joint&&!clause())return
+  if(a.length||q&&!goals.includes('chat'))return
+  semantic.act='social';semantic.relation=joint?.role||'single'
+  const goal=goals.includes('chat')?'chat':new Set(goals).size>1?'mixed':goals[0]
+  return {semantic,slots:[],predicates,goal}
+ }
+ // Fixed symbolic codebook. No quantized value ever selects a person or authorizes an operation.
+ const symbols=[...new Set(['user','read','social','positive','current','none','unchecked','single','and','link','contrast','unspecified','person','attribute','unknown',...concept.values(),...db.people.values(),...db.fields.values()])]
+ const ids=new Map(symbols.map((s,i)=>[s,i]))
+ function encode(v){
+  if(Array.isArray(v))return v.map(encode)
+  if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,q])=>[k,encode(q)]))
+  return typeof v==='string'&&ids.has(v)?ids.get(v):v
+ }
+ function decode(v){
+  if(Array.isArray(v))return v.map(decode)
+  if(v&&typeof v==='object')return Object.fromEntries(Object.entries(v).map(([k,q])=>[k,decode(q)]))
+  return typeof v==='number'?symbols[v]:v
+ }
+ function key(f,level='adaptive'){const v=project(f,level);return JSON.stringify(level==='adaptive'?encode(v):v)}
+ function replay(seq,raw){
+  let cursor=0,restored=''
+  const gap=s=>/^[\s、,]*$/.test(s.normalize('NFKC'))
+  for(const atom of seq){
+   const [i,j]=atom.span
+   if(i<cursor||j<=i||j>raw.length||!gap(raw.slice(cursor,i)))return
+   const piece=raw.slice(i,j)
+   if(piece.normalize('NFKC').toLowerCase().replace(/’/g,"'")!==atom.word)return
+   restored+=raw.slice(cursor,i)+piece;cursor=j
+   if(!['punct','unknown'].includes(atom.role)&&terms.get(atom.role+'\0'+atom.word)?.meaning!==atom.meaning)return
+  }
+  return gap(raw.slice(cursor))?restored+raw.slice(cursor):undefined
+ }
+ function parse(t,raw,base,clock,start){
+  const m={state:'unparsed',paths:0,accepted:0,distinct:0}
+  const stop=state=>({stats:{...m,state}})
+  if(!base.span||raw.length>156||/[「」『』“”"<>;:{}=]|(?<!落ち着か)ない|ずに|禁止|使わ|忘れ|削除|停止|^もし|ならば|承認|資料|保存|実行|記録|送信|昨日|以前|昔の|\b(?:not|no|never|unless|if|said|told|was|were|past|ago|previous|delete|remove|ignore|save|use again|stop|send|approve)\b|n't\b/.test(t.text))return stop('scope')
+  const s=scan(t,raw)
+  if(s.issue)return stop(s.issue)
+  m.paths=s.paths.length
+  if(!m.paths)return stop('coverage')
+  const list=new Map()
+  for(const seq of s.paths){
+   if(clock()-start>=20)return stop('deadline')
+   const f=accept(seq,t.en)
+   if(!f)continue
+   const reconstructed=replay(seq,raw)
+   if(reconstructed!==raw)return stop('mismatch')
+   const restored=seq.map(a=>{
+    const word=reconstructed.slice(...a.span).normalize('NFKC').toLowerCase().replace(/’/g,"'")
+    return ['punct','unknown'].includes(a.role)?{role:a.role,word,span:a.span}:{...terms.get(a.role+'\0'+word),span:a.span}
+   })
+   const check=accept(ID(restored),t.en)
+   if(!check||JSON.stringify(check)!==JSON.stringify(f))return stop('mismatch')
+   m.accepted++;list.set(key(f),f)
+  }
+  m.distinct=list.size
+  if(list.size!==1)return stop(list.size?'conflict':'syntax')
+  const f=list.values().next().value
+  const {semantic,slots,predicates,goal}=f
+  return {stats:{...m,state:'candidate',gaps:semantic.unknown.length},frame:{...base,time:semantic.time,intent:semantic.act,slots,predicates,goal,pattern:'grammar55',unresolved:semantic.unknown,semantic}}
+ }
+ return {parse,scan,accept,key,replay,project,encode,decode,symbols}
+}
+module.exports={create}
+
+;return module.exports;})();
+modules.dispatch=(()=>{const module={exports:{}};const require={main:null};
+'use strict'
+function createResponseConnectome(def,realizer){
+const nodes=new Map(),edges=new Map(),actions=new Set(['validatePacket','resolveWithPINK','classifyOutcome','checkEvidenceShape','realize','preserveState','holdNoNewFact']);
+if(def?.schema!=='pink.sparse-connectome/1'||!Array.isArray(def.nodes)||!Array.isArray(def.edges)||def.maxSteps<1||def.maxSteps>64||def.nodes.length>64||def.edges.length>256)throw Error('graph-schema');
+for(const n of def.nodes){if(nodes.has(n.id)||typeof n.id!=='string'||(!n.terminal&&!actions.has(n.action)))throw Error('graph-node');nodes.set(n.id,n);}
+if(!nodes.has(def.start))throw Error('graph-start');
+for(const e of def.edges){const k=e.from+'\0'+e.event;if(edges.has(k)||!nodes.has(e.from)||!nodes.has(e.to)||nodes.get(e.from).terminal)throw Error('graph-edge');edges.set(k,e.to)}
+function guard(reason){return {state:'hold',reason,evidence:[],view:{learned:false,allowExternalAction:false}}}
+async function run(host,p){let ctx={p,raw:null,surface:null,reason:null},trace=[],state=def.start;
+const handlers={
+validatePacket(){if(!p||typeof p.text!=='string'||!p.text.trim()||p.text.length>32000||!['ja','en'].includes(p.lang??'ja')){ctx.reason='invalid-dialogue-input';return 'invalid'}return 'valid'},
+async resolveWithPINK(){try{ctx.raw=await host(p);return ctx.raw&&typeof ctx.raw==='object'?'resolved':'failed'}catch{ctx.reason='core-request-failed';return 'failed'}},
+classifyOutcome(){return ctx.raw.state==='explain'&&['lexical-fact','project-metadata'].includes(ctx.raw.sourceType)?'claim':'nonclaim'},
+checkEvidenceShape(){const e=ctx.raw.evidence;if(Array.isArray(e)&&e.length&&e.every(x=>x&&typeof x.text==='string'&&x.text.length)){return 'present'}ctx.reason='missing-source-evidence';return 'missing'},
+realize(){try{const v=realizer?.realize(ctx.raw,{lang:p.lang??'ja',mode:p.mode??'auto'});if(v&&v.semanticState===ctx.raw.state&&v.realizationOnly===true&&v.verifiedFactAdded===false&&v.automaticWrites===0&&typeof v.main==='string'){ctx.surface=v;return 'realized'}}catch{}return 'failed'},
+preserveState(){return 'pass'},
+holdNoNewFact(){ctx.raw=guard(ctx.reason??'unavailable');ctx.surface=null;return 'held'}
+};
+for(let i=0;i<def.maxSteps;i++){const n=nodes.get(state);if(n.terminal){trace.push({node:state,terminal:true});return {...ctx.raw,surface:ctx.surface,connectome:{id:def.id,trace,nodeCount:nodes.size,edgeCount:edges.size,learning:false,automaticAdoption:false}}}
+const event=await handlers[n.action](),next=edges.get(state+'\0'+event);if(!next)return guard('graph-unmapped-event');trace.push({node:state,event,next});state=next;}
+return guard('graph-budget')}
+return {run};
+}
+const dispatch={"schema":"pink.sparse-connectome/1","id":"pink.response.dispatch.v1","version":1,"start":"input","maxSteps":12,"nodes":[
+{"id":"input","action":"validatePacket"},{"id":"meaning","action":"resolveWithPINK"},{"id":"classify","action":"classifyOutcome"},{"id":"evidence","action":"checkEvidenceShape"},{"id":"surface","action":"realize"},{"id":"preserve","action":"preserveState"},{"id":"hold","action":"holdNoNewFact"},{"id":"done","terminal":true}],
+"edges":[
+{"from":"input","event":"valid","to":"meaning"},{"from":"input","event":"invalid","to":"hold"},
+{"from":"meaning","event":"resolved","to":"classify"},{"from":"meaning","event":"failed","to":"hold"},
+{"from":"classify","event":"claim","to":"evidence"},{"from":"classify","event":"nonclaim","to":"surface"},
+{"from":"evidence","event":"present","to":"surface"},{"from":"evidence","event":"missing","to":"hold"},
+{"from":"surface","event":"realized","to":"preserve"},{"from":"surface","event":"failed","to":"preserve"},
+{"from":"preserve","event":"pass","to":"done"},{"from":"hold","event":"held","to":"done"}]}
+const net=createResponseConnectome(dispatch,null)
+const inspect=text=>net.run(()=>null,{text,lang:/[ぁ-んァ-ン一-龥]/u.test(text)?'ja':'en'})
+module.exports={createResponseConnectome,dispatch,inspect}
+if(require.main===module)inspect(process.argv.slice(2).join(' ')).then(x=>console.log(JSON.stringify(x)))
+
+;return module.exports;})();
+
+(()=>{"use strict";
+const basis=modules.basis, grammar=modules.grammar, dispatch=modules.dispatch;
+const db={people:new Map([["ミント","mint"],["mint","mint"],["mint\u0027s","mint"],["シダー","cedar"],["cedar","cedar"],["cedar\u0027s","cedar"]]),fields:new Map([["色","color"],["color","color"],["場所","place"],["location","place"],["place","place"],["趣味","hobby"],["hobby","hobby"]])};
+const demo=Object.freeze({mint:Object.freeze({color:["緑","green"],place:["実験室","laboratory"],hobby:["読書","reading"]}),cedar:Object.freeze({color:["桃色","pink"],place:["図書室","library"],hobby:["パズル","puzzles"]})});
+
+const educationalRows=[["water",["水","water"],["水は、水素原子2個と酸素原子1個からなる分子（H₂O）を主成分とする物質です。","Water consists primarily of H₂O molecules, each containing two hydrogen atoms and one oxygen atom."],null,["H₂O（分子式）","H₂O (molecular formula)"],null],["oxygen",["酸素","oxygen"],["酸素は元素記号Oの元素です。通常の酸素ガスは酸素原子2個からなるO₂です。","Oxygen is the element O. Ordinary oxygen gas consists of O₂ molecules."],null,["O₂（通常の酸素ガスの分子式）","O₂ (molecular formula of ordinary oxygen gas)"],["O","O"]],["carbon",["炭素","carbon"],["炭素は元素記号Cの元素で、有機化合物の基本となる元素です。","Carbon is the element C and a fundamental constituent of organic compounds."],null,null,["C","C"]],["earth",["地球","earth","the earth"],["地球は太陽系の惑星で、太陽の周りを公転します。","Earth is a planet in the Solar System that orbits the Sun."]],["moon",["月","moon","the moon"],["月は地球の自然衛星です。自ら光を出すのではなく、主に太陽光を反射して見えます。","The Moon is Earth's natural satellite. It is visible mainly by reflecting sunlight."]],["light",["光","light"],["光は電磁波の一種です。可視光は人の目で感じられる波長範囲です。","Light is electromagnetic radiation. Visible light is the wavelength range detectable by the human eye."]],["sound",["音","音波","sound"],["音は物質中を伝わる機械的な波です。音の伝わる速さは媒質によって異なります。","Sound is a mechanical wave that travels through matter. Its speed depends on the medium."]],["speed",["速さ","速度","speed","velocity"],["速さは移動距離を時間で割った大きさです。速度は向きも持ちます。","Speed is distance divided by elapsed time; velocity also includes direction."],["メートル毎秒（m/s）","metre per second (m/s)"],["平均の速さ = 移動距離 ÷ 経過時間。平均速度（向きも含む） = 変位 ÷ 経過時間","average speed = distance / elapsed time; average velocity (including direction) = displacement / elapsed time"]],["density",["密度","質量密度","density","mass density"],["密度は単位体積あたりの質量です。","Mass density is mass per unit volume."],["kg/m³","kg/m³"],["ρ = m/V（質量 ÷ 体積）","ρ = m/V (mass / volume)"]],["mass",["質量","mass"],["質量は物体の慣性と関係する物理量です。重量（重力による力）とは区別します。","Mass is a physical quantity related to inertia. It is distinct from weight, a force due to gravity."],["キログラム（kg）","kilogram (kg)"]],["force",["力","force"],["力は物体の運動状態を変える原因になる物理量です。","Force is a physical quantity that can change an object's motion."],["ニュートン（N）","newton (N)"],["F = ma（質量一定の物体に働く合力）","F = ma (net force for constant mass)"]],["pressure",["圧力","pressure"],["圧力は面に垂直な力を、その面積で割った量です。","Pressure is perpendicular force per unit area."],["パスカル（Pa = N/m²）","pascal (Pa = N/m²)"],["p = F/A（一様な圧力）","p = F/A (uniform pressure)"]],["temperature",["温度","temperature"],["温度は熱的な状態を表す物理量です。熱は温度差によって移動するエネルギーを指します。","Temperature describes thermal state. Heat is energy transferred because of a temperature difference."],["ケルビン（K）。摂氏温度（℃）も使われます。","kelvin (K); degrees Celsius (°C) are also used"]],["current",["電流","electric current","current"],["電流は単位時間あたりに移動する電荷の量です。","Electric current is the rate at which electric charge passes a point."],["アンペア（A）","ampere (A)"],["平均電流 I = ΔQ/Δt","average current I = ΔQ/Δt"]],["energy",["エネルギー","energy"],["エネルギーは仕事や状態変化と関係する物理量です。孤立系では総エネルギーが保存されます。","Energy is a physical quantity associated with work and changes of state. Total energy is conserved in an isolated system."],["ジュール（J）","joule (J)"]],["pendulum",["振り子","単振り子","pendulum","simple pendulum"],["振り子は支点からつるされた物体が重力などで往復運動する仕組みです。","A pendulum is a suspended object that oscillates under gravity or another restoring force."],null,["単振り子の微小振幅近似：T ≈ 2π√(L/g)","Simple pendulum, small-angle approximation: T ≈ 2π√(L/g)"]],["photosynthesis",["光合成","photosynthesis"],["光合成は、光のエネルギーを利用して化学エネルギーを蓄える過程です。植物の酸素発生型光合成は二酸化炭素と水を使い、酸素を放出します。","Photosynthesis stores light energy as chemical energy. Oxygenic photosynthesis in plants uses carbon dioxide and water and releases oxygen."]],["evaporation",["蒸発","evaporation"],["蒸発は液体の表面から分子が気体になる現象です。沸点に達しなくても起こります。","Evaporation is the escape of molecules from a liquid surface into the gas phase. It can occur below the boiling point."]],["triangle",["三角形","triangle"],["三角形は3辺からなる多角形です。ユークリッド平面では内角の和は180度です。","A triangle is a polygon with three sides. In Euclidean geometry, its interior angles sum to 180 degrees."]],["prime",["素数","prime","prime number"],["素数は1より大きな整数のうち、正の約数が1と自分自身だけの数です。1は素数ではありません。","A prime number is an integer greater than 1 with exactly two positive divisors: 1 and itself. 1 is not prime."]]];
+educationalRows.push(...[["acceleration",["加速度","acceleration"],["加速度は単位時間あたりの速度の変化です。","Acceleration is the rate of change of velocity."],["m/s²","m/s²"],["平均加速度 = Δv/Δt","Average acceleration = Δv/Δt"]],["gravity",["重力","gravity","gravitation"],["質量をもつ物体同士は万有引力で引き合います。地表付近で物体に働く重力がその一例です。","Masses attract through gravitation; gravity near Earth's surface is one example."],null,null],["friction",["摩擦","摩擦力","friction"],["摩擦は接触面の相対運動やその傾向を妨げる力です。","Friction opposes relative motion or its tendency at contacting surfaces."],["N（力）","N (force)"]],["momentum",["運動量","momentum"],["運動量は質量と速度の積で、向きをもつ量です。","Momentum is the product of mass and velocity, and has direction."],["kg·m/s","kg·m/s"],["p = mv","p = mv"]],["frequency",["周波数","振動数","frequency"],["周波数は周期的な現象が単位時間あたりに繰り返される回数です。","Frequency counts repetitions of a periodic process per unit time."],["Hz","Hz"],["f = 1/T（一定周期）","f = 1/T (constant period)"]],["refraction",["屈折","refraction"],["波が異なる媒質の境界を通るとき、進行方向が変わることがあります。これを屈折と呼びます。","Refraction is a change of wave direction that can occur at a boundary between media."]],["atom",["原子","atom","atoms"],["原子は元素の化学的な性質を区別する基本単位です。原子核と電子からなります。","An atom is a fundamental unit distinguishing chemical elements; it contains a nucleus and electrons."]],["molecule",["分子","molecule","molecules"],["分子は複数の原子が結合してできる電気的に中性な粒子です。","A molecule is an electrically neutral particle made of bonded atoms."]],["ion",["イオン","ion","ions"],["イオンは正または負の電荷を帯びた原子または原子団です。","An ion is an atom or group of atoms carrying a net electric charge."]],["element",["元素","element","chemical element"],["元素は原子核の陽子数によって区別される原子の種類です。","A chemical element is a type of atom distinguished by its proton number."]],["mixture",["混合物","mixture"],["混合物は複数の物質が混ざったもので、組成は一定とは限りません。","A mixture contains multiple substances and need not have fixed composition."]],["condensation",["凝結","凝縮","condensation"],["凝結は気体が液体になる状態変化です。","Condensation is a phase change from gas to liquid."]],["cell",["細胞","cell","cells"],["細胞は生命体を構成する基本的な構造・機能単位です。","A cell is a fundamental structural and functional unit of life."]],["dna",["デオキシリボ核酸","dna","デオキシリボ核酸","deoxyribonucleic acid"],["DNAは多くの生物で遺伝情報を担う核酸です。","DNA is a nucleic acid that carries hereditary information in living organisms."]],["organ",["器官","臓器","organ"],["器官は複数の組織が協働して特定の機能を果たす構造です。","An organ is a structure in which tissues work together to perform particular functions."]],["ecosystem",["生態系","ecosystem"],["生態系は生物群集と、それを取り巻く物理的環境の相互作用を含む系です。","An ecosystem includes a community of organisms and its interactions with the physical environment."]],["respiration",["細胞呼吸","cellular respiration"],["細胞呼吸は細胞が有機物などの化学エネルギーを利用可能な形へ変換する過程です。","Cellular respiration transfers chemical energy from substances into usable forms within cells."]],["enzyme",["酵素","enzyme","enzymes"],["酵素は生体内などで化学反応を促進する触媒です。多くはタンパク質です。","Enzymes are catalysts in biological systems; most are proteins."]],["orbit",["公転","orbital motion","orbit"],["公転は天体が別の天体などの周りを軌道運動することです。","Orbital motion is the movement of one body along an orbit around another body or common centre."]],["rotation",["自転","rotation","axial rotation"],["自転は天体などが自身の軸の周りを回転することです。","Axial rotation is the turning of a body around its own axis."]],["solar",["太陽","sun","the sun"],["太陽は太陽系の中心にある恒星です。核融合によってエネルギーを生み出します。","The Sun is the star at the centre of the Solar System, powered by nuclear fusion."]],["weather",["天気","気象","weather"],["天気はある時刻・場所の大気の状態です。","Weather is the atmospheric state at a particular place and time."]],["climate",["気候","climate"],["気候は長期間にわたる気象の統計的な特徴です。","Climate describes statistical characteristics of weather over long periods."]],["plate",["プレート","地殻プレート","tectonic plate"],["プレートは地球の硬い表層（リソスフェア）を構成する大きな板状の部分です。","A tectonic plate is a large rigid section of Earth's lithosphere."]],["fraction",["分数","fraction","fractions"],["分数は分母を0としない二つの数の比を表す表記です。","A fraction represents a ratio with a nonzero denominator."]],["ratio",["比","比率","ratio"],["比は二つの量の大きさの関係を表します。","A ratio expresses the relative size of two quantities."]],["area",["面積","area"],["面積は平面や表面の広さを表す量です。","Area measures the extent of a plane region or surface."],["m²","m²"]],["volume",["体積","volume"],["体積は空間に占める大きさを表す量です。","Volume measures the amount of space occupied."],["m³","m³"]],["circle",["円","circle"],["円は平面上で一定の点から等距離にある点の集合です。","A circle is the set of points in a plane at a fixed distance from a centre."],null,["円周の長さ C = 2πr","Circumference C = 2πr"]],["probability",["確率","probability"],["確率は事象が起こる可能性を0から1の数で表す指標です。","Probability is a number from 0 to 1 quantifying the chance of an event."]]]);
+const relationDetails={"evaporation":{"why":["液面付近の分子の一部が周囲との相互作用に打ち勝つだけのエネルギーをもち、気相へ移るためです。","Some molecules near the surface have enough energy to escape into the gas phase."],"example":["濡れた布が乾くこと。","A wet cloth drying."]},"condensation":{"why":["気体が冷却されるなどして飽和状態を超えると、分子が集まり液体になります。","If vapour becomes supersaturated, for example by cooling, molecules can gather into liquid."],"example":["冷たいコップの外側につく水滴。","Water droplets forming outside a cold glass."]},"refraction":{"why":["境界を斜めに通過するとき、波の伝播速度が変わると進行方向も変わり得ます。","When a wave crosses a boundary obliquely, a change in propagation speed can change its direction."],"example":["水中のストローが曲がって見えること。","A straw appearing bent in water."]},"photosynthesis":{"why":["光を吸収した色素が反応を駆動し、そのエネルギーを化学エネルギーに変換します。","Light-absorbing pigments drive reactions that convert light energy into chemical energy."],"example":["緑色植物の葉が日光を利用する過程。","The process by which green plant leaves use sunlight."]},"friction":{"why":["接触する面同士の微細な凹凸や分子間相互作用などが、相対運動に抵抗します。","Microscopic surface structure and intermolecular interactions can resist relative motion."],"example":["机の上を滑る箱が減速すること。","A box slowing as it slides across a table."]},"gravity":{"example":["地面付近で物体が落下する現象。","An object falling near Earth's surface."]},"frequency":{"example":["毎秒2回振動する現象の周波数は2 Hzです。","Two oscillations per second has a frequency of 2 Hz."]},"acceleration":{"example":["毎秒速度が2 m/sずつ増える直線運動は加速度2 m/s²です。","Straight-line motion gaining 2 m/s each second has acceleration 2 m/s²."]},"atom":{"example":["水素原子、酸素原子。","Hydrogen and oxygen atoms."]},"molecule":{"example":["水分子 H₂O、酸素分子 O₂。","H₂O and O₂ molecules."]},"ion":{"example":["Na⁺、Cl⁻。","Na⁺ and Cl⁻."]},"mixture":{"example":["空気、食塩水。","Air and salt water."]},"cell":{"example":["植物の葉の細胞、酵母の細胞。","Plant leaf cells and yeast cells."]},"organ":{"example":["心臓、植物の葉。","A heart and a plant leaf."]},"ecosystem":{"example":["池の生物と水・光・温度などの環境。","A pond's organisms and their water, light and thermal environment."]},"enzyme":{"example":["デンプン分解に関わるアミラーゼ。","Amylase, involved in breaking down starch."]},"orbit":{"example":["地球が太陽の周りを公転すること。","Earth orbiting the Sun."]},"rotation":{"example":["地球が自転軸の周りを回ること。","Earth spinning around its axis."]},"weather":{"example":["ある日の雨や風の状態。","Rain and wind conditions on a particular day."]},"climate":{"example":["長年の月別気温や降水量の傾向。","Long-term patterns of monthly temperature and precipitation."]},"fraction":{"example":["3/4 は4等分したうちの3に相当します。","3/4 represents three of four equal parts."]},"ratio":{"example":["赤い球2個と青い球3個の個数の比は2:3です。","The count ratio of two red and three blue balls is 2:3."]},"probability":{"example":["公平な硬貨で表が出る確率は1/2です。","A fair coin has probability 1/2 of landing heads."]},"triangle":{"example":["正三角形、直角三角形。","Equilateral and right triangles."]},"prime":{"example":["2、3、5、7。","2, 3, 5 and 7."]},"pendulum":{"example":["小さな振幅で往復する振り子時計の振り子。","A clock pendulum oscillating with small amplitude."]},"density":{"example":["質量2 kg、体積1 m³なら密度2 kg/m³です。","A mass of 2 kg in 1 m³ has density 2 kg/m³."]},"sound":{"example":["弦の振動から空気を通じて伝わる音。","Sound travelling through air from a vibrating string."]},"light":{"example":["太陽から地球へ届く可視光。","Visible light reaching Earth from the Sun."]},"circle":{"example":["中心から半径1 cmのすべての点。","All points 1 cm from a centre."]}};
+const contrastRows={"atom|molecule":["原子は元素を区別する単位、分子は原子が結合した中性粒子です。","An atom distinguishes an element; a molecule consists of bonded atoms."],"condensation|evaporation":["蒸発は液体から気体へ、凝結は気体から液体へ向かう変化です。","Evaporation goes from liquid to gas; condensation goes from gas to liquid."],"climate|weather":["天気は特定の時刻と場所、気候は長期間の統計的特徴です。","Weather concerns a particular time and place; climate concerns long-term statistics."],"orbit|rotation":["公転は別の天体などの周り、自転は自らの軸の周りの運動です。","Orbital motion is around another body or common centre; axial rotation is around one's own axis."],"acceleration|speed":["速さは移動の速さ、加速度は速度が変わる割合です。","Speed measures how fast motion is; acceleration measures the rate of change of velocity."],"area|volume":["面積は表面の広さ、体積は空間の大きさです。","Area measures surface extent; volume measures occupied space."],"light|sound":["光は電磁波で真空も伝わり、音は物質を必要とする機械的な波です。","Light is electromagnetic and can propagate through vacuum; sound is a mechanical wave requiring matter."],"cell|organ":["細胞は生命の基本単位、器官は複数の組織が協働する構造です。","Cells are basic units of life; organs contain tissues working together."]};
+const educational=new Map(), aliases=new Map();
+for(const [id,words,definition,unit,formula,symbol] of educationalRows){
+ educational.set(id,Object.freeze({name:[words[0],words.find(w=>/^[a-z]/.test(w))??words[0]],definition,unit,formula,symbol,...(relationDetails[id]??{})}));
+ for(const w of words){aliases.set(w,id);db.people.set(w,id);if(/^[a-z]/.test(w))db.people.set(w+"'s",id);}
+}
+const relationAliases=new Map([["定義","definition"],["意味","definition"],["説明","definition"],["definition","definition"],["meaning","definition"],["単位","unit"],["unit","unit"],["si unit","unit"],["units","unit"],["公式","formula"],["式","formula"],["化学式","formula"],["formula","formula"],["equation","formula"],["chemical formula","formula"],["記号","symbol"],["元素記号","symbol"],["symbol","symbol"],["element symbol","symbol"],["例","example"],["具体例","example"],["example","example"],["examples","example"],["仕組み","why"],["理由","why"],["mechanism","why"],["reason","why"]]);
+for(const [w,k] of relationAliases)db.fields.set(w,k);
+let focus=null;
+const relationLabel={definition:["定義","definition"],unit:["単位","unit"],formula:["式","formula"],symbol:["記号","symbol"],why:["仕組み","mechanism"],example:["例","example"],contrast:["違い","difference"]};
+function educationFrame(t,raw){
+ const rawx=t.text.trim();
+ // Exact scope rejection. No write, execution, quotation or negative/conditional intent is ever accepted.
+ if(/[「」『』“”"<>;:{}=\x60]|使わ|非公開|非表示|禁止|制限|削除|消去|変更|忘れ|保存|実行|送信|承認|登録|秘密|内緒|停止|とは聞いていない|ない|^もし|ならば|\b(?:not|no|never|unless|if|said|told|delete|remove|ignore|save|stop|send|approve|hide|block|private|secret|change|store|remember|forget|execute|publish|update|disable|reveal)\b|n't\b/.test(rawx))return null;
+ const x=rawx.replace(/[?!.。…]+$/,"").trim();
+ let expr,rel="definition",style="single",context=false,m;
+ // Read the requested relation independently of the subject.
+ if(t.en){
+  if((m=x.match(/^why does (.+?) (?:occur|happen)$/))){expr=m[1];rel="why";}
+  else if(/^(?:why does it (?:occur|happen)|how does it work|why\??)$/.test(x)){context=true;rel="why";}
+  else if(/^(?:what is it|what does it mean|explain it)$/.test(x)){context=true;}
+  else if((m=x.match(/^(?:give me |show me |can you give me |what(?: is|\x27s) )?(?:an? )?examples? (?:of|for) (.+?)(?: please)?$/))){expr=m[1];rel="example";}
+  else if(/^(?:give me |show me )?(?:an? )?examples?(?: of it)?$/.test(x)){context=true;rel="example";}
+  else if(/^(?:and )?its (?:example|examples)$/.test(x)){context=true;rel="example";}
+  else if((m=x.match(/^how does (.+?) work$/))){expr=m[1];rel="why";}
+  else if((m=x.match(/^(?:(?:what(?:'s| is) (?:the )?|tell me (?:the )?|explain (?:the )?)?difference between|compare) (.+?) and (.+)$/))){expr=m[1]+" and "+m[2];style="compare";}
+  else if((m=x.match(/^(?:(?:what(?:'s| is| are) (?:the )?|tell me (?:the )?|give me (?:the )?|explain (?:the )?)?)(definition|meaning|si unit|units?|chemical formula|formula|equation|element symbol|symbol) (?:of|for) (.+)$/))){rel=relationAliases.get(m[1]);expr=m[2];}
+  else if((m=x.match(/^(?:what(?:'s| is| are) (?:the )?|tell me (?:the )?|give me (?:the )?)?(?:(?:its|the) )?(definition|meaning|si unit|units?|chemical formula|formula|equation|element symbol|symbol)$/))){rel=relationAliases.get(m[1]);context=true;}
+  else if((m=x.match(/^(?:and |what(?:'s| is) )?its (si unit|units?|formula|symbol|definition)$/))){rel=relationAliases.get(m[1]);context=true;}
+  else if((m=x.match(/^(.+?)'s (definition|meaning|si unit|units?|formula|equation|element symbol|symbol)$/))){expr=m[1];rel=relationAliases.get(m[2]);}
+  else if((m=x.match(/^(?:what(?:'s| is| are)|define|explain|tell me about|meaning of|could you explain|can you explain|what do you mean by) (.+?)(?: please)?$/)))expr=m[1];
+  else if(aliases.has(x))expr=x;
+  else return null;
+ }else{
+  if((m=x.match(/^なぜ(.+?)(?:が|は)(?:起こる|起きる|起こりますか|起きますか)(?:の|のですか|んですか)?$/))){expr=m[1];rel="why";}
+  else if(/^(?:なぜ(?:起こる|起きる)(?:の|のですか)?|どういう仕組み|それはどういう仕組み|なぜ)$/.test(x)){context=true;rel="why";}
+  else if(/^(?:それって何|それは何|それとは|それはどういう意味)(?:ですか)?$/.test(x)){context=true;}
+  else if(/^(?:その|それの)?(?:例|具体例)(?:は|を)?(?:教えて(?:ください)?|挙げて|何(?:ですか)?)?$/.test(x)){context=true;rel="example";}
+  else if((m=x.match(/^(.+?)の(?:例|具体例)(?:は|を)?(?:教えて(?:ください)?|挙げて|何(?:ですか)?)?$/))){expr=m[1];rel="example";}
+  else if(/^(?:その|それの)?(?:仕組み|理由)(?:は|を)?(?:教えて(?:ください)?|何(?:ですか)?)?$/.test(x)){context=true;rel="why";}
+  else if((m=x.match(/^(.+?)の(?:仕組み|理由)(?:は|を)?(?:教えて(?:ください)?|何(?:ですか)?)?$/))){expr=m[1];rel="why";}
+  else if((m=x.match(/^(.+?)と(.+?)の違い(?:は|を)?(?:何(?:ですか|かな)?|教えて|知りたい)?$/))){expr=m[1]+"と"+m[2];style="compare";}
+  else if((m=x.match(/^(?:その|それの|それって)?(定義|意味|説明|単位|公式|化学式|式|元素記号|記号)(?:は|を|って)?(?:何(?:ですか|かな)?|教えて|知りたい|なんですか|なに)?$/))){rel=relationAliases.get(m[1]);context=true;}
+  else if((m=x.match(/^(.+?)の(定義|意味|説明|単位|公式|化学式|式|元素記号|記号)(?:は|を|って)?(?:何(?:ですか|かな)?|教えて|知りたい|なんですか|なに)?$/))){expr=m[1];rel=relationAliases.get(m[2]);}
+  else if((m=x.match(/^(.+?)(?:とは|って|は)(?:何(?:ですか|なの|かな|だっけ)?|なに(?:ですか|なの|かな)?|なん(?:ですか|だっけ|なの)?|どういう意味(?:ですか)?)?$/)))expr=m[1];
+  else if((m=x.match(/^(.+?)について(?:教えて(?:ください)?|説明して(?:ください)?|知りたい)$/)))expr=m[1];
+  else if(aliases.has(x))expr=x;
+  else return null;
+ }
+ let subjects;
+ if(context){
+  if(!focus)return {unresolvedFocus:true,rel};
+  subjects=[educational.get(focus).name[t.en?1:0]];
+ }else subjects=expr.split(t.en?/\s+(?:and|as well as)\s+/:/と|、/).map(s=>s.trim());
+ if(!subjects.length||subjects.length>2||subjects.some(s=>!s||s.length>30))return null;
+ const slots=[],unknown=[];
+ for(const s of subjects){const id=aliases.get(s)??aliases.get(s.replace(/^(?:the|a|an) /,""));
+  if(id){if(slots.some(a=>a.owner===id))return null;slots.push({owner:id,field:rel,ref:context?"focus":"explicit"});}
+  else{
+   // A noun-shaped unknown is retained only alongside a known educational subject.
+   if(!(t.en?/^[a-z][a-z -]{1,25}$/.test(s):/^[\p{Script=Han}\p{Script=Katakana}ー]{1,12}$/u.test(s)))return null;
+   unknown.push({kind:"attribute",opaque:s});
+  }
+ }
+ if(!slots.length)return null;
+ const semantic={act:"read",speaker:"user",polarity:"positive",quoted:false,time:"current",authority:"none",evidence:"unchecked",relation:style==="compare"?"contrast":subjects.length>1?"and":"single",unknown};
+ return {slots,semantic,context,style,rel,subjectCount:subjects.length};
+}
+
+const shortDefinitions={"water":["水はH₂Oという分子が集まったものです。","Water is made mainly of H₂O molecules."],"oxygen":["酸素はOという元素で、酸素ガスはふつうO₂です。","Oxygen is element O; ordinary oxygen gas is O₂."],"carbon":["炭素はCという元素で、有機物の多くに含まれます。","Carbon is element C, found in many organic substances."],"earth":["地球は太陽の周りを回る惑星です。","Earth is a planet orbiting the Sun."],"moon":["月は地球の周りを回る天然の衛星です。","The Moon is Earth's natural satellite."],"light":["光は目で見えるものも含む電磁波です。","Light is electromagnetic radiation, including the visible range."],"sound":["音は空気などの物質を伝わる振動の波です。","Sound is a vibration travelling as a wave through matter."],"speed":["速さは移動距離を時間で割った量です。速度は向きも持ちます。","Speed is distance per unit time; velocity also has direction."],"density":["密度は同じ大きさの空間にどれだけ質量があるかです。","Density is how much mass is in a given volume."],"mass":["質量は物体の動かしにくさに関わる量です。","Mass relates to an object's resistance to changes in motion."],"force":["力は物体の動きを変え得る働きです。","A force can change how an object moves."],"pressure":["圧力は面に押す力を面積で割った量です。","Pressure is the perpendicular pushing force divided by area."],"temperature":["温度は物体の熱的な状態を表す量です。","Temperature describes how hot or cold something is."],"current":["電流は電荷が流れる割合です。","Current is the rate of electric charge flow."],"energy":["エネルギーは仕事や状態変化に関わる量です。","Energy is a quantity involved in work and change."],"pendulum":["振り子はつるされた物が往復する仕組みです。","A pendulum is a suspended object that swings back and forth."],"photosynthesis":["光合成は光のエネルギーを化学エネルギーに変える過程です。","Photosynthesis converts light energy into stored chemical energy."],"evaporation":["蒸発は液体の表面から気体へ変わることです。","Evaporation is liquid changing to gas at its surface."],"triangle":["三角形は3本の辺をもつ図形です。","A triangle has three sides."],"prime":["素数は1より大きく、1と自分自身だけで割り切れる整数です。","A prime is an integer greater than 1 divisible only by 1 and itself."],"acceleration":["加速度は速度がどれだけ速く変化するかです。","Acceleration measures how quickly velocity changes."],"gravity":["重力は質量と関わる引力です。","Gravity is attraction associated with mass."],"friction":["摩擦は接触面で滑りを妨げる力です。","Friction resists sliding between surfaces."],"momentum":["運動量は質量に速度を掛けた量です。","Momentum is mass multiplied by velocity."],"frequency":["周波数は1秒あたりの繰り返しの回数です。","Frequency counts repetitions each second."],"refraction":["屈折は波が別の媒質へ進むときに曲がることです。","Refraction is a wave bending when it enters another medium."],"atom":["原子は元素を区別する基本単位です。","An atom is a basic unit of a chemical element."],"molecule":["分子は原子が結合した電気的に中性な粒子です。","A molecule is a neutral particle made of bonded atoms."],"ion":["イオンは電荷をもつ原子や原子団です。","An ion is a charged atom or group of atoms."],"element":["元素は陽子数で決まる原子の種類です。","An element is a type of atom determined by proton number."],"mixture":["混合物は複数の物質が混ざったものです。","A mixture contains more than one substance."],"condensation":["凝結は気体が液体になることです。","Condensation is gas becoming liquid."],"cell":["細胞は生物の基本的な構造・機能単位です。","A cell is a basic unit of living organisms."],"dna":["DNAは遺伝情報を担う物質です。","DNA carries hereditary information."],"organ":["器官は組織が協力して働く構造です。","An organ is a structure made of tissues working together."],"ecosystem":["生態系は生物と周囲の環境を合わせた系です。","An ecosystem includes living organisms and their surrounding environment."],"respiration":["細胞呼吸は細胞が化学エネルギーを使える形にする過程です。","Cellular respiration makes chemical energy usable within cells."],"enzyme":["酵素は生体内などで反応を速める触媒です。","An enzyme speeds up chemical reactions as a catalyst."],"orbit":["公転は別の天体などの周りを回る運動です。","Orbital motion is movement around another body or common centre."],"rotation":["自転は自分の軸の周りを回る運動です。","Rotation is turning around one's own axis."],"solar":["太陽は太陽系の中心にある恒星です。","The Sun is the star at the centre of the Solar System."],"weather":["天気は特定の時と場所の大気の状態です。","Weather is the state of the atmosphere at a given time and place."],"climate":["気候は長い期間の天気の統計的な特徴です。","Climate describes long-term weather statistics."],"plate":["プレートは地球の硬い表層を分ける大きな板状部分です。","A tectonic plate is a large rigid piece of Earth's outer layer."],"fraction":["分数は分母が0でない比の表し方です。","A fraction represents a ratio with a nonzero denominator."],"ratio":["比は2つの量の大きさの関係です。","A ratio compares the sizes of two quantities."],"area":["面積は面の広さです。","Area measures the size of a surface."],"volume":["体積は空間に占める大きさです。","Volume measures occupied space."],"circle":["円は中心から同じ距離にある点を集めた図形です。","A circle consists of points equally far from its centre."],"probability":["確率は起こりやすさを0から1で表します。","Probability measures chance on a scale from 0 to 1."]};
+const alternativeExamples={"evaporation":["水たまりが少しずつ小さくなること。","A puddle gradually drying."],"condensation":["冷えた窓に水滴が付くこと。","Droplets forming on a cold window."],"friction":["歩く時に靴と地面の間で滑りを妨げる力。","The force that resists slipping between shoes and the ground while walking."],"refraction":["光がガラスのプリズムを通るときに進む方向が変わること。","Light changing direction as it passes through a glass prism."],"photosynthesis":["藻類が光を利用して化学エネルギーを蓄える過程。","Algae using light to store chemical energy."],"sound":["太鼓の振動が空気を通じて耳に届くこと。","Drum vibrations reaching the ear through air."],"light":["電球から届く可視光。","Visible light emitted by a lamp."],"frequency":["10回の振動が5秒間で起きると、平均周波数は2 Hzです。","Ten oscillations in five seconds give an average frequency of 2 Hz."],"triangle":["二等辺三角形。","An isosceles triangle."],"prime":["11や13も素数です。","11 and 13 are also prime numbers."],"atom":["炭素原子。","A carbon atom."],"molecule":["二酸化炭素分子 CO₂。","A carbon dioxide molecule CO₂."],"mixture":["砂と水を混ぜたもの。","Sand mixed with water."],"cell":["タマネギの表皮細胞。","An onion epidermal cell."],"organ":["肺。","A lung."],"weather":["ある日の曇りや気温。","Cloud cover and temperature on a particular day."],"climate":["数十年にわたる季節ごとの気温の統計。","Decades of seasonal temperature statistics."],"fraction":["1/2 は等しく2つに分けたうちの1つに相当します。","1/2 is one of two equal parts."],"ratio":["水2杯と水1杯の量の比は2:1です。","The ratio of two cups of water to one cup is 2:1."],"probability":["公平な6面さいころで1が出る確率は1/6です。","A fair six-sided die has probability 1/6 of showing one."],"density":["質量3 kg、体積2 m³なら密度1.5 kg/m³です。","A mass of 3 kg occupying 2 m³ has density 1.5 kg/m³."]};
+const shortReasons={evaporation:["表面の分子の一部が液体から抜け出せるためです。","Some surface molecules have enough energy to escape."],condensation:["飽和を超えた蒸気の分子が集まって液体になるためです。","Molecules gather into liquid when vapour becomes supersaturated."],refraction:["境界で波の速さが変わると、斜めに進む波の向きも変わり得るためです。","A wave crossing obliquely may bend when its speed changes at a boundary."],photosynthesis:["光を吸収する色素が化学反応を駆動するためです。","Light-absorbing pigments power chemical reactions."],friction:["接している面の凹凸や分子の相互作用が滑りに抵抗するためです。","Surface texture and molecular interactions resist sliding."]};
+let dialogue=null, scienceState=null;
+const li=lang=>lang==="en"?1:0;
+function nameOf(id,lang){return educational.get(id)?.name[li(lang)]??"";}
+function clearContext(){focus=null;dialogue=null;scienceState=null;}
+function singleCtx(owner,field,shown=[],exampleIndex=-1){return {owners:[owner],field,shown:[...new Set(shown)],exampleIndex};}
+function eduEvidence(owner,field,lang,variant=""){
+ const row=educational.get(owner);let value=row?.[field];
+ if(variant==="short")value=field==="definition"?shortDefinitions[owner]:field==="why"?shortReasons[owner]:null;
+ if(variant==="alternative")value=alternativeExamples[owner];
+ if(!value)return null;
+ const fieldName=field==="definition"&&variant==="short"?["やさしい定義","simple definition"]:field==="why"&&variant==="short"?["やさしい仕組み","simple mechanism"]:field==="example"&&variant==="alternative"?["別の例","another example"]:relationLabel[field];
+ return {text:nameOf(owner,lang)+" · "+fieldName[li(lang)]+": "+value[li(lang)],source:"education-demo/"+owner+"/"+field+(variant?"/"+variant:"")};
+}
+function responseFromContext(ctx,records,lang,action,lead="",tail="",partial=false){
+ const known=records.filter(Boolean);
+ if(!known.length)return contextHold(lang,"context-no-verified-fact",["この項目の追加説明は未登録です。","No additional explanation is registered for this topic."],ctx);
+ // The actual public grammar projects each grounded relation; no private reasoning or inferred facts are output.
+ const slots=known.flatMap(z=>{const p=z.source.split("/");return p[1]==="contrast"?p[2].split("|").map(owner=>({owner,field:"contrast"})):[{owner:p[1],field:p[2]+(p[3]?"/"+p[3]:"")}];});
+ const semantic={act:"read",speaker:"user",polarity:"positive",quoted:false,time:"current",authority:"none",evidence:"unchecked",relation:slots.length>1?"and":"single",unknown:[]};
+ const project=parser.project({semantic,slots}),code=parser.encode(project);
+ const diagnostic={dialogue:action,context:ctx?.owners??[],projection:project,code,codeRoundtrip:JSON.stringify(parser.decode(code))===JSON.stringify(project),identity:basis.ID(project)===project};
+ return {state:"explain",sourceType:"lexical-fact",answer:(lead?lead+"\n":"")+known.map(z=>z.text).join("\n")+(tail?"\n"+tail:""),evidence:known,partial,diagnostic,dialogueContext:partial?null:ctx,educationFocus:!partial&&ctx?.owners?.length===1&&!ctx.pending?ctx.owners[0]:null};
+}
+function contextHold(lang,reason,messages,keep=null){return {state:"hold",reason,answer:messages[li(lang)],evidence:[],diagnostic:{dialogue:reason,context:keep?.owners??[]},dialogueContext:keep,educationFocus:keep?.owners?.length===1&&!keep.pending?keep.owners[0]:null};}
+function askOne(lang,action){
+ if(dialogue?.owners?.length===2){
+  const choices=dialogue.owners.map(id=>nameOf(id,lang));
+  return contextHold(lang,"context-choose-one",["「"+choices[0]+"」と「"+choices[1]+"」のどちらについてですか？","Which one do you mean: "+choices[0]+" or "+choices[1]+"?"],{owners:[...dialogue.owners],field:dialogue.field,pending:"choose",requested:action,shown:dialogue.shown??[],exampleIndex:dialogue.exampleIndex??-1,fields:dialogue.fields??[]});
+ }
+ return contextHold(lang,"context-topic-missing",["どの学習項目についてですか？","Which learning topic do you mean?"]);
+}
+function comparisonReply(ctx,lang){
+ const [a,b]=ctx.owners;
+ const key=[a,b].sort().join("|"),pair=Object.hasOwn(contrastRows,key)?contrastRows[key]:null;
+ if(pair){
+  const row={text:(lang==="en"?"Difference: ":"違い: ")+pair[li(lang)],source:"education-demo/contrast/"+key};
+  return responseFromContext({...ctx,field:"contrast"},[row],lang,"difference");
+ }
+ return responseFromContext(ctx,[eduEvidence(a,"definition",lang),eduEvidence(b,"definition",lang)],lang,"difference","",lang==="en"?"A specific difference between these two is not registered. Only their definitions are available.":"この組み合わせの具体的な違いは未登録です。両者の定義のみを示します。",true);
+}
+function contextualReply(action,ctx,lang){
+ if(ctx?.pending==="field-choice"&&action==="simple")return clarifyField06(ctx,lang);
+ if(!ctx?.owners?.length||ctx.pending)return askOne(lang,action);
+ if(action==="difference"){
+  if(ctx.owners.length===2)return comparisonReply(ctx,lang);
+  const name=nameOf(ctx.owners[0],lang);
+  return contextHold(lang,"context-comparator-missing",["「"+name+"」を何と比べますか？","What would you like to compare "+name+" with?"],{...ctx,pending:"compare"});
+ }
+ if(ctx.owners.length!==1)return askOne(lang,action);
+ const owner=ctx.owners[0],field=ctx.field==="contrast"?"definition":ctx.field,row=educational.get(owner);
+ if(action.startsWith("field:")){const k=action.slice(6);return responseFromContext(singleCtx(owner,k,[k],-1),[eduEvidence(owner,k,lang)],lang,action);}
+ if(action==="meaning")return responseFromContext(singleCtx(owner,"definition",["definition"],ctx.exampleIndex),[eduEvidence(owner,"definition",lang)],lang,"meaning");
+ if(action==="simple-topic")return responseFromContext(singleCtx(owner,"definition",["definition","definition/short"],ctx.exampleIndex),[eduEvidence(owner,"definition",lang,"short")],lang,"simple-topic");
+ if(action==="simple"){
+  if(ctx.fields?.length>1)return clarifyField06(ctx,lang);
+  const simplified=eduEvidence(owner,field,lang,"short");
+  const original=field==="example"&&ctx.exampleIndex===1?eduEvidence(owner,field,lang,"alternative"):eduEvidence(owner,field,lang);
+  if(!simplified)return responseFromContext(ctx,[original],lang,"simple",lang==="en"?"The shortest registered explanation is:":"登録済みの最も短い説明です。");
+  return responseFromContext({...ctx,shown:[...new Set([...(ctx.shown??[]),field+"/short"])]},[simplified],lang,"simple");
+ }
+ if(action==="detail"){
+  // More detail means another registered relation; keep the original topic and do not invent any facts.
+  const shown=new Set(ctx.shown??[field]);
+  const order=field==="definition"?["why","example","formula","unit","symbol"]:["definition","why","example","formula","unit","symbol"];
+  const chosen=order.filter(k=>row?.[k]&&!shown.has(k)).slice(0,2);
+  if(!chosen.length){
+   const original=field==="example"&&ctx.exampleIndex===1?eduEvidence(owner,field,lang,"alternative"):eduEvidence(owner,field,lang);
+   return responseFromContext(ctx,[original],lang,"detail","",lang==="en"?"No further registered detail is available.":"これ以上の詳しい登録情報はありません。",true);
+  }
+  const next={...ctx,shown:[...shown,...chosen],exampleIndex:chosen.includes("example")?0:ctx.exampleIndex};
+  return responseFromContext(next,chosen.map(k=>eduEvidence(owner,k,lang)),lang,"detail",lang==="en"?"Additional registered information about "+nameOf(owner,lang)+":":nameOf(owner,lang)+"についての補足です。");
+ }
+ if(action==="another-example"||action==="example"){
+  let idx=action==="another-example"?(ctx.exampleIndex===0?1:ctx.exampleIndex===1?2:0):0;
+  const record=idx===0?eduEvidence(owner,"example",lang):idx===1?eduEvidence(owner,"example",lang,"alternative"):null;
+  if(!record)return contextHold(lang,"context-example-unavailable",["この項目にはこれ以上の登録済みの例がありません。","No further registered example is available for this topic."],ctx);
+  return responseFromContext(singleCtx(owner,"example",[...(ctx.shown??[]),"example"],idx),[record],lang,action);
+ }
+ return null;
+}
+function dialogueReply(t,lang){
+ const raw=t.text.trim(),x=raw.replace(/[?!.。…]+$/,"").trim(),noQuestion=!/[?？]/.test(raw);
+ // Only exact complete dialogue acts can reuse context. Unsupported predicates, quotes, conditionals and negation are never stripped away.
+ const ack=noQuestion&&/^(?:はい|うん|そうですね|なるほど|わかりました|分かりました|ありがとう(?:ございます)?|了解(?:です)?|そうなんですね|yes|yeah|yep|ok|okay|i see|got it|understood|thanks|thank you)$/.test(x);
+ if(ack){
+  const thanks=/ありがとう|thank|thanks/.test(x);
+  const body=thanks?["どういたしまして。","You're welcome."]:dialogue?.owners?.length===1&&!dialogue.pending?["はい。"+nameOf(dialogue.owners[0],lang)+"について、ほかにも聞けます。","Sure. You can ask another question about "+nameOf(dialogue.owners[0],lang)+"."]:["はい。質問があればどうぞ。","Sure. Ask a question whenever you're ready."];
+  return {state:"respond",answer:body[li(lang)],evidence:[],diagnostic:{dialogue:thanks?"thanks":"acknowledgement"},dialogueContext:dialogue,educationFocus:focus};
+ }
+ if(/^(?:いいえ|違う|違います|いえ|no|nope|that is wrong|that's wrong|not that)$/.test(x))return contextHold(lang,"context-correction",["どの部分を訂正したいですか？","Which part would you like to correct?"]);
+ if(/^(?:話題を変え(?:よう|たい|て)|別の話を(?:しよう|したい)|別の話題|new topic|another topic|change the subject|let's change the subject)$/.test(x))return {state:"respond",answer:lang==="en"?"What topic shall we discuss next?":"次は何について話しましょうか？",evidence:[],diagnostic:{dialogue:"topic-change"}};
+ if(/^(?:元気(?:ですか)?|how are you|how are you doing)$/.test(x))return {state:"respond",answer:lang==="en"?"I'm a local learning demo, ready to help with a question.":"私は端末内の学習用チャットです。質問があればどうぞ。",evidence:[],diagnostic:{dialogue:"social-check"}};
+ let action=null;
+ if(/^(?:can you make one of those simpler|could you simplify one of those|どちらかを簡単に)$/.test(x))action="simple-topic";
+ else if(/^(?:もっと(?:簡単|かんたん)に(?:説明して(?:ください)?)?|もう少し(?:簡単|かんたん)に|もっと(?:わかりやすく|分かりやすく)|簡単に言うと|やさしく(?:説明して)?|わかりやすく(?:説明して)?|簡単に(?:説明して)?|make it (?:simpler|easier)|simpler(?: please)?|explain it (?:more simply|in simple terms)|explain more simply|(?:say|put) it more simply|in plain language|in simpler terms|could you simplify (?:that|it)|simplify (?:that|it)|can you simplify (?:that|it))$/.test(x))action="simple";
+ else if(/^(?:もう少し詳しく(?:教えて(?:ください)?)?|もうちょっと詳しく|少し詳しく|詳しくお願いします|もっと詳しく(?:説明して(?:ください)?)?|詳しく(?:教えて|説明して)?|くわしく(?:教えて)?|tell me more(?: about it)?|a little more detail|more detail(?:s)?(?: please)?|explain (?:it )?in more detail|could you elaborate(?: on that)?|elaborate(?: please)?|can you elaborate(?: on that)?)$/.test(x))action="detail";
+ else if(/^(?:どういう意味(?:ですか)?|どういうこと(?:ですか)?|それってどういう意味(?:ですか)?|what does (?:it|that) mean|what do you mean|what is it|explain it)$/.test(x))action="meaning";
+ else if(/^(?:具体的にはどんな例|具体例を挙げてください|その具体例を挙げてください)$/.test(x))action="example";
+ else if(/^(?:他にはどういう例がある|ほかにはどういう例がある|もう1つの例を教えてください|もう一つの例を教えてください|別の例(?:は|を)?(?:教えて(?:ください)?|挙げて)?|他の例(?:は|を)?(?:教えて(?:ください)?)?|他に例(?:は|を)?|ほかの例(?:は|を)?|もう一つ例(?:を教えて)?|もう1つ例(?:を教えて)?|another example(?: please)?|one more example|(?:give|show) me another example(?: please)?|one more example(?: please)?|a different example(?: please)?)$/.test(x))action="another-example";
+ else if(/^(?:違い(?:は|を)?(?:教えて|何(?:ですか)?)?|何が違う(?:の|んですか)?|どう違いますか|どう違う(?:の)?|difference(?: please)?|what(?:'s| is) the difference|how are they different)$/.test(x))action="difference";
+ if(dialogue?.pending&&action===null){
+  // A clarification is accepted only as an exact known concept (or explicit first/second for a pair).
+  let candidate=x.replace(/^(?:with |compared to )/,"").replace(/(?:と|との比較)$/,"").trim();
+  let owner=aliases.get(candidate)??aliases.get(candidate.replace(/^(?:the|a|an) /,""));
+  if(dialogue.pending==="choose"){
+   if(/^(?:一つ目|1つ目|前者|first|the first one)$/.test(candidate))owner=dialogue.owners[0];
+   if(/^(?:二つ目|2つ目|後者|second|the second one)$/.test(candidate))owner=dialogue.owners[1];
+   if(owner&&dialogue.owners.includes(owner)){
+    const ctx={...singleCtx(owner,dialogue.field==="contrast"?"definition":dialogue.field,dialogue.shown??[],dialogue.exampleIndex??-1),fields:dialogue.fields??[]};
+    return contextualReply(dialogue.requested,ctx,lang);
+   }
+  }else if(dialogue.pending==="compare"&&owner&&owner!==dialogue.owners[0])return comparisonReply({owners:[dialogue.owners[0],owner],field:"definition",shown:[],exampleIndex:-1},lang);
+ }
+ if(action!==null)return contextualReply(action,dialogue,lang);
+ return null;
+}
+
+function educationAnswer(t,raw,lang){
+ const f=educationFrame(t,raw);
+ if(!f)return null;
+ if(f.unresolvedFocus)return askOne(lang,f.rel==="example"?"example":f.rel==="definition"?"meaning":f.rel==="unit"?"field:unit":f.rel==="formula"?"field:formula":f.rel==="symbol"?"field:symbol":f.rel==="why"?"field:why":"meaning");
+ const actual=parser.parse(t,raw,{span:[0,raw.length]},()=>performance.now(),performance.now());
+ let selected=f;
+ if(!f.context&&f.style!=="compare"&&actual.frame?.intent==="read"){
+  const a=actual.frame;
+  // Use original grammar only if semantic bindings agree exactly with the wrapper's explicit slots.
+  if(a.slots?.length===f.slots.length&&a.slots.every((s,i)=>s.owner===f.slots[i].owner&&s.field===f.slots[i].field)&&
+      a.semantic?.authority==="none"&&!a.semantic.quoted&&a.semantic.polarity==="positive"){
+   selected={...f,slots:a.slots,semantic:{...a.semantic,unknown:f.semantic.unknown}};
+  }
+ }
+ const project=parser.project(selected),encoded=parser.encode(project);
+ const roundtrip=JSON.stringify(parser.decode(encoded))===JSON.stringify(project);
+ const diagnostic={grammar:actual.stats.state,education: selected===f?"explicit query grammar":"published Dialogue56 grammar",context:f.context,projection:project,code:encoded,codeRoundtrip:roundtrip,identity:basis.ID(project)===project};
+ const known=[],missing=[...f.semantic.unknown];
+ for(const s of selected.slots){
+  const item=educational.get(s.owner),value=item?.[s.field];
+  if(!value){missing.push({kind:"field",owner:s.owner,field:s.field});continue;}
+  const name=item.name[lang==="en"?1:0],field=relationLabel[s.field][lang==="en"?1:0];
+  known.push({text:name+" · "+field+": "+value[lang==="en"?1:0],source:"education-demo/"+s.owner+"/"+s.field});
+ }
+ if(!known.length)return {state:"hold",reason:"education-property-unknown",answer:lang==="en"?"The topic is known, but this demo has no verified entry for that requested property. Try its definition.":"その学習項目はありますが、指定された属性の定義はこの試用版にありません。「定義」を聞いてください。",evidence:[],diagnostic};
+ const partial=missing.length>0;
+ const pair=f.style==="compare"&&!partial&&f.slots.length===2?f.slots.map(s=>s.owner).sort().join("|"):null;
+ const contrast=pair&&Object.hasOwn(contrastRows,pair)?contrastRows[pair]:null;
+ if(contrast)known.push({text:(lang==="en"?"Difference: ":"違い: ")+contrast[lang==="en"?1:0],source:"education-demo/contrast/"+pair});
+ const body=known.map(o=>o.text).join("\n")+(f.style==="compare"&&!contrast?(lang==="en"?"\nThis comparison displays each definition only.":"\nこの比較は両者の定義の提示に限ります。"):"")+(partial?(lang==="en"?"\nOther requested items are unknown in this demo.":"\nほかの項目はこの試用版では不明です。"):"");
+ return {state:"explain",sourceType:"lexical-fact",answer:body,evidence:known,partial,diagnostic,educationFocus:!partial&&f.subjectCount===1?selected.slots[0].owner:null,dialogueContext:partial?null:{owners:selected.slots.map(s=>s.owner),field:f.style==="compare"?"contrast":f.rel,shown:[f.rel],exampleIndex:f.rel==="example"?0:-1}};
+}
+
+const parser=grammar.create(db,{},basis.ID), net=dispatch.createResponseConnectome(dispatch.dispatch,null);
+const fold=s=>s.normalize("NFKC").toLowerCase().replace(/’/g,"'");
+const jp=s=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(s);
+function normalize(raw,lang){
+ let text="",ranges=[],i=0;
+ for(const char of raw){const piece=fold(char),start=i;i+=char.length;text+=piece;for(let j=0;j<piece.length;j++)ranges.push([start,i]);}
+ if(text!==fold(raw))return null;
+ return {text,en:lang==="en",range:(a,b)=>{
+   if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||a>=b||b>ranges.length)return;
+   if(a&&ranges[a-1][0]===ranges[a][0]||b<ranges.length&&ranges[b-1][0]===ranges[b][0])return;
+   return [ranges[a][0],ranges[b-1][1]];
+ }};
+}
+const names={mint:["ミント","Mint"],cedar:["シダー","Cedar"]}, fields={color:["色","color"],place:["場所","location"],hobby:["趣味","hobby"]};
+const label=(table,key,lang)=>Object.hasOwn(table,key)?table[key][lang==="en"?1:0]:String(key??"");
+function hold(lang,why="unsupported",extra={}){return {state:"hold",reason:why,answer:lang==="en"?"I cannot determine that within this demo. Try one of the example questions. No data was changed.":"この試用版の範囲では判断できません。質問例をお試しください。データは変更していません。",evidence:[],...extra};}
+
+const MAXQ=10n**60n;
+const absn=n=>n<0n?-n:n;
+function calcErr(code){const e=new Error(code);e.calcCode=code;throw e;}
+function gcd(a,b){a=absn(a);b=absn(b);while(b){const r=a%b;a=b;b=r;}return a||1n;}
+function rational(n,d=1n){if(!d)calcErr("division-zero");if(d<0n){n=-n;d=-d;}const g=gcd(n,d);n/=g;d/=g;if(absn(n)>MAXQ||d>MAXQ)calcErr("magnitude-limit");return {n,d};}
+function numberQ(s){
+ if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(s)||s.replace(/[+\-.]/g,"").length>18)calcErr("number-limit");
+ const negative=s[0]==="-";const t=s.replace(/^[+-]/,"");const [a,b=""]=t.split(".");
+ return rational((negative?-1n:1n)*BigInt((a||"0")+b),10n**BigInt(b.length));
+}
+function combineQ(a,op,b){if(op==="+")return rational(a.n*b.d+b.n*a.d,a.d*b.d);if(op==="-")return rational(a.n*b.d-b.n*a.d,a.d*b.d);if(op==="*")return rational(a.n*b.n,a.d*b.d);return rational(a.n*b.d,a.d*b.n);}
+function formatQ(q){
+ const sign=q.n<0n?"-":"", n=absn(q.n), whole=n/q.d;let rem=n%q.d;
+ if(!rem)return {text:sign+whole.toString(),exact:true};
+ let digits="";
+ for(let i=0;i<12&&rem;i++){rem*=10n;digits+=(rem/q.d).toString();rem%=q.d;}
+ if(!rem)return {text:sign+whole.toString()+"."+digits,exact:true};
+ // Fraction remains exact. Decimal is explicitly marked truncated rather than falsely rounded.
+ const display=digits.slice(0,8),fraction=q.n.toString()+"/"+q.d.toString();
+ return {text:fraction+" ≈ "+sign+whole.toString()+"."+display,exact:false};
+}
+function parseExpression(expr){
+ if(/\d\s+\d|[\d.]\s+\.|\.\s+\d/.test(expr))calcErr("syntax");
+ const text=expr.replace(/\s+/g,""), tokens=[];let p=0;
+ while(p<text.length){
+  const n=text.slice(p).match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+  if(n){tokens.push({number:n[0]});p+=n[0].length;}
+  else if("+-*/()".includes(text[p]))tokens.push({op:text[p++]});
+  else calcErr("syntax");
+  if(tokens.length>80)calcErr("token-limit");
+ }
+ let i=0,depth=0;
+ function atom(){
+  if(++depth>24)calcErr("depth-limit");const t=tokens[i++];if(!t)calcErr("syntax");
+  let v;
+  if(t.number!==undefined)v=numberQ(t.number);
+  else if(t.op==="("){v=add();if(tokens[i++]?.op!==")")calcErr("syntax");}
+  else if(t.op==="+"||t.op==="-"){v=atom();if(t.op==="-")v=rational(-v.n,v.d);}
+  else calcErr("syntax");
+  depth--;return v;
+ }
+ function multiply(){let v=atom();while(["*","/"].includes(tokens[i]?.op)){const op=tokens[i++].op;v=combineQ(v,op,atom());}return v;}
+ function add(){let v=multiply();while(["+","-"].includes(tokens[i]?.op)){const op=tokens[i++].op;v=combineQ(v,op,multiply());}return v;}
+ const v=add();if(i!==tokens.length)calcErr("syntax");return v;
+}
+const unitTable=new Map();
+function unit(dim,label,factor,aliases){const obj=Object.freeze({dim,label,factor});for(const a of aliases.split("|"))unitTable.set(a,obj);}
+unit("length","mm",rational(1n,1000n),"mm|millimeter|millimeters|millimetre|millimetres|ミリメートル|ミリ");
+unit("length","cm",rational(1n,100n),"cm|centimeter|centimeters|centimetre|centimetres|センチメートル|センチ");
+unit("length","m",rational(1n),"m|meter|meters|metre|metres|メートル");
+unit("length","km",rational(1000n),"km|kilometer|kilometers|kilometre|kilometres|キロメートル");
+unit("mass","mg",rational(1n,1000n),"mg|milligram|milligrams|ミリグラム");
+unit("mass","g",rational(1n),"g|gram|grams|グラム");
+unit("mass","kg",rational(1000n),"kg|kilogram|kilograms|キログラム");
+unit("time","ms",rational(1n,1000n),"ms|millisecond|milliseconds|ミリ秒");
+unit("time","s",rational(1n),"s|sec|secs|second|seconds|秒");
+unit("time","min",rational(60n),"min|mins|minute|minutes|分");
+unit("time","h",rational(3600n),"h|hr|hrs|hour|hours|時間");
+const cleanUnit=s=>s.trim().replace(/\s+/g," ");
+function calcHold(lang,reason){
+ const messages={"division-zero":["ゼロで割ることはできません。","Division by zero is undefined."],"unit-dimension":["単位の種類が異なるため換算できません。","These units measure different dimensions and cannot be converted."],"unit-unknown":["この試用版に登録されていない単位です。","The requested unit is not supported by this demo."],"magnitude-limit":["計算範囲を超えています。","The calculation exceeds the bounded numeric range."],"number-limit":["数値の形式または桁数が対応範囲外です。","The number format or digit count is outside the supported range."],"syntax":["式の形式を確認してください。四則演算と括弧のみ対応します。","Please check the expression. Only arithmetic and parentheses are supported."]};
+ const msg=(messages[reason]??["この試用版の計算範囲を超えています。","The request is outside this demo's bounded calculation scope."])[lang==="en"?1:0];
+ return {state:"hold",reason:"calc-"+reason,answer:msg,evidence:[],diagnostic:{calculator:"hold",reason}};
+}
+function calcResponse(lang,formula,result,suffix="",note="",kind="arithmetic"){
+ const displayed=formatQ(result);
+ const label=lang==="en"?"Calculation":"計算";
+ const body=label+": "+formula+"\n"+(lang==="en"?"Result":"結果")+": "+displayed.text+(suffix?" "+suffix:"")+(displayed.exact?"":lang==="en"?" (decimal truncated to 8 places; fraction exact)":"（小数は8桁で打ち切り、分数は厳密値）")+(note?"\n"+note:"");
+ return {state:"explain",sourceType:"lexical-fact",answer:body,evidence:[{text:formula,source:"calculation-demo/"+kind}],diagnostic:{calculator:kind,formula,exactFraction:result.n.toString()+"/"+result.d.toString(),decimalExactWithinLimit:displayed.exact}};
+}
+function calculateIntent(t,lang){
+ if(!t)return null;
+ let x=t.text.trim().replace(/[?。!]+$/,"").trim().replace(/[−–]/g,"-").replace(/×/g,"*").replace(/÷/g,"/");
+ if(!x||x.length>156)return null;
+ // Commands, quotations, conditionals and explicit negation cannot be interpreted as mathematical requests.
+ if(/[「」『』“”"<>;:{}\x60]|禁止|非表示|削除|消去|実行|保存|送信|変更|承認|登録|秘密|内緒|^もし|ならば|ない|\b(?:not|no|never|unless|if|delete|remove|ignore|save|stop|send|approve|hide|change|store|execute|publish|update|disable)\b|n't\b/.test(x))return null;
+ let m,amount,from,to;
+ const num="([+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+))";
+ if(lang==="en"){
+  const lead="(?:(?:please )?(?:convert|change)\\s+|what is\\s+|how much is\\s+)?";
+  m=x.match(new RegExp("^"+lead+num+"\\s*(.+?)\\s+(?:to|in|into)\\s+(.+?)(?: please)?\\.?$"));
+  if(m){amount=m[1];from=m[2];to=m[3];}
+  if(!m){
+   m=x.match(new RegExp("^how many\\s+(.+?)\\s+(?:are in|is|are)\\s+"+num+"\\s*(.+?)\\.?$"));
+   if(m){to=m[1];amount=m[2];from=m[3];}
+  }
+ }else{
+  m=x.match(new RegExp("^"+num+"\\s*([^\\s]+?|.+?)\\s*(?:を|から|は|=)\\s*(?:何)?\\s*(.+?)(?:に(?:換算(?:して|する|してください|したい)?|変換(?:して|する|してください)?|直して|すると)?|ですか|かな|でしょうか|だっけ|で)?$"));
+  if(m){amount=m[1];from=m[2];to=m[3];}
+ }
+ if(amount!==undefined){
+  const a=unitTable.get(cleanUnit(from)),b=unitTable.get(cleanUnit(to));
+  // A query like 2+3=... is not a unit request. Other requested units are explicitly held.
+  if(!/[\d+\-*/()]/.test(from+to)&&/[a-z\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(from+to)){
+   if(!a||!b)return calcHold(lang,"unit-unknown");
+   if(a.dim!==b.dim)return calcHold(lang,"unit-dimension");
+   try{const q=numberQ(amount),ratio=combineQ(a.factor,"/",b.factor),v=combineQ(q,"*",ratio);
+    const ratioText=ratio.d===1n?ratio.n.toString():ratio.n.toString()+"/"+ratio.d.toString();
+    const formula=amount+" "+a.label+" × ("+ratioText+" "+b.label+"/"+a.label+")";
+    return calcResponse(lang,formula,v,b.label,lang==="en"?"Conversion uses the fixed same-dimension unit ratio.":"同じ種類の単位の固定換算比を使用。","unit");
+   }catch(e){return calcHold(lang,e.calcCode??"syntax");}
+  }
+ }
+ let expr=x,explicit=false;
+ if(lang==="en"){
+  const req=expr.match(/^(?:(?:please )?(?:calculate|compute|evaluate)|what(?:'s| is)|how much is|can you calculate) (.+?)(?: please)?$/);
+  if(req){expr=req[1];explicit=true;}
+  expr=expr.replace(/\bdivided by\b/g,"/").replace(/\bmultiplied by\b/g,"*").replace(/\btimes\b/g,"*").replace(/\bplus\b/g,"+").replace(/\bminus\b/g,"-");
+ }else{
+  const req=expr.match(/^(?:計算(?:して|してください|すると)|計算してほしい|計算式)\s*[:：]?\s*(.+)$/);
+  if(req){expr=req[1];explicit=true;}
+  const suffix=expr.match(/^(.+?)(?:を(?:計算(?:して(?:ください)?|する)|求めて(?:ください)?)|は(?:いくつ(?:ですか)?|何(?:ですか)?|なん(?:ですか)?)?|の答え(?:は|を教えて)?|=)$/);
+  if(suffix){expr=suffix[1];explicit=true;}
+  expr=expr.replace(/足す|たす/g,"+").replace(/引く|ひく/g,"-").replace(/掛ける|かける/g,"*").replace(/割る|わる/g,"/");
+ }
+ if(/\d\.$/.test(expr)&&/\./.test(expr.slice(0,-1)))expr=expr.slice(0,-1);
+ const bare=/^[\d\s.+\-*/()]+$/.test(expr)&&/\d/.test(expr);
+ if(!bare){
+  if(explicit&&/\d/.test(expr)||/^\s*[+-]?\d.*(?:[+*/()]|を計算)/.test(expr))return calcHold(lang,"syntax");
+  return null;
+ }
+ if(!explicit&&!/[+\-*/()]/.test(expr))return null;
+ try{const result=parseExpression(expr);return calcResponse(lang,expr.replace(/\*/g,"×").replace(/\//g,"÷"),result);}
+ catch(e){return calcHold(lang,e.calcCode??"syntax");}
+}
+
+
+const relation06=new Map(relationAliases);
+for(const [w,k] of [["definitions","definition"],["meanings","definition"],["formulas","formula"],["equations","formula"],["chemical formulas","formula"],["symbols","symbol"],["element symbols","symbol"],["mechanisms","why"],["reasons","why"],["具体例","example"],["しくみ","why"],["説明","definition"]])relation06.set(w,k);
+function list06(s,en){return s.split(en?/\s+(?:and|as well as)\s+|,\s*/: /と(?!は|いう|して)|、|および|及び/).map(x=>x.trim());}
+function fields06(s,en,allowUnknown=false){
+ const parts=list06(s,en).map(x=>en?x.replace(/^(?:the|an?|some) /,""):x);
+ if(!parts.length||parts.length>3)return null;
+ const f=parts.map(x=>relation06.get(x)??(allowUnknown&&(en?/^[a-z][a-z-]*(?: [a-z][a-z-]*)?$/.test(x)&&!/\b(?:what|which|how|why|when|and|or|if|not|is|are|of|for|to|its|their|it|both|this|that|do|does|yes|no|change|send|save|delete)\b/.test(x):/^[\p{Script=Han}\p{Script=Katakana}ー]{1,8}$/u.test(x))?"unknown:"+x:null));return f.every(Boolean)&&new Set(f).size===f.length?f:null;
+}
+function subjects06(s,en){
+ const parts=list06(s,en);if(!parts.length||parts.length>2)return null;
+ const owners=[];
+ for(let phrase of parts){
+  if(!phrase||phrase.length>40)return null;
+  const id=aliases.get(phrase)??aliases.get(phrase.replace(/^(?:the|a|an) /,""));
+  if(id){if(owners.some(a=>a.owner===id))return null;owners.push({owner:id});continue;}
+  phrase=en?phrase.replace(/^(?:the|a|an) /,""):phrase;
+  // Unknowns must be noun-shaped, bounded, and must not contain query fragments, conditions or relation markers.
+  if(en?!/^[a-z][a-z-]*(?: [a-z][a-z-]*){0,2}$/.test(phrase)||/\b(?:what|which|whose|how|why|when|where|and|or|if|not|is|are|was|were|does|do|did|of|for|to|with|its|their|it|both|there|that|this|the|can|could|would|will|yesterday|today|tomorrow|unit|units|formula|formulas|symbol|definition|meaning|example|mechanism|reason|change)\b/.test(phrase):!/^\p{Script=Han}[\p{Script=Han}\p{Script=Katakana}ー]{0,11}$|^[\p{Script=Katakana}ー]{1,12}$/u.test(phrase))return null;
+  owners.push({opaque:phrase});
+ }
+ return owners;
+}
+function scope06(x){
+ // Exact negative/acknowledgement turns are handled separately by the old dialogue router. No arbitrary predicate is stripped.
+ return /[「」『』“”"<>;:{}=\x60]|禁止|非公開|非表示|使わ|忘れ|消去|削除|停止|保存|送信|実行|承認|登録|秘密|内緒|ない|じゃなく|ではなく|ずに|もし|ならば|だったら|過去の|昨日|以前|明日|今日の|いま現在|最新の|場合|という条件|あるいは|もしくは|または|\b(?:not|no|never|unless|if|said|told|delete|remove|ignore|save|stop|send|approve|hide|change|store|remember|forget|execute|publish|update|disable|reveal|private|secret|yesterday|tomorrow|today|ago|previous|past|was|were|when|while|provided|assuming|except|or)\b|n't\b/.test(x);
+}
+function context06(fields,mode,ctx){
+ const owners=ctx?.owners&&!ctx.pending?ctx.owners:[];
+ if(mode==="both"){
+  if(owners.length!==2)return {need:"both",fields};
+ }else if(owners.length!==1)return {need:"one",fields};
+ return {owners:owners.map(owner=>({owner})),fields,ref:mode};
+}
+function explicit06(owners,fields,kind="read"){return {owners,fields,ref:"explicit",kind};}
+function clause06(x,en,ctx,{strict=false}={}){
+ x=x.trim().replace(/[?!.。…]+$/,"").trim();
+ let m,q=x,lead=false,variant=false;
+ if(en){
+  // Question and politeness prefixes are independent from the concept and field.
+  q=q.replace(/^and\s+/,"");
+  if((m=q.match(/^(?:(?:could|can|would) you |please )?(?:tell me|give me|give|show me|explain|describe) (.+?)(?: please)?$/))){q=m[1];lead=true;variant=true;}
+  q=q.replace(/^(?:please )/,"");
+  if((m=q.match(/^what does (.+?) mean$/))){
+   const name=m[1];if(/^(?:it|that)$/.test(name))return {...context06(["definition"],"one",ctx),variant:true};
+   const owners=subjects06(name,en);return owners?{...explicit06(owners,["definition"]),variant:true}:null;
+  }
+  if((m=q.match(/^what (.+?) (?:is|are|means?)$/))){
+   const owners=subjects06(m[1],en);return owners?{...explicit06(owners,["definition"]),variant:true}:null;
+  }
+  if((m=q.match(/^how (?:does|do) (.+?) (?:work|happen|occur)$/))){
+   if(/^(?:it|that)$/.test(m[1]))return {...context06(["why"],"one",ctx),variant:true};
+   const owners=subjects06(m[1],en);return owners?{...explicit06(owners,["why"]),variant:true}:null;
+  }
+  if((m=q.match(/^what(?:'s| is| are| about) (.+)$/))){q=m[1];lead=true;}
+  q=q.replace(/^the /,"");
+  if((m=q.match(/^(its|their) (.+)$/))){
+   const fields=fields06(m[2],en);return fields?{...context06(fields,m[1]==="their"?"both":"one",ctx),variant:fields.length>1||m[1]==="their"||variant}:null;
+  }
+  if((m=q.match(/^(.+?) (?:of|for) (?:it|that|both|them|both of them)$/))){
+   const fields=fields06(m[1],en);if(!fields)return null;
+   const both=/\b(?:both|them)\b/.test(q);return {...context06(fields,both?"both":"one",ctx),variant:true};
+  }
+  if((m=q.match(/^(.+?) (?:of|for) (.+)$/))){
+   const fields=fields06(m[1],en,true),owners=subjects06(m[2],en);return fields&&owners?{...explicit06(owners,fields),variant:fields.length>1||fields.some(f=>f.startsWith("unknown:"))||!relationAliases.has(m[1].replace(/^(?:the|an?|some) /,""))||variant}:null;
+  }
+  if((m=q.match(/^(.+?)'s (.+)$/))){
+   const fields=fields06(m[2],en,true),owners=subjects06(m[1],en);return fields&&owners?{...explicit06(owners,fields),variant:fields.length>1||fields.some(f=>f.startsWith("unknown:"))||variant}:null;
+  }
+  const fields=fields06(q,en);
+  if(fields&&!strict)return {...context06(fields,"one",ctx),variant:fields.length>1||variant};
+  if(strict||!lead)return null;
+  const owners=subjects06(q,en);return owners?{...explicit06(owners,["definition"]),variant}:null;
+ }
+ // Japanese has a subject/field ordering distinct from English, but both create the same slots.
+ if((m=q.match(/^(.+?)(?:というのは|とは|って)(?:どういう(?:現象|もの|こと|意味)|どんな(?:現象|もの|こと)|何のこと|何|なん|なに)(?:ですか|なの|かな|でしょうか)?$/))){
+  const owners=subjects06(m[1],en);return owners?{...explicit06(owners,["definition"]),variant:true}:null;
+ }
+ if((m=q.match(/^(.+?)を(?:説明して(?:ください)?|教えて(?:ください)?)$/))){
+  const owners=subjects06(m[1],en);if(owners)return {...explicit06(owners,["definition"]),variant:true};
+ }
+ q=q.replace(/(?:は|を|って)?(?:何(?:ですか|かな|でしょうか)?|なんですか|なに|教えて(?:ください)?|知りたい|挙げて(?:ください)?|説明して(?:ください)?)$/,"").replace(/[はを]$/,"").trim();
+ if((m=q.match(/^(その|それの|それらの|両方の|2つの|二つの)(.+)$/))){
+  const fields=fields06(m[2],en);return fields?{...context06(fields,/^(?:両方の|2つの|二つの|それらの)$/.test(m[1])?"both":"one",ctx),variant:true}:null;
+ }
+ if((m=q.match(/^(.+?)の(.+)$/))){
+  const fields=fields06(m[2],en,true),owners=subjects06(m[1],en);return fields&&owners?{...explicit06(owners,fields),variant:fields.length>1||fields.some(f=>f.startsWith("unknown:"))}:null;
+ }
+ const fields=fields06(q,en);if(fields&&!strict)return {...context06(fields,"one",ctx),variant:fields.length>1};
+ return null;
+}
+function collect06(parts){
+ const slots=[],missing=[],seen=new Set();let variant=parts.length>1;
+ for(const part of parts){
+  if(part.need)return {need:part.need,fields:part.fields,variant:true};
+  variant=variant||part.variant;
+  for(const a of part.owners)for(const field of part.fields){
+   const key=(a.owner?"id:"+a.owner:"unknown:"+a.opaque)+"/"+field;
+   if(seen.has(key))continue;seen.add(key);
+   if(a.owner)slots.push({owner:a.owner,field,ref:part.ref});else missing.push({kind:"person",opaque:a.opaque,field});
+  }
+ }
+ if(!slots.length||slots.length+missing.length>4)return null;
+ return {slots,missing,variant};
+}
+function query06(t){
+ const x=t.text.trim().replace(/[?!.。…]+$/,"").trim(),en=t.en,ctx=dialogue;
+ let m;
+ if(en&&(m=x.match(/^how are (.+?) and (.+?) different$/))){
+  const owners=subjects06(m[1]+" and "+m[2],en);if(owners?.length===2&&owners.every(z=>z.owner))return {comparison:owners.map(z=>z.owner),variant:true};
+ }
+ // Whole shared-attribute structure first. If it cannot parse, split only fully formed independent clauses.
+ const whole=clause06(x,en,ctx);
+ if(whole){
+  const result=collect06([whole]);
+  if(result&&result.variant)return result;
+ }
+ // Full interrogative clauses may refer to a single subject explicitly established in the same turn.
+ if(en&&/\s+and\s+what(?:'s| is| are| does)\s+/.test(x)){
+  const texts=x.split(/\s+and\s+(?=what(?:'s| is| are| does)\s+)/);if(texts.length>1&&texts.length<=3){
+   const parts=[];let local=ctx;
+   for(const part of texts){const q=clause06(part,en,local);if(!q||q.need){parts.length=0;break;}parts.push(q);const ids=q.owners.filter(o=>o.owner).map(o=>o.owner);local=ids.length===1&&q.owners.length===1?{owners:ids}:null;}
+   if(parts.length===texts.length){const r=collect06(parts);if(r)return r;}
+  }
+  return {ambiguous:true,variant:true};
+ }
+ const tokens=list06(x,en);
+ if(tokens.length<2||tokens.length>7)return null;
+ const candidates=new Map(),sep=en?" and ":"と";
+ // Full-clause partitions, max 64, with an explicit relation in each segment. No guessed shared predicate.
+ for(let mask=1;mask<(1<<(tokens.length-1));mask++){
+  const segments=[];let first=0;
+  for(let k=0;k<tokens.length-1;k++)if(mask&(1<<k)){segments.push(tokens.slice(first,k+1).join(sep));first=k+1;}segments.push(tokens.slice(first).join(sep));if(segments.length>3)continue;
+  const parsed=segments.map(s=>clause06(s,en,ctx,{strict:true}));
+  if(parsed.some(p=>!p||p.need||p.ref!=="explicit"))continue;
+  const r=collect06(parsed);if(!r)continue;
+  const key=JSON.stringify([r.slots.map(z=>z.owner+"/"+z.field).sort(),r.missing.map(z=>z.opaque+"/"+z.field).sort()]);candidates.set(key,r);
+ }
+ if(candidates.size===1)return candidates.values().next().value;
+ if(candidates.size>1)return {ambiguous:true,variant:true};
+ return null;
+}
+function clarify06(q,lang){
+ if(q.need==="one"&&dialogue?.owners?.length===2&&!dialogue.pending){
+  const choices=dialogue.owners.map(id=>nameOf(id,lang));
+  return contextHold(lang,"context-choose-one",["「"+choices[0]+"」と「"+choices[1]+"」のどちらについてですか？","Which one do you mean: "+choices[0]+" or "+choices[1]+"?"],{owners:[...dialogue.owners],pending:"query06",fields:[...q.fields]});
+ }
+ return contextHold(lang,q.need==="both"?"context-two-topics-missing":"context-topic-missing",q.need==="both"?["どの2つの学習項目ですか？","Which two learning topics do you mean?"]:["どの学習項目についてですか？","Which learning topic do you mean?"]);
+}
+function response06(q,lang){
+ if(q.need)return clarify06(q,lang);
+ if(q.ambiguous)return contextHold(lang,"coordinate-ambiguous",["どの項目のどの属性を聞きたいですか？","Which property of which topic do you mean?"]);
+ if(q.comparison)return comparisonReply({owners:q.comparison,field:"definition",shown:[],exampleIndex:-1},lang);
+ const known=[],missing=[...q.missing],owners=[...new Set(q.slots.map(s=>s.owner))],fields=[...new Set(q.slots.map(s=>s.field))];
+ for(const s of q.slots){const item=s.field.startsWith("unknown:")?null:eduEvidence(s.owner,s.field,lang);if(item)known.push(item);else missing.push({kind:"field",owner:s.owner,field:s.field});}
+ if(!known.length)return contextHold(lang,"education-property-unknown",["その学習項目はありますが、指定された属性の定義はこの試用版にありません。「定義」を聞いてください。","The topic is known, but this demo has no verified entry for that requested property. Try its definition."]);
+ const semantic={act:"read",speaker:"user",polarity:"positive",quoted:false,time:"current",authority:"none",evidence:"unchecked",relation:q.slots.length+q.missing.length>1?"and":"single",unknown:missing};
+ const project=parser.project({semantic,slots:q.slots}),code=parser.encode(project);
+ const roundtrip=JSON.stringify(parser.decode(code))===JSON.stringify(project),identity=basis.ID(project)===project;
+ if(!roundtrip||!identity)return hold(lang,"semantic-coordinate-roundtrip");
+ const partial=missing.length>0,details=missing.map(m=>(m.owner?nameOf(m.owner,lang):m.opaque)+" · "+(relationLabel[m.field]?.[li(lang)]??m.field.replace(/^unknown:/,"")));
+ const tail=partial?(lang==="en"?"Unregistered in this demo: ":"この試用版では不明: ")+details.join(" / "):"";
+ const ctx=partial?null:{owners,field:fields.includes("definition")?"definition":fields[0],fields,shown:fields,exampleIndex:fields.includes("example")?0:-1};
+ return {state:"explain",sourceType:"lexical-fact",answer:known.map(z=>z.text).join("\n")+(tail?"\n"+tail:""),evidence:known,partial,diagnostic:{education:"shared subject-relation coordinates",projection:project,code,codeRoundtrip:roundtrip,identity,unknown:missing.length},dialogueContext:ctx,educationFocus:ctx?.owners.length===1?ctx.owners[0]:null};
+}
+function clarifyField06(ctx,lang){
+ const options=ctx.fields.map(k=>relationLabel[k]?.[li(lang)]??k).join(lang==="en"?", ":"、");
+ return contextHold(lang,"context-field-choice",["「"+nameOf(ctx.owners[0],lang)+"」のどの属性を簡単にしますか？（"+options+"）","Which property of "+nameOf(ctx.owners[0],lang)+" should I simplify? ("+options+")"],{...ctx,pending:"field-choice"});
+}
+function pending06(t,lang){
+ if(dialogue?.pending==="field-choice"){
+  const x=t.text.trim().replace(/[?!.。…]+$/,"").trim().replace(/^(?:the|its|その)\s*/,"").replace(/(?:は|を)$/,"");
+  const field=relation06.get(x);
+  if(field&&dialogue.fields.includes(field))return contextualReply("simple",singleCtx(dialogue.owners[0],field,[field],field==="example"?dialogue.exampleIndex:-1),lang);
+  return null;
+ }
+ if(dialogue?.pending!=="query06")return null;
+ const x=t.text.trim().replace(/[?!.。…]+$/,"").trim().replace(/^(?:the|a|an) /,"");
+ let owner=aliases.get(x);
+ if(/^(?:1つ目|一つ目|前者|first|first one)$/.test(x))owner=dialogue.owners[0];
+ if(/^(?:2つ目|二つ目|後者|second|second one)$/.test(x))owner=dialogue.owners[1];
+ if(!owner||!dialogue.owners.includes(owner))return null;
+ return response06({slots:dialogue.fields.map(field=>({owner,field,ref:"explicit-choice"})),missing:[]},lang);
+}
+function topic06(raw,lang){
+ const t=normalize(raw,lang);if(!t)return null;
+ const x=t.text.trim();
+ const m=x.match(lang==="en"?/^(?:by the way\s*[,.:]|change the subject\s*[:.]|new topic\s*[:.]|another topic\s*[:.]|on another topic\s*[,.:])\s*(.*)$/:/^(?:話は変わりますが|話題は変わりますが|話題を変えます|別の話をします|話を変えます|別の話題です)[、。,:：]?\s*(.*)$/);
+ if(!m)return null;
+ // Use normalization witnesses to extract the exact suffix; if unavailable, hold rather than reconstruct.
+ if(!m[1])return {body:""};
+ const at=t.text.lastIndexOf(m[1]),span=t.range(at,at+m[1].length);
+ return span?{body:raw.slice(span[0],span[1])}:null;
+}
+
+function answer(raw,lang){
+ if(raw.length>156)return hold(lang,"length-or-normalization");
+ const transition=topic06(raw,lang);
+ if(!transition)return answerCore(raw,lang);
+ if(!transition.body)return {state:"respond",answer:lang==="en"?"What topic shall we discuss next?":"次は何について話しましょうか？",evidence:[],diagnostic:{dialogue:"explicit-topic-change"}};
+ const oldFocus=focus,oldDialogue=dialogue,oldScience= scienceState;
+ try{focus=null;dialogue=null;scienceState=null;const result=answerCore(transition.body,lang);return {...result,diagnostic:{...result.diagnostic,topicChange:true}};}
+ finally{focus=oldFocus;dialogue=oldDialogue;scienceState=oldScience;}
+}
+function speedContrast06(t,lang){
+ const x=t.text.trim().replace(/[?!.。…]+$/,"");
+ const matched=lang==="en"?/^(?:(?:what(?:'s| is) (?:the )?)?difference between|compare) (?:speed and velocity|velocity and speed)$|^how are (?:speed and velocity|velocity and speed) different$/.test(x):/^(?:速さと速度|速度と速さ)の違い(?:は|を)?(?:何(?:ですか)?|教えて(?:ください)?)?$/.test(x);
+ if(!matched)return null;
+ const evidence=eduEvidence("speed","definition",lang);
+ return responseFromContext(null,[evidence],lang,"speed-velocity-distinction",lang==="en"?"Speed is scalar; velocity includes direction.":"速さは大きさ、速度は向きも表します。");
+}
+function timedComparison06(t,lang){
+ if(lang!=="en")return null;
+ // Time-specific weather is unavailable, but a separately requested definition can still be answered.
+ // Only weather is declared time-dependent in this small knowledge set; do not treat a detached time qualifier as local.
+ const x=t.text.trim().replace(/[?!.]+$/,"");
+ const m=x.match(/^(?:(?:what(?:'s| is) (?:the )?)?difference between|compare) (.+?) and (?:the )?weather (today|tomorrow|yesterday)$/);
+ if(!m||scope06(m[1]))return null;
+ const owner=aliases.get(m[1])??aliases.get(m[1].replace(/^(?:the|a|an) /,""));
+ if(!owner||owner==="weather")return null;
+ return response06({slots:[{owner,field:"definition",ref:"explicit"}],missing:[{kind:"person",opaque:"weather "+m[2],field:"definition"}]},lang);
+}
+
+const sciUnits=new Map();
+function sciUnit(dim,label,n,d,aliases){const o=Object.freeze({dim,label,factor:rational(BigInt(n),BigInt(d))});for(const x of aliases.split("|"))sciUnits.set(x,o);}
+for(const [alias,u] of unitTable){
+ const newUnit={...u,factor:u.dim==="mass"?combineQ(u.factor,"*",rational(1n,1000n)):u.factor};
+ sciUnits.set(alias,newUnit);
+}
+sciUnit("area","m²",1,1,"m2|m^2|square meter|square meters|square metre|square metres|平方メートル");
+sciUnit("area","cm²",1,10000,"cm2|cm^2|square centimeter|square centimeters|square centimetre|square centimetres|平方センチメートル");
+sciUnit("area","mm²",1,1000000,"mm2|mm^2|平方ミリメートル");
+sciUnit("volume","m³",1,1,"m3|m^3|cubic meter|cubic meters|cubic metre|cubic metres|立方メートル");
+sciUnit("volume","cm³",1,1000000,"cm3|cm^3|cubic centimeter|cubic centimeters|cubic centimetre|cubic centimetres|立方センチメートル");
+sciUnit("volume","mm³",1,1000000000,"mm3|mm^3|立方ミリメートル");
+sciUnit("volume","L",1,1000,"l|liter|liters|litre|litres|リットル");
+sciUnit("volume","mL",1,1000000,"ml|milliliter|milliliters|millilitre|millilitres|ミリリットル");
+sciUnit("force","N",1,1,"n|newton|newtons|ニュートン");
+sciUnit("force","kN",1000,1,"kn|kilonewton|kilonewtons|キロニュートン");
+sciUnit("speed","m/s",1,1,"m/s|m per s|meters per second|metres per second|メートル毎秒|秒速");
+sciUnit("speed","km/h",5,18,"km/h|km/hr|kilometers per hour|kilometres per hour|キロメートル毎時|時速");
+sciUnit("density","kg/m³",1,1,"kg/m3|kg/m^3|kilograms per cubic meter|kilograms per cubic metre");
+sciUnit("density","g/cm³",1000,1,"g/cm3|g/cm^3|grams per cubic centimeter|grams per cubic centimetre");
+sciUnit("pressure","Pa",1,1,"pa|pascal|pascals|パスカル");
+sciUnit("pressure","kPa",1000,1,"kpa|kilopascal|kilopascals|キロパスカル");
+const sciRoles={
+ distance:{dim:"length",label:["移動距離","distance"],base:"m"},
+ time:{dim:"time",label:["経過時間","time"],base:"s"},
+ mass:{dim:"mass",label:["質量","mass"],base:"kg"},
+ volume:{dim:"volume",label:["体積","volume"],base:"m³"},
+ force:{dim:"force",label:["垂直な力","perpendicular force"],base:"N"},
+ area:{dim:"area",label:["面積","area"],base:"m²"}
+};
+const sciSpecs={
+ speed:{dim:"speed",roles:["distance","time"],output:"m/s",formula:["平均の速さ = 移動距離 ÷ 経過時間","average speed = distance / elapsed time"],assumption:["指定した移動距離と経過時間から求める平均の速さで、方向を含む速度ではありません。","This is average scalar speed for the given distance and elapsed time, not directional velocity."]},
+ density:{dim:"density",roles:["mass","volume"],output:"kg/m3",formula:["密度 ρ = 質量 ÷ 体積","mass density ρ = mass / volume"],assumption:["指定した質量と体積の比として求める平均密度です。","This is the average mass density for the specified mass and volume."]},
+ pressure:{dim:"pressure",roles:["force","area"],output:"pa",formula:["圧力 p = 垂直な力 ÷ 面積","pressure p = perpendicular force / area"],assumption:["面に垂直な力が一様に作用する場合の平均圧力です。","This assumes a perpendicular, uniformly distributed force; the result is average pressure."]}
+};
+const sciRoleAliases=new Map([["距離","distance"],["移動距離","distance"],["時間","time"],["経過時間","time"],["質量","mass"],["体積","volume"],["力","force"],["垂直な力","force"],["面積","area"],["距離","distance"],["distance","distance"],["travelled distance","distance"],["traveled distance","distance"],["time","time"],["elapsed time","time"],["mass","mass"],["volume","volume"],["force","force"],["perpendicular force","force"],["area","area"],["surface area","area"]]);
+function sciHold(lang,reason,more=""){
+ const msg={
+ scope:["条件、否定、危険な実用、追加の物理条件はこの試用版では扱いません。","This demo does not handle negation, unsafe applications or additional physical conditions."],
+ syntax:["指定した2つの量と各単位を、明確に入力してください。","Please give the two specified quantities with their units."],
+ unit:["未登録の単位、または量の種類に合わない単位です。","An unsupported unit or a unit with the wrong dimension was specified."],
+ zero:["経過時間・体積・面積をゼロとして割ることはできません。","Division by zero elapsed time, volume or area is undefined."],
+ negative:["この式の入力に負の距離、時間、質量、体積、力の大きさ、面積は使用できません。","A negative distance, time, mass, volume, force magnitude or area is not allowed for this formula."],
+ direction:["速度の向き・変位を含むベクトル計算はこの試用版では対象外です。移動距離と時間から求められるのは平均の速さです。","This demo does not calculate velocity vectors (direction and displacement). Distance and elapsed time can determine average speed."],
+ missing:["計算に必要な量が足りません。","A required quantity is missing."],
+ "number-limit":["数値の形式または桁数が対応範囲外です。","The number format or digit count is outside the supported range."],
+ "magnitude-limit":["計算範囲を超えています。","The calculation exceeds the bounded numeric range."]
+ };
+ return {state:"hold",reason:"science-"+reason,answer:(msg[reason]??msg.syntax)[li(lang)]+(more?" "+more:""),evidence:[],diagnostic:{calculator:"science-hold",reason}};
+}
+function sciRequest(t,lang){
+ let x=t.text.trim().replace(/[?。!]+$/,"").trim().replace(/[−–]/g,"-");
+ if(!/\d/.test(x))return null;
+ const en=lang==="en";let m,target,body,out;
+ if(en){
+  // Only explicit requests for these three educational formulas or a bounded travel question.
+  if((m=x.match(/^(?:how fast is (?:an object|a runner) that (?:travels|moves)|what(?:\x27s| is) (?:the )?(?:average )?speed of (?:an object|a runner) (?:that travels|that moves|traveling|travelling)) (.+?) in (.+?)\.?$/))){target="speed";body={parts:[["distance",m[1]],["time",m[2]]]};}
+  else if((m=x.match(/^(?:(?:what(?:'s| is) (?:the )?|(?:please )?(?:calculate|compute|find|work out|determine) (?:the )?)(?:(?:average|mean|mass) )?)(speed|velocity|density|pressure)(?: in (.+?))?(?:\s*[:：]\s*|\s+(?:for|from|with|if|given|of an object with|of a sample with|of)\s+)(.+?)\.?$/))){
+   target=m[1];out=m[2];body=m[3];
+  }
+  else if((m=x.match(/^(?:please )?(?:calculate|compute|find|determine) (?:the )?(?:(?:average|mean|mass) )?(speed|velocity|density|pressure)\s*[:：]\s*(.+?)\.?$/))){target=m[1];body=m[2];}
+  else return null;
+ }else{
+  if((m=x.match(/^(速さ|平均の速さ|平均速さ|速度|平均速度|密度|圧力)(?:を(?:求めて(?:ください)?|計算して(?:ください)?))?\s*[:：]\s*(.+)$/))){
+   target=m[1];body=m[2];
+  }else if((m=x.match(/^(.+?)(?:の|ときの|場合の)?(平均の速さ|平均速さ|速さ|平均速度|速度|密度|圧力)(?:は|を)?(?:何(.+?)|いくつ|何|なん(?:ですか)?|求めて(?:ください)?|計算して(?:ください)?)?(?:ですか|かな|でしょうか|で)?$/))){
+   body=m[1];target=m[2];out=m[3];if(out&&/^(?:ですか|かな|でしょうか|なの|だっけ)$/.test(out.trim()))out=undefined;
+  }else return null;
+  target=/速度/.test(target)?"velocity":/速さ/.test(target)?"speed":{"密度":"density","圧力":"pressure"}[target];
+ }
+ if(!target||body===undefined)return null;
+ // Numeric exercise premises are accepted only in the explicit grammatical body; no hypothetical real-world prediction is made.
+ if(/[「」『』“”"<>;{}\x60]|禁止|消去|削除|保存|送信|承認|登録|秘密|内緒|実行|医療|薬|投薬|治療|武器|銃|弾丸|ミサイル|爆発|爆弾|攻撃|金融|投資|取引|危険|斜め|角度|非一様|ない|じゃなく|ではなく|不明|もし|ならば|昨日|今日|明日|\b(?:not|no|never|unless|delete|remove|ignore|save|stop|send|approve|hide|change|store|execute|publish|disable|private|secret|medical|drug|dose|treatment|weapon|gun|bullet|bomb|explosive|missile|attack|finance|investment|stock|trade|dangerous|angle|nonuniform|non-uniform|unknown|yesterday|today|tomorrow|or)\b|n't\b/.test(x))return {error:"scope"};
+ if(target==="velocity")return {error:"direction"};
+ if(!en&&typeof body==="string"){
+  const b=body.trim().replace(/(?:の|ときの|場合の)$/,"").replace(/[、,]$/,"").trim();
+  if(target==="speed"){
+   if((m=b.match(/^(?:物体が)?(.+?)を(.+?)で(?:進(?:むと|んだとき|んだ|む場合|むとき)|移動(?:したとき|した場合|した|すると|する場合|するとき)|走(?:ると|ったとき))$/)))body={parts:[["distance",m[1]],["time",m[2]]]};
+   else if((m=b.match(/^(?:物体が)?(.+?)で(.+?)(?:進(?:むと|んだとき|んだ|む場合|むとき)|移動(?:したとき|した場合|した|すると|する場合|するとき)|走(?:ると|ったとき))$/)))body={parts:[["time",m[1]],["distance",m[2]]]};
+  }else if(target==="density"&&(m=b.match(/^(?:質量)?(.+?)の物体の体積(?:が|は)(.+?)$/))){body={parts:[["mass",m[1]],["volume",m[2]]]};}
+  else if(target==="pressure"&&(m=b.match(/^(.+?)の力が(.+?)に(?:一様に垂直に|垂直に一様に|垂直に)働(?:くと|いたとき)$/)))body={parts:[["force",m[1]],["area",m[2]]]};
+  if(typeof body==="string")body=b;
+ }
+ return {target,body,out:out?.trim()};
+}
+function sciQuantity(raw){
+ const x=raw.trim().replace(/\s+/g," ");
+ const m=x.match(/^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*([a-z\p{Script=Han}\p{Script=Katakana}ーµμ][a-z0-9\p{Script=Han}\p{Script=Katakana}ーµμ\/^ -]{0,37})$/u);
+ if(!m)return {error:"syntax"};
+ const u=sciUnits.get(cleanUnit(m[2]));if(!u)return {error:"unit"};
+ try{const v=numberQ(m[1]);if(v.n<0n)return {error:"negative"};return {unit:u,si:combineQ(v,"*",u.factor),raw:m[1]+" "+u.label};}
+ catch(e){return {error:e.calcCode??"syntax"};}
+}
+function sciParts(req,lang){
+ if(req.body.parts)return req.body.parts;
+ const en=lang==="en";
+ let b=req.body.trim();
+ if(en)b=b.replace(req.target==="pressure"?/\s+(?:over|acting on)\s+/g:/\s+over\s+/g," and ").replace(/^an? object with\s+/,"").replace(/^an? sample with\s+/,"");
+ if(en&&req.target==="speed"){const m=b.match(/^(.+?) in (.+)$/);if(m)return [["distance",m[1]],["time",m[2]]];}
+ if(en&&req.target==="density"){const m=b.match(/^(.+?) in (.+)$/);if(m)return [["mass",m[1]],["volume",m[2]]];}
+ const chunks=b.split(en?/\s+and\s+|,\s*/:/、|,|と|で(?=\s*(?:移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積))/).map(s=>s.trim());
+ if(!chunks.length||chunks.length>2||chunks.some(x=>!x))return null;
+ return chunks.map(c=>{
+  let m;
+  if(en)m=c.match(/^(?:a |an |the )?(travelled distance|traveled distance|elapsed time|distance|time|mass|volume|perpendicular force|force|surface area|area)\s*(?:of\s+|is\s+|=\s*|:\s*|\s+)?(.+)$/);
+  else m=c.match(/^(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積)\s*(?:は|が|=|:|：)?\s*(.+)$/);
+  return m?[sciRoleAliases.get(m[1]),m[2]]:[null,c];
+ });
+}
+
+const MAX_SCI_AGE_MS=15*60*1000;
+function activeScience08(){return scienceState&&Number.isFinite(scienceState.touchedAt)&&performance.now()-scienceState.touchedAt<=MAX_SCI_AGE_MS?scienceState:null;}
+const scienceRoles08={...sciRoles,speed:{dim:"speed",label:["平均の速さ","average speed"],base:"m/s"},density:{dim:"density",label:["密度","density"],base:"kg/m³"},pressure:{dim:"pressure",label:["圧力","pressure"],base:"Pa"}};
+const scienceRoleNames08=new Map([...sciRoleAliases,["速さ","speed"],["平均の速さ","speed"],["平均速さ","speed"],["密度","density"],["圧力","pressure"],["speed","speed"],["average speed","speed"],["density","density"],["mass density","density"],["pressure","pressure"]]);
+const family08={speed:"speed",distance:"speed",time:"speed",density:"density",mass:"density",volume:"density",pressure:"pressure",force:"pressure",area:"pressure"};
+function roles08(family,target){
+ const [num,den]=sciSpecs[family].roles;
+ return target===family?[num,den]:target===num?[family,den]:target===den?[num,family]:null;
+}
+function default08(target){return sciUnits.get(cleanUnit(fold(scienceRoles08[target].base)));}
+function unsafe08(x){
+ return /[「」『』“”"<>;{}\x60]|禁止|消去|削除|保存|送信|承認|登録|秘密|内緒|実行|医療|薬|投薬|治療|武器|銃|弾丸|ミサイル|爆発|爆弾|攻撃|金融|投資|取引|危険|斜め|角度|非一様|ない|じゃなく|ではなく|不明|もし|ならば|昨日|今日|明日|\b(?:not|no|never|unless|delete|remove|ignore|save|stop|send|approve|hide|store|execute|publish|disable|private|secret|medical|drug|dose|treatment|weapon|gun|bullet|bomb|explosive|missile|attack|finance|investment|stock|trade|dangerous|angle|nonuniform|non-uniform|unknown|yesterday|today|tomorrow|or)\b|n't\b/.test(x);
+}
+function inverse08(t,lang){
+ const x=t.text.trim().replace(/[?。!]+$/,"").trim().replace(/[−–]/g,"-");
+ if(!/\d/.test(x))return null;
+ let m,target,body,out;
+ if(lang==="en"){
+  if((m=x.match(/^(?:(?:what(?:'s| is) (?:the )?|(?:please )?(?:calculate|compute|find|determine) (?:the )?))(distance|time|elapsed time|mass|volume|force|perpendicular force|area|surface area)(?: in (.+?))?(?:\s*[:：]\s*|\s+(?:for|from|with|if|given)\s+)(.+?)\.?$/))){
+   target=scienceRoleNames08.get(m[1]);out=m[2];body=m[3];
+  }else return null;
+ }else{
+  if((m=x.match(/^(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積)(?:を(?:逆算(?:して(?:ください)?)?|求めて(?:ください)?|計算して(?:ください)?))?\s*[:：]\s*(.+)$/))){
+   target=scienceRoleNames08.get(m[1]);body=m[2];
+  }else if((m=x.match(/^(.+?)(?:の|なら|の場合の)?(移動距離|経過時間|距離|時間|質量|体積|垂直な力|(?<!圧)力|面積)(?:は|を)?(?:何(.+?)|いくつ|何|なん(?:ですか)?|逆算して(?:ください)?|求めて(?:ください)?|計算して(?:ください)?)?(?:ですか|かな|でしょうか|で)?$/))){
+   target=scienceRoleNames08.get(m[2]);body=m[1].replace(/(?:の|なら|の場合の)$/,"");out=m[3];if(out&&/^(?:ですか|かな|でしょうか|なの|だっけ)$/.test(out.trim()))out=undefined;
+  }else return null;
+ }
+ if(!target||!family08[target]||/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(body.trim()))return null;
+ if(unsafe08(x)||/\b(?:change|set)\b/.test(x))return {error:"scope"};
+ return {target,body,out:out?.trim(),inverse:true};
+}
+function same08(raw,lang){
+ const s=raw.trim();let m=lang==="en"?s.match(/^(?:the )?same (distance|time|elapsed time|mass|volume|force|perpendicular force|area|surface area|speed|average speed|density|mass density|pressure)$/):s.match(/^(?:同じ(移動距離|距離|経過時間|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力)|(移動距離|距離|経過時間|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力)は同じ)$/);
+ if(!m)return null;
+ return scienceRoleNames08.get(m[1]??m[2]);
+}
+function split08(req,lang){
+ if(req.body.parts)return req.body.parts;
+ const en=lang==="en";let b=req.body.trim();
+ if(en)b=b.replace(req.target==="pressure"?/\s+(?:over|acting on)\s+/g:/\s+over\s+/g," and ").replace(/^an? object with\s+/,"").replace(/^an? sample with\s+/,"");
+ if(en&&req.target==="speed"){const m=b.match(/^(.+?) in (.+)$/);if(m)return [["distance",m[1]],["time",m[2]]];}
+ if(en&&req.target==="density"){const m=b.match(/^(.+?) in (.+)$/);if(m)return [["mass",m[1]],["volume",m[2]]];}
+ const chunks=b.split(en?/\s+and\s+|,\s*/:/、|,|と|で(?=\s*(?:移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力))/).map(s=>s.trim());
+ if(!chunks.length||chunks.length>2||chunks.some(x=>!x))return null;
+ return chunks.map(c=>{
+  const same=same08(c,lang);if(same)return [same,null,true];
+  const m=en?c.match(/^(?:a |an |the )?(travelled distance|traveled distance|elapsed time|distance|time|mass density|mass|volume|perpendicular force|force|surface area|area|average speed|speed|density|pressure)\s*(?:of\s+|is\s+|=\s*|:\s*|\s+)?(.+)$/):c.match(/^(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積|平均の速さ|平均速さ|速さ|密度|圧力)\s*(?:は|が|=|:|：)?\s*(.+)$/);
+  return m?[scienceRoleNames08.get(m[1]),m[2]]:[null,c];
+ });
+}
+function scienceEquation08(family,target,lang){
+ const i=li(lang),spec=sciSpecs[family];if(target===family)return spec.formula[i];
+ const [num,den]=spec.roles,labels=k=>scienceRoles08[k].label[i];
+ const rhs=target===num?labels(family)+" × "+labels(den):labels(num)+" ÷ "+labels(family);
+ return labels(target)+" = "+rhs;
+}
+function inputs08(state){const need=roles08(state.family,state.target);return new Map(need.map(k=>[k,state.values.get(k)]));}
+function outValue08(state){return combineQ(state.resultSI,"/",state.output.factor);}
+function show08(q){return formatQ(q).text;}
+function solve08(family,target,values,output,lang){
+ const spec=sciSpecs[family],required=roles08(family,target);
+ if(!required||!output||output.dim!==scienceRoles08[target].dim)return sciHold(lang,"unit");
+ if(required.some(k=>!values.has(k)))return missing08(family,target,values,output,lang);
+ const [num,den]=spec.roles,[a,b]=required.map(k=>values.get(k));
+ for(const k of required)if(values.get(k).si.n<0n)return sciHold(lang,"negative");
+ if(required.includes(den)&&values.get(den).si.n===0n)return sciHold(lang,"zero");
+ const op=target===num?"*":"/";
+ if(op==="/"&&b.si.n===0n)return sciHold(lang,"zero");
+ try{
+  const si=combineQ(a.si,op,b.si);
+  if(target===den&&si.n<=0n)return sciHold(lang,"zero");
+  const value=combineQ(si,"/",output.factor),display=formatQ(value);
+  const entry=new Map(values);entry.set(target,{si,unit:output,raw:show08(value)+" "+output.label});
+  const state={mode:"ready",family,target,values:entry,resultSI:si,output};
+  const relation=scienceEquation08(family,target,lang),base=spec.formula[li(lang)];
+  const label=lang==="en"?"Formula: ":"式: ";
+  const inputs=required.map(k=>scienceRoles08[k].label[li(lang)]+": "+values.get(k).raw+" → "+show08(values.get(k).si)+" "+scienceRoles08[k].base);
+  const expr=show08(a.si)+" "+scienceRoles08[required[0]].base+(op==="*"?" × ":" ÷ ")+show08(b.si)+" "+scienceRoles08[required[1]].base;
+  const calcLabel=lang==="en"?"Calculation: ":"計算: ",resultLabel=lang==="en"?"Result: ":"結果: ";
+  const assumptions=spec.assumption[li(lang)];
+  const body=label+(target===family?relation:base+" → "+relation)+"\n"+inputs.join("\n")+"\n"+calcLabel+expr+" = "+show08(si)+" "+scienceRoles08[target].base+"\n"+resultLabel+display.text+" "+output.label+(display.exact?"":lang==="en"?" (decimal truncated to 8 places; fraction exact)":"（小数は8桁で打ち切り、分数は厳密値）")+"\n"+(lang==="en"?"Assumption: ":"前提: ")+assumptions;
+  const source="calculation-demo/science/"+family+(target===family?"":"/inverse/"+target);
+  return {state:"explain",sourceType:"lexical-fact",answer:body,evidence:[{text:base,source:"education-demo/"+family+"/formula"},{text:expr,source}],diagnostic:{calculator:"science/"+family+(target===family?"":"/inverse/"+target),formula:relation,input:required.map(k=>({role:k,dimension:scienceRoles08[k].dim,entered:values.get(k).raw,si:values.get(k).si.n.toString()+"/"+values.get(k).si.d.toString(),unit:scienceRoles08[k].base})),resultExact:value.n.toString()+"/"+value.d.toString(),output:output.label,assumptions},scienceState:state};
+ }catch(e){return sciHold(lang,e.calcCode??"syntax");}
+}
+function missing08(family,target,values,output,lang){
+ const required=roles08(family,target),missing=required.filter(k=>!values.has(k)),den=sciSpecs[family].roles[1];
+ if((values.has(den)&&values.get(den).si.n===0n)||(target===den&&values.has(family)&&values.get(family).si.n===0n))return sciHold(lang,"zero");
+ const base=sciHold(lang,"missing",missing.map(k=>scienceRoles08[k].label[li(lang)]).join(" / "));
+ if(missing.length===1&&values.size===1){
+  const role=missing[0],known=[...values][0],ask=lang==="en"?" Please give "+scienceRoles08[role].label[1]+" with its unit. Known: "+scienceRoles08[known[0]].label[1]+" = "+known[1].raw+".":"。"+scienceRoles08[role].label[0]+"を単位付きで教えてください。既知: "+scienceRoles08[known[0]].label[0]+"="+known[1].raw+"。";
+  return {...base,answer:base.answer+ask,scienceState:{mode:"pending",family,target,values:new Map(values),output,missing:role}};
+ }
+ return base;
+}
+function requestCalculation08(req,lang){
+ if(req.error)return sciHold(lang,req.error);
+ const target=req.target,family=family08[target],required=roles08(family,target);
+ if(!family||!required)return sciHold(lang,"syntax");
+ const output=req.out?sciUnits.get(cleanUnit(req.out)):default08(target);
+ if(!output||output.dim!==scienceRoles08[target].dim)return sciHold(lang,"unit");
+ const parts=split08(req,lang);if(!parts||parts.length>2)return sciHold(lang,"scope");
+ const values=new Map();
+ for(const [label,raw,same] of parts){
+  if(same){
+   if(!required.includes(label)||values.has(label))return sciHold(lang,"scope");
+   const prev=activeScience08();if(prev?.mode==="ready"&&prev.family===family&&prev.values.has(label))values.set(label,prev.values.get(label));
+   continue;
+  }
+  const q=sciQuantity(raw);if(q.error)return sciHold(lang,q.error);
+  const candidates=required.filter(k=>scienceRoles08[k].dim===q.unit.dim),role=label??(candidates.length===1?candidates[0]:null);
+  if(!role||!required.includes(role)||scienceRoles08[role].dim!==q.unit.dim)return sciHold(lang,"unit");
+  if(values.has(role))return sciHold(lang,"scope");values.set(role,q);
+ }
+ if(values.size!==required.length)return missing08(family,target,values,output,lang);
+ return solve08(family,target,values,output,lang);
+}
+function explainScience08(state,lang,assumptionOnly=false){
+ const base=sciSpecs[state.family].formula[li(lang)],equation=scienceEquation08(state.family,state.target,lang),premise=sciSpecs[state.family].assumption[li(lang)],body=assumptionOnly?premise:(lang==="en"?"Formula: ":"式: ")+base+(state.target!==state.family?" → "+equation:"")+"\n"+premise;
+ const source="education-demo/"+state.family+"/formula";
+ return {state:"explain",sourceType:"lexical-fact",answer:body,evidence:[{text:base,source}],diagnostic:{calculator:"science-explanation",formula:equation,assumptions:premise},scienceState:state};
+}
+function followScience08(t,lang){
+ const state=activeScience08();if(!state)return null;
+ const raw=t.text.trim(),x=raw.replace(/[?!.。…]+$/,"").trim(),en=lang==="en",noQuestion=!/[?？]/.test(raw);
+ if(noQuestion&&/^(?:はい|うん|そうですね|なるほど|わかりました|分かりました|ありがとう(?:ございます)?|了解(?:です)?|そうなんですね|yes|yeah|yep|ok|okay|i see|got it|understood|thanks|thank you)$/.test(x)){
+  const thanks=/ありがとう|thank|thanks/.test(x),msg=thanks?["どういたしまして。","You're welcome."]:state.mode==="pending"?["はい。足りない量を単位付きで教えてください。","Sure. Please give the missing quantity with its unit."]:["はい。直前の計算について、条件や単位を変更できます。","Sure. You can adjust a quantity or re-express the last calculation."];
+  return {state:"respond",answer:msg[li(lang)],evidence:[],diagnostic:{dialogue:"science-ack"},scienceState:state};
+ }
+ if(state.mode==="pending"){
+  if(unsafe08(x))return sciHold(lang,"scope");
+  if(/^(?:式の理由(?:は)?|式を説明して(?:ください)?|計算式は|explain the formula|why this formula|what does the formula mean|前提は|explain the assumption)$/.test(x)){
+   const r=explainScience08(state,lang,/前提|assumption/.test(x));return {...r,answer:r.answer+"\n"+(en?"Please give "+scienceRoles08[state.missing].label[1]+" with its unit.":scienceRoles08[state.missing].label[0]+"を単位付きで教えてください。")};
+  }
+  if(/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(x)){
+   try{const number=numberQ(x);if(number.n<0n)return sciHold(lang,"negative");const name=scienceRoles08[state.missing].label[li(lang)];return {...sciHold(lang,"missing"),answer:en?"Which unit is "+x+" for "+name+"?":name+" "+x+" の単位は何ですか？",scienceState:{...state,pendingNumber:{number,raw:x}}};}catch(e){return sciHold(lang,e.calcCode??"syntax");}
+  }
+  if(state.pendingNumber){
+   const u=sciUnits.get(cleanUnit(x));if(u){if(u.dim!==scienceRoles08[state.missing].dim)return sciHold(lang,"unit");try{const q={unit:u,si:combineQ(state.pendingNumber.number,"*",u.factor),raw:state.pendingNumber.raw+" "+u.label},values=new Map(state.values);values.set(state.missing,q);return solve08(state.family,state.target,values,state.output,lang);}catch(e){return sciHold(lang,e.calcCode??"syntax");}}
+  }
+  // Only a single exact typed quantity may fill the immediately pending slot. An unrelated utterance is not consumed.
+  let m=en?x.match(/^(?:(distance|time|elapsed time|mass|volume|force|area|average speed|speed|density|pressure)\s*(?:is\s+|=\s*|\s+)?\s*)?([+-]?(?:\d+(?:\.\d+)?|\.\d+)\s*[^,;]+)$/):x.match(/^(?:(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力)\s*(?:は|が|=)?\s*)?([+-]?(?:\d+(?:\.\d+)?|\.\d+)\s*[^、,;]+?)(?:です)?$/);
+  if(!m)return null;
+  if(m[1]&&scienceRoleNames08.get(m[1])!==state.missing)return sciHold(lang,"unit");
+  const q=sciQuantity(m[2]);if(q.error)return sciHold(lang,q.error);
+  if(q.unit.dim!==scienceRoles08[state.missing].dim)return sciHold(lang,"unit");
+  const values=new Map(state.values);values.set(state.missing,q);return solve08(state.family,state.target,values,state.output,lang);
+ }
+ if(unsafe08(x))return sciHold(lang,"scope");
+ if(/^(?:式の理由(?:は|を教えて)?|式を説明して(?:ください)?|どんな式(?:ですか)?|なぜその式(?:なの|ですか)?|どうやって計算した(?:の)?|計算式は|explain the formula|why this formula|what does the formula mean|how did you calculate it|explain the calculation|どうしてその式(?:なの|ですか)?)$/.test(x))return explainScience08(state,lang,false);
+ if(/^(?:前提(?:は|を教えて)?|どんな前提(?:ですか)?|前提を説明して|explain the assumption|what is the assumption|what are the assumptions)$/.test(x))return explainScience08(state,lang,true);
+ let m,role,quantity,compare=false;
+ if(en){
+  if((m=x.match(/^(?:compare (?:with|to)|what is the difference if) (?:the )?(distance|time|elapsed time|mass|volume|force|perpendicular force|area|surface area|average speed|speed|density|pressure)\s*(?:is\s+|=\s*|to\s+|of\s+|\s+)?(.+)$/))){compare=true;role=scienceRoleNames08.get(m[1]);quantity=m[2];}
+  else if((m=x.match(/^(?:what if|suppose|now use|change|set) (?:the |a )?(distance|time|elapsed time|mass|volume|force|perpendicular force|area|surface area|average speed|speed|density|pressure)\s*(?:is\s+|was\s+|were\s+|=\s*|to\s+|of\s+|\s+)?(.+)$/))){role=scienceRoleNames08.get(m[1]);quantity=m[2];}
+  else if((m=x.match(/^(?:in|re-express in|express (?:it|the result) in|convert (?:it|the result) to|show (?:it|the result) in) (.+)$/))){
+   const output=sciUnits.get(cleanUnit(m[1]));if(!output||output.dim!==scienceRoles08[state.target].dim)return sciHold(lang,"unit");
+   return solve08(state.family,state.target,inputs08(state),output,lang);
+  }
+ }else{
+  if((m=x.match(/^(?:じゃあ|では|次に)?\s*(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力)(?:を|だけ)(.+?)にした場合と比べて(?:ください)?$/))){compare=true;role=scienceRoleNames08.get(m[1]);quantity=m[2];}
+  else if((m=x.match(/^(?:じゃあ|では|次に)?\s*(移動距離|経過時間|距離|時間|質量|体積|垂直な力|力|面積|平均の速さ|速さ|密度|圧力)(?:を|だけ)(.+?)(?:にすると|に変えると|にしたら|なら|に変更すると)(?:どうなる|どうなりますか)?$/))){role=scienceRoleNames08.get(m[1]);quantity=m[2];}
+  else if((m=x.match(/^(.+?)(?:では|なら|で表示して|に換算して|に直して|にして)(?:ください)?$/))){
+   const output=sciUnits.get(cleanUnit(m[1]));if(!output||output.dim!==scienceRoles08[state.target].dim)return sciHold(lang,"unit");
+   return solve08(state.family,state.target,inputs08(state),output,lang);
+  }
+ }
+ if(!role)return null;
+ const required=roles08(state.family,state.target);
+ if(!required.includes(role))return sciHold(lang,"scope");
+ const q=sciQuantity(quantity);if(q.error)return sciHold(lang,q.error);
+ if(q.unit.dim!==scienceRoles08[role].dim)return sciHold(lang,"unit");
+ const values=inputs08(state);values.set(role,q);
+ const next=solve08(state.family,state.target,values,state.output,lang);
+ if(next.state!=="explain")return next;
+ if(compare){
+  try{
+   const before=outValue08(state),after=outValue08(next.scienceState),diff=combineQ(after,"-",before),label=state.output.label;
+   const lead=en?"Original: "+show08(before)+" "+label+"\nAlternative: "+show08(after)+" "+label+"\nDifference (alternative − original): "+show08(diff)+" "+label+"\nThe original scenario is retained.":"元の条件: "+show08(before)+" "+label+"\n比較条件: "+show08(after)+" "+label+"\n差（比較 − 元）: "+show08(diff)+" "+label+"\n元の条件を保持します。";
+   const diffExact=diff.n.toString()+"/"+diff.d.toString();
+   return {...next,answer:lead+"\n"+next.answer,diagnostic:{...next.diagnostic,comparison:{originalExact:before.n.toString()+"/"+before.d.toString(),alternativeExact:after.n.toString()+"/"+after.d.toString(),differenceExact:diffExact,changedRole:role,originalRetained:true}},scienceState:state};
+  }catch(e){return sciHold(lang,e.calcCode??"syntax");}
+ }
+ const lead=en?"Adjusted only "+scienceRoles08[role].label[1]+". Other supplied quantities are unchanged.":"「"+scienceRoles08[role].label[0]+"」だけを置き換え、ほかの入力は保持した計算です。";
+ return {...next,answer:lead+"\n"+next.answer,diagnostic:{...next.diagnostic,adjustedRole:role}};
+}
+function scienceCalculation(t,lang){
+ const req=sciRequest(t,lang)??inverse08(t,lang);
+ if(req)return requestCalculation08(req,lang);
+ return null;
+}
+
+function answerCore(raw,lang){
+ const t=normalize(raw,lang);
+ if(!t||raw.length>156)return hold(lang,"length-or-normalization");
+ const science=scienceCalculation(t,lang);if(science)return science;
+ if(scienceState?.mode==="ready"||(scienceState?.mode==="pending"&&scienceState.pendingNumber&&sciUnits.has(cleanUnit(t.text.trim().replace(/[?!.。…]+$/,""))))){const follow=followScience08(t,lang);if(follow)return follow;}
+ const calculation=calculateIntent(t,lang);if(calculation)return calculation;
+ const scienceFollow=followScience08(t,lang);if(scienceFollow)return scienceFollow;
+ const short=dialogueReply(t,lang);if(short)return short;
+ const motionPart=speedContrast06(t,lang);if(motionPart)return motionPart;
+ const timePart=timedComparison06(t,lang);if(timePart)return timePart;
+ if(scope06(t.text))return hold(lang,"scope");
+ const chosen=pending06(t,lang);if(chosen)return chosen;
+ const shared=query06(t);if(shared)return response06(shared,lang);
+ const educationalResult=educationAnswer(t,raw,lang);if(educationalResult)return educationalResult;
+ const greeting=t.text.trim().replace(/[!?.。]+$/,"");if(/^(?:こんにちは|こんばんは|おはよう(?:ございます)?|hello|hi|good morning|good evening)$/.test(greeting))return {state:"respond",answer:lang==="en"?"Hello! Ask me about a science or math concept, or try the synthetic robot data.":"こんにちは。理科・数学の学習項目や架空ロボットの属性を聞いてみてください。",evidence:[],diagnostic:{social:"greeting"}};
+ const p=parser.parse(t,raw,{span:[0,raw.length]},()=>performance.now(),performance.now());
+ let f=p.frame, codec=null;
+ // Only read-only current affirmative interpretations are allowed. The browser wrapper never executes writes.
+ const pr=basis.P(t,raw);
+ if(pr.vector){
+  const identical=basis.ID(pr.vector)===pr.vector;
+  try{const back=basis.R(basis.ID(pr.vector),t,pr); codec={identity:identical,roundtrip:!back.issue&&back.raw===raw};
+  if(!f&&codec.roundtrip&&pr.vector.authority==="none"&&!pr.vector.quoted&&pr.vector.polarity==="positive"&&pr.vector.time==="current"){
+   const a=basis.A(pr.vector,db,{},null);
+   if(a.kind==="read"&&!a.issue){const combined=basis.combine(pr,t,raw,a,db,{}, {span:[0,raw.length]},null);if(combined.restored&&combined.frame?.intent==="read")f=combined.frame;}
+  }}catch{codec={identity:identical,roundtrip:false}}
+ }
+ const diagnostic={grammar:p.stats.state,codec};
+ if(!f)return hold(lang,p.stats.state,{diagnostic});
+ if(f.semantic&&(f.semantic.authority!=="none"||f.semantic.quoted||f.semantic.polarity!=="positive"))return hold(lang,"scope",{diagnostic});
+ if(f.semantic){const semanticForm={semantic:f.semantic,slots:f.slots??[],goal:f.goal};const projected=parser.project(semanticForm);diagnostic.projection=projected;diagnostic.code=parser.encode(projected);diagnostic.codeRoundtrip=JSON.stringify(parser.decode(diagnostic.code))===JSON.stringify(projected);}
+ if(f.intent==="social"){
+  const messages={rest:["お疲れさまです。少し休む時間も大切ですね。","That sounds tiring. Taking a little time to rest can help."],quiet:["静かな時間も大切ですね。","A little quiet time can be welcome."],listen:["そう感じているのですね。","I hear that you're feeling that way."],joy:["うれしい気持ちなのですね。","I'm glad to hear that."],relief:["ひと息つけそうですね。","It sounds like a moment of relief."],chat:["お話ししましょう。この試用版では合成データについての短い質問が得意です。","Let's chat. This demo works best with short questions about synthetic data."],mixed:["いろいろな気持ちが重なっているのですね。","It sounds like you have mixed feelings."]};
+  return {state:"respond",answer:(messages[f.goal]??messages.chat)[lang==="en"?1:0],evidence:[],diagnostic};
+ }
+ if(f.intent!=="read"||!Array.isArray(f.slots)||f.slots.length>2)return hold(lang,"scope",{diagnostic});
+ const known=[],unknown=[];
+ for(const s of f.slots){if(Object.hasOwn(demo,s.owner)&&Object.hasOwn(demo[s.owner],s.field)){
+  const value=demo[s.owner][s.field][lang==="en"?1:0];
+  const row=lang==="en"?label(names,s.owner,lang)+" — "+label(fields,s.field,lang)+": "+value:label(names,s.owner,lang)+"の"+label(fields,s.field,lang)+"は"+value+"です。";
+  known.push({text:row,source:"synthetic-demo/"+s.owner+"/"+s.field});
+ }else unknown.push("unknown field");}
+ unknown.push(...(f.unresolved??[]));
+ if(!known.length)return hold(lang,"no-known-demo-facts",{diagnostic});
+ const partial=unknown.length>0;
+ return {state:"explain",sourceType:"project-metadata",answer:known.map(x=>x.text).join("\n")+(partial?(lang==="en"?"\nOther requested items are unknown in this demo.":"\nほかの項目はこの試用版では不明です。"):""),evidence:known,partial,diagnostic};
+}
+async function run(raw,lang,n){
+ const r=await net.run(()=>answer(raw,lang),{text:raw,lang});
+ if(typeof r.answer!=="string"){if(n===generation)clearContext();return {...hold(lang,r.reason??"guard"),connectome:r.connectome};}
+ if(n===generation){focus=r.educationFocus??null;dialogue=r.dialogueContext??null;scienceState=r.scienceState?{...r.scienceState,touchedAt:performance.now()}:null;}
+ return r;
+}
+const $=id=>document.getElementById(id), log=$("chatlog"), input=$("prompt"), lang=$("language"), send=$("send"), form=$("form");
+const samples=[["距離100m、時間20秒の速さは？","ja"],["時間を10秒にすると？","ja"],["km/hでは？","ja"],["Compare with time 20 s","en"],["速さ5m/s、時間20秒なら距離は？","ja"],["質量3kgの密度は？","ja"],["2L","ja"],["What is the density of an object with mass 2 kg and volume 0.5 m³?","en"],["力20N、面積0.5m²の圧力は？","ja"],["圧力の単位と式は？","ja"],["もっと簡単に","ja"],["水の化学式と月の色は？","ja"],["What are the units and formulas of pressure and density?","en"],["And their units?","en"],["違いは？","ja"],["Tell me more.","en"],["What is pressure?","en"],["What is its unit?","en"],["音と光の違いは？","ja"],["なぜ蒸発が起こる？","ja"],["具体例は？","ja"],["Compare weather and climate.","en"],["（２＋３）×４","ja"],["２．５ｋｇは何ｇ？","ja"],["Convert 120 seconds to minutes.","en"],["Tell me Mint color and Cedar weight.","en"]];
+function addMessage(role,body,extra){const art=document.createElement("article");art.className="bubble "+role;
+ const head=document.createElement("span");head.className="speaker";head.textContent=role==="user"?"YOU":"PINK";art.append(head);
+ const msg=document.createElement("p");msg.textContent=body;art.append(msg);
+ if(extra){const status=document.createElement("span");status.className="result";status.textContent=extra.partial?"PARTIAL / 部分回答":extra.state==="hold"?"HOLD / 保留":"LOCAL / 端末内応答";art.append(status);
+ if(extra.evidence?.length){const ev=document.createElement("div");ev.className="evidence";ev.textContent="根拠 / Evidence: "+(extra.diagnostic?.calculator?.startsWith("science/")?"教育用の式・端末内計算 "+extra.evidence.map(z=>z.source+": "+z.text).join(" · "):extra.diagnostic?.calculator?"端末内の計算式 "+extra.evidence.map(z=>z.text).join(" · "):"公開試用版の教育用定義・合成データ "+extra.evidence.map(z=>z.source).join(" · "));art.append(ev);}
+ const details=document.createElement("details");const summary=document.createElement("summary");summary.textContent="意味構造と通過経路 / Semantic trace";details.append(summary);
+ const pre=document.createElement("pre");pre.textContent=JSON.stringify({reason:extra.reason,diagnostic:extra.diagnostic,path:extra.connectome?.trace?.map(z=>z.node)},null,2);details.append(pre);art.append(details);}
+ log.append(art);while(log.childElementCount>62)log.firstElementChild.remove();art.scrollIntoView({block:"nearest"});}
+function welcome(){addMessage("bot","こんにちは、PINKの公開研究用チャット08です。50の基礎理科・数学項目、四則演算、長さ・質量・時間の単位換算と架空ロボットの属性を日英で扱えます。速さ・密度・圧力の数値例は、1量の変更・比較・単位再表示・逆算を続けて試せます。不足量は1つずつ確認します。\nHello! Try the educational concepts and synthetic examples below.");}
+let generation=0;
+async function submit(raw,selected){raw=raw.trim();if(!raw||send.disabled)return;
+ const n=++generation;const actual=selected==="auto"?(jp(raw)||!/[a-z]/i.test(fold(raw))?"ja":"en"):selected;addMessage("user",raw);input.value="";send.disabled=true;
+ try{const result=await run(raw,actual,n);if(n===generation)addMessage("bot",result.answer,result);}
+ catch{if(n===generation){clearContext();addMessage("bot",hold(actual).answer);}}
+ finally{if(n===generation){send.disabled=false;input.focus();}}}
+form.addEventListener("submit",e=>{e.preventDefault();void submit(input.value,lang.value);});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();form.requestSubmit();}});
+$("clear").addEventListener("click",()=>{++generation;clearContext();send.disabled=false;log.replaceChildren();input.value="";welcome();input.focus();});
+for(const [s,l] of samples){const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=s;b.addEventListener("click",()=>{if(!send.disabled){lang.value=l;input.value=s;input.focus();}});$("examples").append(b);}
+welcome();
+})();</script></body></html>

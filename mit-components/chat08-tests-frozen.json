@@ -1,0 +1,511 @@
+{
+  "description": "Fixed before Chat08 implementation. Synthetic education calculation dialogues, each series begins cleared; expected text and state.",
+  "scenarios": [
+    [
+      [
+        "距離100m、時間20秒の速さは？",
+        "ja",
+        "結果: 5 m/s",
+        "LOCAL"
+      ],
+      [
+        "時間を10秒にすると？",
+        "ja",
+        "結果: 10 m/s",
+        "LOCAL"
+      ],
+      [
+        "km/hでは？",
+        "ja",
+        "結果: 36 km/h",
+        "LOCAL"
+      ],
+      [
+        "距離を200mにすると？",
+        "ja",
+        "結果: 72 km/h",
+        "LOCAL"
+      ],
+      [
+        "式の理由は？",
+        "ja",
+        "移動距離 ÷ 経過時間",
+        "LOCAL"
+      ],
+      [
+        "じゃあ時間を0秒にすると？",
+        "ja",
+        "ゼロ",
+        "HOLD"
+      ],
+      [
+        "km/hでは？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is speed for distance 120 m and time 30 s?",
+        "en",
+        "Result: 4 m/s",
+        "LOCAL"
+      ],
+      [
+        "What if the time is 15 s?",
+        "en",
+        "Result: 8 m/s",
+        "LOCAL"
+      ],
+      [
+        "In km/h?",
+        "en",
+        "Result: 28.8 km/h",
+        "LOCAL"
+      ],
+      [
+        "Compare with time 30 s.",
+        "en",
+        "Difference",
+        "LOCAL"
+      ],
+      [
+        "In m/s?",
+        "en",
+        "Result: 8 m/s",
+        "LOCAL"
+      ],
+      [
+        "Explain the assumption.",
+        "en",
+        "not directional velocity",
+        "LOCAL"
+      ],
+      [
+        "What if the time is 10 kg?",
+        "en",
+        "unit",
+        "HOLD"
+      ],
+      [
+        "In km/h?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "質量3kgの密度は？",
+        "ja",
+        "体積",
+        "HOLD"
+      ],
+      [
+        "2L",
+        "ja",
+        "結果: 1500 kg/m³",
+        "LOCAL"
+      ],
+      [
+        "g/cm³では？",
+        "ja",
+        "結果: 1.5 g/cm³",
+        "LOCAL"
+      ],
+      [
+        "体積を1Lにすると？",
+        "ja",
+        "結果: 3 g/cm³",
+        "LOCAL"
+      ],
+      [
+        "体積を2Lにした場合と比べて",
+        "ja",
+        "差",
+        "LOCAL"
+      ],
+      [
+        "kg/m³では？",
+        "ja",
+        "結果: 3000 kg/m³",
+        "LOCAL"
+      ],
+      [
+        "話題を変えます。",
+        "ja",
+        "次は何",
+        "LOCAL"
+      ],
+      [
+        "g/cm³では？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is pressure for area 2 m²?",
+        "en",
+        "force",
+        "HOLD"
+      ],
+      [
+        "force 8 N",
+        "en",
+        "Result: 4 Pa",
+        "LOCAL"
+      ],
+      [
+        "What if force is 12 N?",
+        "en",
+        "Result: 6 Pa",
+        "LOCAL"
+      ],
+      [
+        "In kPa?",
+        "en",
+        "Result: 0.006 kPa",
+        "LOCAL"
+      ],
+      [
+        "Compare with area 4 m²",
+        "en",
+        "Difference",
+        "LOCAL"
+      ],
+      [
+        "In Pa?",
+        "en",
+        "Result: 6 Pa",
+        "LOCAL"
+      ],
+      [
+        "Explain the formula.",
+        "en",
+        "perpendicular",
+        "LOCAL"
+      ],
+      [
+        "What if force is not 8 N?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "In Pa?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "速さ5m/s、時間20秒なら距離は？",
+        "ja",
+        "結果: 100 m",
+        "LOCAL"
+      ],
+      [
+        "kmでは？",
+        "ja",
+        "結果: 0.1 km",
+        "LOCAL"
+      ],
+      [
+        "時間を40秒にすると？",
+        "ja",
+        "結果: 0.2 km",
+        "LOCAL"
+      ],
+      [
+        "What is the time for distance 120 m and speed 6 m/s?",
+        "en",
+        "Result: 20 s",
+        "LOCAL"
+      ],
+      [
+        "In minutes?",
+        "en",
+        "Result: 1/3",
+        "LOCAL"
+      ],
+      [
+        "What if the speed is 0 m/s?",
+        "en",
+        "zero",
+        "HOLD"
+      ],
+      [
+        "What is time for speed 2 m/s?",
+        "en",
+        "distance",
+        "HOLD"
+      ],
+      [
+        "50 m",
+        "en",
+        "Result: 25 s",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "密度2g/cm³、体積250cm³の質量は？",
+        "ja",
+        "結果: 0.5 kg",
+        "LOCAL"
+      ],
+      [
+        "gでは？",
+        "ja",
+        "結果: 500 g",
+        "LOCAL"
+      ],
+      [
+        "What is the volume for mass 3 kg and density 1500 kg/m³?",
+        "en",
+        "Result: 0.002 m³",
+        "LOCAL"
+      ],
+      [
+        "In L?",
+        "en",
+        "Result: 2 L",
+        "LOCAL"
+      ],
+      [
+        "What if mass is 6 kg?",
+        "en",
+        "Result: 4 L",
+        "LOCAL"
+      ],
+      [
+        "What is volume for mass 0 kg and density 2 kg/m³?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is mass for density 3 kg/m³ and volume 2 m³?",
+        "en",
+        "Result: 6 kg",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "圧力10Pa、面積2m²の力は？",
+        "ja",
+        "結果: 20 N",
+        "LOCAL"
+      ],
+      [
+        "力ではなく面積は？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is area for force 20 N and pressure 10 Pa?",
+        "en",
+        "Result: 2 m²",
+        "LOCAL"
+      ],
+      [
+        "In cm²?",
+        "en",
+        "Result: 20000 cm²",
+        "LOCAL"
+      ],
+      [
+        "Compare with pressure 20 Pa",
+        "en",
+        "Difference",
+        "LOCAL"
+      ],
+      [
+        "In m²?",
+        "en",
+        "Result: 2 m²",
+        "LOCAL"
+      ],
+      [
+        "What is area for force 20 N and pressure 0 Pa?",
+        "en",
+        "zero",
+        "HOLD"
+      ],
+      [
+        "What is pressure for force 4 N and area 2 m²?",
+        "en",
+        "Result: 2 Pa",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "距離100mの速さは？",
+        "ja",
+        "時間",
+        "HOLD"
+      ],
+      [
+        "体積2L",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "20秒",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "質量2kg、体積0.5m³の密度は？",
+        "ja",
+        "結果: 4 kg/m³",
+        "LOCAL"
+      ],
+      [
+        "水とは何ですか",
+        "ja",
+        "H₂O",
+        "LOCAL"
+      ],
+      [
+        "体積を1m³にすると？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is speed for distance 100 m?",
+        "en",
+        "time",
+        "HOLD"
+      ],
+      [
+        "New topic",
+        "en",
+        "What topic",
+        "LOCAL"
+      ],
+      [
+        "20 s",
+        "en",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is average speed for distance 100 m and time 20 s?",
+        "en",
+        "Result: 5 m/s",
+        "LOCAL"
+      ],
+      [
+        "What if the time is 10 s and distance is 200 m?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "In km/h?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is density for mass 2 kg and volume 1 L?",
+        "en",
+        "Result: 2000 kg/m³",
+        "LOCAL"
+      ],
+      [
+        "What if the mass is 4 kg for a medical device?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "In g/cm³?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "力20N、面積0.5m²の圧力は？",
+        "ja",
+        "結果: 40 Pa",
+        "LOCAL"
+      ],
+      [
+        "爆弾の力を40Nにすると？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "kPaでは？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is speed for distance 100 m and time 20 s?",
+        "en",
+        "Result: 5 m/s",
+        "LOCAL"
+      ],
+      [
+        "Thanks.",
+        "en",
+        "You're welcome",
+        "LOCAL"
+      ],
+      [
+        "In km/h?",
+        "en",
+        "Result: 18 km/h",
+        "LOCAL"
+      ],
+      [
+        "What is the distance for speed 10 m/s and the same time?",
+        "en",
+        "Result: 200 m",
+        "LOCAL"
+      ],
+      [
+        "What is the time for distance 200 m and speed 10 m/s?",
+        "en",
+        "Result: 20 s",
+        "LOCAL"
+      ],
+      [
+        "What if distance is 300 m?",
+        "en",
+        "Result: 30 s",
+        "LOCAL"
+      ],
+      [
+        "What is the mass for density 2 kg/m³ and the same volume?",
+        "en",
+        "volume",
+        "HOLD"
+      ],
+      [
+        "1 m³",
+        "en",
+        "Result: 2 kg",
+        "LOCAL"
+      ]
+    ]
+  ]
+}
