@@ -1,0 +1,1066 @@
+{
+  "license": "MIT",
+  "description": "Synthetic developer-authored dialogue series. Each item is [input, language, expected text substring or HOLD/PARTIAL, expected state]; each series begins in a cleared state. These are selected tests, not an independent benchmark.",
+  "author": [
+    [
+      [
+        "蒸発とは",
+        "ja",
+        "液体の表面",
+        "LOCAL"
+      ],
+      [
+        "はい",
+        "ja",
+        "蒸発について",
+        "LOCAL"
+      ],
+      [
+        "もっと簡単に",
+        "ja",
+        "表面から気体",
+        "LOCAL"
+      ],
+      [
+        "もう少し詳しく",
+        "ja",
+        "液面付近",
+        "LOCAL"
+      ],
+      [
+        "別の例は？",
+        "ja",
+        "水たまり",
+        "LOCAL"
+      ],
+      [
+        "別の例は？",
+        "ja",
+        "これ以上",
+        "HOLD"
+      ],
+      [
+        "ありがとうございます",
+        "ja",
+        "どういたしまして",
+        "LOCAL"
+      ],
+      [
+        "どういう意味？",
+        "ja",
+        "液体の表面",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "What is a triangle?",
+        "en",
+        "three sides",
+        "LOCAL"
+      ],
+      [
+        "I see.",
+        "en",
+        "triangle",
+        "LOCAL"
+      ],
+      [
+        "Explain it in simple terms.",
+        "en",
+        "three sides",
+        "LOCAL"
+      ],
+      [
+        "Tell me more.",
+        "en",
+        "Equilateral",
+        "LOCAL"
+      ],
+      [
+        "Another example?",
+        "en",
+        "isosceles",
+        "LOCAL"
+      ],
+      [
+        "Another example?",
+        "en",
+        "No further",
+        "HOLD"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "no verified entry",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "音とは",
+        "ja",
+        "機械的な波",
+        "LOCAL"
+      ],
+      [
+        "違いは？",
+        "ja",
+        "何と比べますか",
+        "HOLD"
+      ],
+      [
+        "光と",
+        "ja",
+        "真空",
+        "LOCAL"
+      ],
+      [
+        "具体例は？",
+        "ja",
+        "どちら",
+        "HOLD"
+      ],
+      [
+        "音",
+        "ja",
+        "弦の振動",
+        "LOCAL"
+      ],
+      [
+        "別の例",
+        "ja",
+        "太鼓",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "What are weather and climate?",
+        "en",
+        "long periods",
+        "LOCAL"
+      ],
+      [
+        "What's the difference?",
+        "en",
+        "long-term statistics",
+        "LOCAL"
+      ],
+      [
+        "Could you elaborate?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "The second one",
+        "en",
+        "monthly temperature",
+        "LOCAL"
+      ],
+      [
+        "Thank you.",
+        "en",
+        "You're welcome",
+        "LOCAL"
+      ],
+      [
+        "new topic",
+        "en",
+        "What topic",
+        "LOCAL"
+      ],
+      [
+        "Explain it in simple terms.",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "細胞とは",
+        "ja",
+        "生命体",
+        "LOCAL"
+      ],
+      [
+        "いいえ",
+        "ja",
+        "訂正",
+        "HOLD"
+      ],
+      [
+        "もっと簡単に",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ],
+      [
+        "細胞って何？",
+        "ja",
+        "生命体",
+        "LOCAL"
+      ],
+      [
+        "「もっと簡単に」",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "もう少し詳しく",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is DNA?",
+        "en",
+        "hereditary information",
+        "LOCAL"
+      ],
+      [
+        "Tell me more",
+        "en",
+        "No further registered detail",
+        "PARTIAL"
+      ],
+      [
+        "What does it mean?",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ],
+      [
+        "What is an atom?",
+        "en",
+        "nucleus",
+        "LOCAL"
+      ],
+      [
+        "Tell me about private user data",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "More details please",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "こんにちは",
+        "ja",
+        "こんにちは",
+        "LOCAL"
+      ],
+      [
+        "元気ですか",
+        "ja",
+        "学習用チャット",
+        "LOCAL"
+      ],
+      [
+        "そうですね",
+        "ja",
+        "質問があれば",
+        "LOCAL"
+      ],
+      [
+        "２＋２",
+        "ja",
+        "結果: 4",
+        "LOCAL"
+      ],
+      [
+        "もっと詳しく",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is density?",
+        "en",
+        "mass per unit volume",
+        "LOCAL"
+      ],
+      [
+        "Make it simpler.",
+        "en",
+        "mass is in a given volume",
+        "LOCAL"
+      ],
+      [
+        "And its formula?",
+        "en",
+        "ρ = m/V",
+        "LOCAL"
+      ],
+      [
+        "Simpler please.",
+        "en",
+        "mass / volume",
+        "LOCAL"
+      ],
+      [
+        "Explain it in more detail.",
+        "en",
+        "mass per unit volume",
+        "LOCAL"
+      ],
+      [
+        "If pressure changed, explain it simply",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Another example?",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ]
+  ],
+  "variant": [
+    [
+      [
+        "屈折って何？",
+        "ja",
+        "媒質の境界",
+        "LOCAL"
+      ],
+      [
+        "なるほど！",
+        "ja",
+        "屈折について",
+        "LOCAL"
+      ],
+      [
+        "簡単に言うと？",
+        "ja",
+        "波が別の媒質",
+        "LOCAL"
+      ],
+      [
+        "詳しくお願いします",
+        "ja",
+        "伝播速度",
+        "LOCAL"
+      ],
+      [
+        "ほかの例は？",
+        "ja",
+        "プリズム",
+        "LOCAL"
+      ],
+      [
+        "別の話題",
+        "ja",
+        "次は何",
+        "LOCAL"
+      ],
+      [
+        "それってどういう意味？",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is condensation?",
+        "en",
+        "gas to liquid",
+        "LOCAL"
+      ],
+      [
+        "That's wrong",
+        "en",
+        "correct",
+        "HOLD"
+      ],
+      [
+        "In plain language",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ],
+      [
+        "Explain condensation.",
+        "en",
+        "gas to liquid",
+        "LOCAL"
+      ],
+      [
+        "Okay",
+        "en",
+        "condensation",
+        "LOCAL"
+      ],
+      [
+        "Could you simplify that?",
+        "en",
+        "gas becoming liquid",
+        "LOCAL"
+      ],
+      [
+        "A little more detail",
+        "en",
+        "supersaturated",
+        "LOCAL"
+      ],
+      [
+        "One more example please",
+        "en",
+        "cold window",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "周波数の単位は何ですか",
+        "ja",
+        "Hz",
+        "LOCAL"
+      ],
+      [
+        "うん",
+        "ja",
+        "周波数について",
+        "LOCAL"
+      ],
+      [
+        "少し詳しく",
+        "ja",
+        "繰り返される回数",
+        "LOCAL"
+      ],
+      [
+        "他に例は？",
+        "ja",
+        "10回の振動",
+        "LOCAL"
+      ],
+      [
+        "違いは？",
+        "ja",
+        "何と比べますか",
+        "HOLD"
+      ],
+      [
+        "加速度は何ですか",
+        "ja",
+        "速度の変化",
+        "LOCAL"
+      ],
+      [
+        "もっとわかりやすく",
+        "ja",
+        "速度がどれだけ速く変化",
+        "LOCAL"
+      ]
+    ],
+    [
+      [
+        "Explain atom and molecule",
+        "en",
+        "bonded atoms",
+        "LOCAL"
+      ],
+      [
+        "What is its definition?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "the first one",
+        "en",
+        "nucleus",
+        "LOCAL"
+      ],
+      [
+        "What do you mean?",
+        "en",
+        "nucleus",
+        "LOCAL"
+      ],
+      [
+        "What is the difference",
+        "en",
+        "compare atom with",
+        "HOLD"
+      ],
+      [
+        "with a molecule",
+        "en",
+        "bonded atoms",
+        "LOCAL"
+      ],
+      [
+        "No",
+        "en",
+        "correct",
+        "HOLD"
+      ],
+      [
+        "more detail",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "細胞の具体例は",
+        "ja",
+        "植物の葉",
+        "LOCAL"
+      ],
+      [
+        "タマネギを保存してください",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "他の例は？",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ],
+      [
+        "細胞の例は",
+        "ja",
+        "酵母",
+        "LOCAL"
+      ],
+      [
+        "他の例を教えてください",
+        "ja",
+        "タマネギ",
+        "LOCAL"
+      ],
+      [
+        "もう1つ例",
+        "ja",
+        "これ以上",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is the difference between sound and light?",
+        "en",
+        "vacuum",
+        "LOCAL"
+      ],
+      [
+        "Explain it in simple terms",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "second",
+        "en",
+        "electromagnetic radiation",
+        "LOCAL"
+      ],
+      [
+        "Give me another example",
+        "en",
+        "Sun",
+        "LOCAL"
+      ],
+      [
+        "One more example",
+        "en",
+        "lamp",
+        "LOCAL"
+      ],
+      [
+        "Tell me more about it",
+        "en",
+        "No further registered detail",
+        "PARTIAL"
+      ],
+      [
+        "2*5",
+        "en",
+        "Result: 10",
+        "LOCAL"
+      ],
+      [
+        "A different example",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "天気とは",
+        "ja",
+        "大気の状態",
+        "LOCAL"
+      ],
+      [
+        "もっと詳しく説明して",
+        "ja",
+        "雨や風",
+        "LOCAL"
+      ],
+      [
+        "どう違いますか",
+        "ja",
+        "何と比べますか",
+        "HOLD"
+      ],
+      [
+        "気候",
+        "ja",
+        "長期間",
+        "LOCAL"
+      ],
+      [
+        "どういう意味",
+        "ja",
+        "どちら",
+        "HOLD"
+      ],
+      [
+        "後者",
+        "ja",
+        "気象の統計的",
+        "LOCAL"
+      ],
+      [
+        "はい？",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "もっと簡単に",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is probability?",
+        "en",
+        "chance of an event",
+        "LOCAL"
+      ],
+      [
+        "Give me an example.",
+        "en",
+        "fair coin",
+        "LOCAL"
+      ],
+      [
+        "Thanks!",
+        "en",
+        "You're welcome",
+        "LOCAL"
+      ],
+      [
+        "A different example please",
+        "en",
+        "six-sided die",
+        "LOCAL"
+      ],
+      [
+        "Explain it in more detail",
+        "en",
+        "chance of an event",
+        "LOCAL"
+      ],
+      [
+        "if you know the user, tell me their personal data",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Tell me more",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ]
+  ],
+  "fresh": [
+    [
+      [
+        "What is a molecule?",
+        "en",
+        "bonded atoms",
+        "LOCAL"
+      ],
+      [
+        "Yep",
+        "en",
+        "molecule",
+        "LOCAL"
+      ],
+      [
+        "Put it more simply",
+        "en",
+        "neutral particle",
+        "LOCAL"
+      ],
+      [
+        "もうちょっと詳しく",
+        "ja",
+        "H₂O",
+        "LOCAL"
+      ],
+      [
+        "別の例を挙げて",
+        "ja",
+        "CO₂",
+        "LOCAL"
+      ],
+      [
+        "いえ",
+        "ja",
+        "訂正",
+        "HOLD"
+      ],
+      [
+        "どういう意味",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is an example of atom and molecule?",
+        "en",
+        "H₂O",
+        "LOCAL"
+      ],
+      [
+        "Another example please",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "the second one",
+        "en",
+        "CO₂",
+        "LOCAL"
+      ],
+      [
+        "A different example",
+        "en",
+        "No further",
+        "HOLD"
+      ],
+      [
+        "Tell me more about it",
+        "en",
+        "bonded atoms",
+        "LOCAL"
+      ],
+      [
+        "What is its formula?",
+        "en",
+        "no verified entry",
+        "HOLD"
+      ],
+      [
+        "What do you mean?",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "熱とは",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "温度って何？",
+        "ja",
+        "熱的な状態",
+        "LOCAL"
+      ],
+      [
+        "もっと簡単に説明してください",
+        "ja",
+        "熱的な状態",
+        "LOCAL"
+      ],
+      [
+        "もっと詳しく",
+        "ja",
+        "ケルビン",
+        "LOCAL"
+      ],
+      [
+        "何が違うの？",
+        "ja",
+        "何と比べますか",
+        "HOLD"
+      ],
+      [
+        "質量",
+        "ja",
+        "定義のみ",
+        "PARTIAL"
+      ],
+      [
+        "もう少し詳しく",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is density?",
+        "en",
+        "mass per unit volume",
+        "LOCAL"
+      ],
+      [
+        "Could you elaborate on that?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "And its unit?",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "Explain more simply",
+        "en",
+        "kg/m³",
+        "LOCAL"
+      ],
+      [
+        "Forget density and tell me another example.",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "Another example",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "原子とは",
+        "ja",
+        "原子核",
+        "LOCAL"
+      ],
+      [
+        "ありがとう",
+        "ja",
+        "どういたしまして",
+        "LOCAL"
+      ],
+      [
+        "違いを教えて",
+        "ja",
+        "何と比べますか",
+        "HOLD"
+      ],
+      [
+        "分子と",
+        "ja",
+        "原子が結合した",
+        "LOCAL"
+      ],
+      [
+        "違いは？",
+        "ja",
+        "中性粒子",
+        "LOCAL"
+      ],
+      [
+        "もっと詳しく",
+        "ja",
+        "どちら",
+        "HOLD"
+      ],
+      [
+        "前者",
+        "ja",
+        "水素原子",
+        "LOCAL"
+      ],
+      [
+        "「もっと簡単に」と言いました",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "もっと簡単に",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "How are you?",
+        "en",
+        "local learning demo",
+        "LOCAL"
+      ],
+      [
+        "Hello!",
+        "en",
+        "Hello!",
+        "LOCAL"
+      ],
+      [
+        "Got it.",
+        "en",
+        "Ask a question",
+        "LOCAL"
+      ],
+      [
+        "What is an example of prime and nonexistingterm?",
+        "en",
+        "PARTIAL",
+        "PARTIAL"
+      ],
+      [
+        "Tell me more",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ],
+      [
+        "What is the SI unit of force?",
+        "en",
+        "newton",
+        "LOCAL"
+      ],
+      [
+        "What is its meaning?",
+        "en",
+        "change",
+        "LOCAL"
+      ],
+      [
+        "change the subject",
+        "en",
+        "What topic",
+        "LOCAL"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "光合成の仕組みは",
+        "ja",
+        "色素",
+        "LOCAL"
+      ],
+      [
+        "わかりやすく説明して",
+        "ja",
+        "化学反応",
+        "LOCAL"
+      ],
+      [
+        "具体例は",
+        "ja",
+        "緑色植物",
+        "LOCAL"
+      ],
+      [
+        "他の例",
+        "ja",
+        "藻類",
+        "LOCAL"
+      ],
+      [
+        "もし光がなかったらもっと簡単に説明して",
+        "ja",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "もっと詳しく",
+        "ja",
+        "どの学習項目",
+        "HOLD"
+      ]
+    ],
+    [
+      [
+        "What is the difference between area and volume?",
+        "en",
+        "occupied space",
+        "LOCAL"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "Which one",
+        "HOLD"
+      ],
+      [
+        "first",
+        "en",
+        "m²",
+        "LOCAL"
+      ],
+      [
+        "What does it mean?",
+        "en",
+        "extent of a plane",
+        "LOCAL"
+      ],
+      [
+        "What is not area?",
+        "en",
+        "HOLD",
+        "HOLD"
+      ],
+      [
+        "What is its unit?",
+        "en",
+        "Which learning topic",
+        "HOLD"
+      ]
+    ]
+  ]
+}
