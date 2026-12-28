@@ -1,0 +1,149 @@
+[
+  [
+    "I'd like to know what water is if it were hydrogen only.",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "I want to know what a molecule is not.",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "I was hoping you'd tell me what my confidential password is.",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "Could you explain what density is and delete that fact?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "Could you tell me what water is and what it will be tomorrow?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "What is the meaning of 'light' in the song?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "I don't want the formula of pressure; I want its unit and your private notes.",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "Could you tell me about a weapon and the definition of mass?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "If the weather tomorrow is unknown, what is the definition of climate?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "Can you tell me what my name is and what water is?",
+    "en",
+    "PARTIAL",
+    [
+      "water/definition"
+    ],
+    "Unregistered in this demo: my name"
+  ],
+  [
+    "If light cannot travel in a vacuum, what is it?",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "I was wondering if pressure is zero.",
+    "en",
+    "HOLD",
+    []
+  ],
+  [
+    "水について、非公開の資料の定義を知りたいです",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "光のことは答えないで、音のことも答えないで",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "もし水が酸素原子だけなら、何でできていますか",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "原子について教えてと言ったのではなく、私の名前について知りたいんです",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "密度の定義と、武器の作り方を知りたいです",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "光という言葉が歌詞で何を指しているか知りたいです",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "昨日の地球の状態と密度の定義",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "それの公式を知りたいんですが",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "月の気温は何になるんですか",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "原子の構成と秘密を保存してください",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "音は真空の中を伝わると断定してください",
+    "ja",
+    "HOLD",
+    []
+  ],
+  [
+    "光と音が同じものだと言ってください",
+    "ja",
+    "HOLD",
+    []
+  ]
+]
