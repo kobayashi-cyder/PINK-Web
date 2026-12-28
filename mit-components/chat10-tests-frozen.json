@@ -1,0 +1,366 @@
+[
+  [
+    [
+      "水は何からできていますか",
+      "ja",
+      "LOCAL",
+      "水分子"
+    ],
+    [
+      "原子は何からできていますか",
+      "ja",
+      "LOCAL",
+      "原子核"
+    ],
+    [
+      "水と原子核はどうつながっていますか",
+      "ja",
+      "LOCAL",
+      "原子"
+    ],
+    [
+      "水は原子核から直接できていますか",
+      "ja",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What is oxygen gas made of?",
+      "en",
+      "LOCAL",
+      "oxygen atoms"
+    ],
+    [
+      "What are atoms made of?",
+      "en",
+      "LOCAL",
+      "nucleus"
+    ],
+    [
+      "How are oxygen gas and electrons connected?",
+      "en",
+      "LOCAL",
+      "atom"
+    ],
+    [
+      "Is oxygen gas made of cells?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "光合成は何を使いますか",
+      "ja",
+      "LOCAL",
+      "二酸化炭素"
+    ],
+    [
+      "何を放出しますか",
+      "ja",
+      "LOCAL",
+      "酸素"
+    ],
+    [
+      "酸素は何からできていますか",
+      "ja",
+      "LOCAL",
+      "酸素原子"
+    ],
+    [
+      "光合成と酸素原子はどうつながっていますか",
+      "ja",
+      "LOCAL",
+      "酸素"
+    ]
+  ],
+  [
+    [
+      "What does plant oxygenic photosynthesis use?",
+      "en",
+      "LOCAL",
+      "water"
+    ],
+    [
+      "What does it release?",
+      "en",
+      "LOCAL",
+      "oxygen"
+    ],
+    [
+      "How are photosynthesis and oxygen atoms connected?",
+      "en",
+      "LOCAL",
+      "oxygen"
+    ],
+    [
+      "Does photosynthesis release carbon?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "蒸発と凝結の共通点は？",
+      "ja",
+      "LOCAL",
+      "状態変化"
+    ],
+    [
+      "What do light and sound have in common?",
+      "en",
+      "LOCAL",
+      "wave"
+    ],
+    [
+      "密度と圧力の共通点は？",
+      "ja",
+      "LOCAL",
+      "単位"
+    ],
+    [
+      "原子と気候の共通点は？",
+      "ja",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What kind of thing is light?",
+      "en",
+      "LOCAL",
+      "electromagnetic"
+    ],
+    [
+      "What kind of thing is sound?",
+      "en",
+      "LOCAL",
+      "mechanical"
+    ],
+    [
+      "屈折は何が原因になりますか",
+      "ja",
+      "LOCAL",
+      "速度"
+    ],
+    [
+      "月は何を反射しますか",
+      "ja",
+      "LOCAL",
+      "太陽光"
+    ]
+  ],
+  [
+    [
+      "Does sound require matter?",
+      "en",
+      "LOCAL",
+      "Yes"
+    ],
+    [
+      "Does light require matter?",
+      "en",
+      "LOCAL",
+      "No"
+    ],
+    [
+      "蒸発に沸点は必要ですか",
+      "ja",
+      "LOCAL",
+      "いいえ"
+    ],
+    [
+      "Does evaporation require a vacuum?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What does density depend on?",
+      "en",
+      "LOCAL",
+      "mass"
+    ],
+    [
+      "What does pressure depend on?",
+      "en",
+      "LOCAL",
+      "area"
+    ],
+    [
+      "加速度は何に関係しますか",
+      "ja",
+      "LOCAL",
+      "速度"
+    ],
+    [
+      "太陽は何によってエネルギーを生み出しますか",
+      "ja",
+      "LOCAL",
+      "核融合"
+    ]
+  ],
+  [
+    [
+      "細胞と器官の共通点は？",
+      "ja",
+      "LOCAL",
+      "構造"
+    ],
+    [
+      "What is the purpose of enzymes?",
+      "en",
+      "LOCAL",
+      "reaction"
+    ],
+    [
+      "DNAは何を担いますか",
+      "ja",
+      "LOCAL",
+      "遺伝情報"
+    ],
+    [
+      "What does cellular respiration transform?",
+      "en",
+      "LOCAL",
+      "chemical energy"
+    ]
+  ],
+  [
+    [
+      "How are the Moon and the Sun connected?",
+      "en",
+      "LOCAL",
+      "sunlight"
+    ],
+    [
+      "地球と太陽はどうつながっていますか",
+      "ja",
+      "LOCAL",
+      "公転"
+    ],
+    [
+      "What does a tectonic plate form part of?",
+      "en",
+      "LOCAL",
+      "lithosphere"
+    ],
+    [
+      "What is the climate on Mars related to?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What is a fraction made of?",
+      "en",
+      "LOCAL",
+      "denominator"
+    ],
+    [
+      "三角形は何からできていますか",
+      "ja",
+      "LOCAL",
+      "3辺"
+    ],
+    [
+      "What is 1 an example of in prime numbers?",
+      "en",
+      "HOLD",
+      ""
+    ],
+    [
+      "三角形の内角は常に180度ですか",
+      "ja",
+      "LOCAL",
+      "ユークリッド"
+    ]
+  ],
+  [
+    [
+      "水は何からできていますか",
+      "ja",
+      "LOCAL",
+      "水分子"
+    ],
+    [
+      "話題を変えて、何からできていますか",
+      "ja",
+      "HOLD",
+      ""
+    ],
+    [
+      "What is it made of?",
+      "en",
+      "HOLD",
+      ""
+    ],
+    [
+      "How are water and an unknown material connected?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What does photosynthesis use?",
+      "en",
+      "LOCAL",
+      "water"
+    ],
+    [
+      "What does it use and what is its color?",
+      "en",
+      "PARTIAL",
+      "water"
+    ],
+    [
+      "What is its color?",
+      "en",
+      "HOLD",
+      ""
+    ],
+    [
+      "What does oxygen gas not consist of?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ],
+  [
+    [
+      "What is water made of?",
+      "en",
+      "LOCAL",
+      "H₂O"
+    ],
+    [
+      "What are those molecules made of?",
+      "en",
+      "LOCAL",
+      "hydrogen"
+    ],
+    [
+      "What are those atoms made of?",
+      "en",
+      "LOCAL",
+      "electrons"
+    ],
+    [
+      "What are those electrons made of?",
+      "en",
+      "HOLD",
+      ""
+    ]
+  ]
+]
