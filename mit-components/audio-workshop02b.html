@@ -1,0 +1,256 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tTJWPww8IXsYE26N6iZ0ZggXskDmNs+tSWSHoTNuVBQ='; style-src 'sha256-Z5oyuEv62N26ZO2mmocRWpsEB/yncboxKYOHDl6pVy4='; connect-src 'none'; img-src 'none'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'"><title>PINK 音声工房 02b — Local WAV editing</title><style>*{box-sizing:border-box}body{margin:0;background:#101827;color:#e7eaf1;font:16px system-ui,sans-serif}main{max-width:920px;margin:auto;padding:18px}h1{font-size:1.5rem;color:#ff8ab9;margin:.2rem 0}p{line-height:1.5}section,details{background:#1c293c;border:1px solid #34435b;border-radius:12px;padding:14px;margin:12px 0}label{display:block;min-width:130px}input,select,button{font:inherit;border:1px solid #52627b;border-radius:8px;background:#142235;color:white;padding:9px;max-width:100%;min-height:42px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button.primary{background:#b63c77}input#prompt{width:100%;margin-bottom:8px}input[type=number]{width:104px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:480px}th,td{text-align:left;padding:8px;border-bottom:1px solid #425169}canvas{display:block;width:100%;height:auto;border:1px solid #425169;border-radius:8px}small{color:#c2d0e1}summary{cursor:pointer}#status{color:#f7b7d4}#metrics{font-variant-numeric:tabular-nums}</style></head><body><main><header><h1>PINK 音声工房 02b / Local WAV workshop</h1><small>独立・端末内合成研究版 / Local procedural sound-effect prototype · MIT</small></header>
+<section><label for="prompt">自然な指示 / Sound request</label><input id="prompt" maxlength="160" placeholder="雨の音を5秒作って"><div class="row"><button id="request-add" class="primary" type="button">効果音を追加 / Add sound request</button></div><details><summary>対応例 / Examples</summary><p>雨の音を5秒作って · 風の音を作って · 波の音を7秒作って · 足音を3秒作って · 打音を2秒作って · 鳥の鳴き声を作って · 犬の鳴き声を作って · 猫の鳴き声を作って</p><p>Generate rain sound for 5 seconds · Create wind · Make ocean waves for 6 seconds · Generate footsteps for 3 seconds · Create knocks · Create an impact sound effect · Generate bird chirping · Generate dog barking · Generate cat meowing</p><p>1–12秒、既定4秒。追加の色々な設定は下の操作欄で。鳥・犬・猫は人工合成で、実際の録音やAIの声ではありません。</p></details></section>
+<section><h2>トラック / Tracks <span id="count">0 / 6</span></h2><div class="row"><label>選択 / Selected <select id="track"></select></label><label>種別 / Type <select id="type"></select></label><label>長さ 秒 / Length s <input id="seconds" type="number" min="1" max="12" step="1"></label><label>音量 % / Gain <input id="gain" type="number" min="0" max="100" step="1"></label><label>高さ 半音 / Pitch <input id="pitch" type="number" min="-12" max="12" step="1"></label><label>開始秒 / Offset s <input id="offset" type="number" min="0" max="19" step="1"></label></div><p><small>最大6トラック・合計20秒。元トラックは非破壊、同じ設定で再現。雑音系でのピッチは主にフィルタ特性の変化です。 / Up to 6 tracks, 20s total. Noise pitch changes filter character.</small></p><div class="row"><button id="add" type="button">新規追加 / Add settings</button><button id="update" type="button">選択を更新 / Edit selected</button><button id="delete" type="button">選択削除 / Delete selected</button><button id="undo" type="button">元に戻す / Undo</button><button id="redo" type="button">やり直す / Redo</button><button id="clear" type="button">全消去 / Clear</button></div><div class="table"><table><thead><tr><th>#</th><th>音 / Sound</th><th>長さ s</th><th>開始 s</th><th>Gain %</th><th>Pitch st</th></tr></thead><tbody id="track-rows"></tbody></table></div></section>
+<section><h2>選択したWAVの編集 / Selected local WAV</h2><p>端末のファイルを明示選択してください。RIFF/WAVE・PCM16・44.1kHzモノラルのみ、最大20秒。自動変換・外部取得・録音なし。音楽/録音は利用者が提供した素材だけを編集します。 / Explicitly choose a local WAV. PCM16 mono 44.1 kHz only; max 20s, no conversion or network. External music or recordings are not retrieved.</p><label>WAVファイル / Choose WAV<input id="wav-file" type="file" accept=".wav,audio/wav"></label><div class="row"><label>トリム開始秒 / Trim start s<input id="wav-start" type="number" min="0" max="19" step="1" value="0"></label><label>トリム終了秒 / End s (blank=source end)<input id="wav-end" type="number" min="1" max="20" step="1"></label><label>音量 % / Gain<input id="wav-gain" type="number" min="0" max="100" step="1" value="100"></label><label>ミックス開始秒 / Offset<input id="wav-offset" type="number" min="0" max="19" step="1" value="0"></label></div><div class="row"><button id="wav-edit" type="button" disabled>選択済みWAVを編集 / Edit selected WAV</button><button id="wav-preview" type="button" disabled>トリムをプレビュー / Preview trim</button><button id="wav-apply" type="button" disabled>WAVを確定 / Apply WAV</button><button id="wav-cancel" type="button">取消 / Cancel</button></div><canvas id="wav-wave" width="640" height="180" role="img" aria-label="未確定WAV波形 / Pending WAV waveform"></canvas><p id="wav-status" role="status" aria-live="polite">未選択 / No pending WAV</p><small>確定済みWAVは専用編集ボタンでトリム・音量・開始を調整できます。通常設定欄の種別を別の効果音に選ぶとFXを新規追加できます。WAVのピッチ変換なし、原ファイル変更なし。 / Edit an imported WAV with its dedicated button. Choose an FX type in the regular settings to add a new effect. No WAV pitch conversion or original-file modification.</small></section><section><h2>合成結果 / Mix</h2><canvas id="wave" width="640" height="180" role="img" aria-label="合成音の波形 / Mix waveform"></canvas><p id="metrics">未合成 / Not prepared</p><div class="row"><button id="render" class="primary" type="button">合成 / Prepare mix</button><button id="play" type="button" disabled>試聴 / Play</button><button id="stop" type="button" disabled>停止 / Stop</button><button id="save" type="button" disabled>WAV保存 / Save WAV</button></div><p id="status" role="status" aria-live="polite"></p><p><small>最大ピーク85%へ抑制。端末の音量にも注意してください。自動再生・自動保存なし。44.1kHzモノラル・16bit PCM WAV。</small></p></section>
+<details><summary>機能範囲 / Limitations</summary><p>自作アルゴリズムによる簡易効果音。ZONOSや他の音声AIではありません。音声モデル本体なし。歌・BGM・人物音声・既存曲の生成、音声認識、外部素材取得、録音、非対応形式の変換は行いません。利用者が明示選択した対応WAVの編集のみ。作品は端末内だけで合成し、明示保存しない限り永続保存しません。</p><p>Original procedural effects and explicitly selected local PCM16 WAV editing only; no model weights, remote APIs, microphone, song generation, speech synthesis or recognition. Animal-like sounds are approximations, not recordings.</p><p>SPDX-License-Identifier: MIT · Probing Ideas, Navigating Knowledge</p></details></main><script>// SPDX-License-Identifier: MIT — original algorithmic sound-effect synthesis; no machine learning or samples.
+(function(){
+"use strict";
+const SR=44100,MAX=20,MAX_TRACKS=6,types=Object.freeze(["rain","wind","waves","footsteps","knock","bird","dog","cat"]);
+const name=Object.freeze({rain:"雨 / Rain",wind:"風 / Wind",waves:"波 / Waves",footsteps:"足音 / Footsteps",knock:"打音 / Knocks",bird:"鳥風 / Bird-like",dog:"犬風 / Dog-like",cat:"猫風 / Cat-like","local-wav":"選択WAV / Local WAV"});
+const has=(o,k)=>Object.hasOwn(o,k),exact=(o,keys)=>o!==null&&typeof o==="object"&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>has(o,k)),int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+// SPDX-License-Identifier: MIT — selected local PCM16 WAV only; no decoding service or conversion.
+const pcmSources=new WeakMap(),WAV_MAX_BYTES=44+SR*MAX*2+65536;
+function readWav(buffer){
+ const fail=reason=>({reason});
+ if(!(buffer instanceof ArrayBuffer)||buffer.byteLength<44||buffer.byteLength>WAV_MAX_BYTES)return fail("file-size");
+ try{
+  const v=new DataView(buffer),len=v.byteLength,tag=i=>String.fromCharCode(v.getUint8(i),v.getUint8(i+1),v.getUint8(i+2),v.getUint8(i+3));
+  if(tag(0)!=="RIFF"||tag(8)!=="WAVE"||v.getUint32(4,true)!==len-8)return fail("riff-size");
+  let fmt=false,dataAt=-1,dataSize=0,at=12,chunks=0;
+  while(at<len){if(++chunks>128||at+8>len)return fail("chunk-header");
+   const id=tag(at),size=v.getUint32(at+4,true),start=at+8,end=start+size,next=end+(size&1);
+   if(end>len||next>len)return fail("chunk-size");
+   if(id==="fmt "){
+    if(fmt||dataAt>=0||size!==16&&size!==18||size===18&&v.getUint16(start+16,true)!==0)return fail("fmt-chunk");
+    if(v.getUint16(start,true)!==1||v.getUint16(start+2,true)!==1||v.getUint32(start+4,true)!==SR||v.getUint32(start+8,true)!==SR*2||v.getUint16(start+12,true)!==2||v.getUint16(start+14,true)!==16)return fail("pcm16-mono-44100-only");
+    fmt=true;
+   }else if(id==="data"){
+    if(!fmt||dataAt>=0||size<2||size%2||size>SR*MAX*2)return fail("data-size");dataAt=start;dataSize=size;
+   }
+   // Other bounded RIFF chunks are skipped as opaque bytes; never interpreted or exported.
+   at=next;
+  }
+  if(at!==len||!fmt||dataAt<0)return fail("missing-chunk");
+  const n=dataSize/2,pcm=new Int16Array(n);for(let i=0;i<n;i++)pcm[i]=v.getInt16(dataAt+i*2,true);
+  const source=Object.freeze({sampleCount:n,sampleRate:SR,seconds:n/SR});pcmSources.set(source,pcm);
+  return {source};
+ }catch{return fail("invalid-riff");}
+}
+function localLength(t){return (t.trimEnd===null?t.source.sampleCount:t.trimEnd*SR)-t.trimStart*SR;}
+function cleanWav(t){
+ if(!exact(t,["type","source","trimStart","trimEnd","gain","offset","seconds","pitch"])||t.type!=="local-wav"||!pcmSources.has(t.source)||!int(t.trimStart,0,MAX-1)||!(t.trimEnd===null||int(t.trimEnd,1,MAX))||!int(t.gain,0,100)||!int(t.offset,0,MAX-1)||t.pitch!==0)return null;
+ const n=localLength(t);if(n<1||t.trimStart*SR+n>t.source.sampleCount||t.offset*SR+n>MAX*SR||t.seconds!==n/SR)return null;
+ return Object.freeze({...t});
+}
+function localTrack(source,trimStart,trimEnd,gain,offset){
+ if(!pcmSources.has(source))return null;
+ const seconds=((trimEnd===null?source.sampleCount:trimEnd*SR)-trimStart*SR)/SR;
+ return cleanWav({type:"local-wav",source,trimStart,trimEnd,gain,offset,seconds,pitch:0});
+}
+function synthWav(t){const pcm=pcmSources.get(t.source),start=t.trimStart*SR,n=localLength(t),out=new Float32Array(n);for(let i=0;i<n;i++)out[i]=pcm[start+i]/32767;return out;}
+function trackSamples(t){return t.type==="local-wav"?localLength(t):t.seconds*SR;}
+
+const clean=t=>t?.type==="local-wav"?cleanWav(t):exact(t,["type","seconds","gain","pitch","offset","seed"])&&types.includes(t.type)&&int(t.seconds,1,12)&&int(t.gain,0,100)&&int(t.pitch,-12,12)&&int(t.offset,0,19)&&t.offset+t.seconds<=MAX&&int(t.seed,1,1000000)?Object.freeze({...t}):null;
+function state(rows){if(!Array.isArray(rows)||rows.length>MAX_TRACKS||Object.keys(rows).length!==rows.length)return null;const a=[];for(let i=0;i<rows.length;i++){if(!has(rows,i))return null;let t=clean(rows[i]);if(!t)return null;a.push(t);}return Object.freeze(a);}
+function edit(rows,op){
+ const a=state(rows);if(!a||!op||typeof op!=="object")return null;
+ let next=[...a];if(op.kind==="add"&&exact(op,["kind","track"])){next.push(op.track);}
+ else if(op.kind==="replace"&&exact(op,["kind","index","track"])&&int(op.index,0,a.length-1)){next[op.index]=op.track;}
+ else if(op.kind==="delete"&&exact(op,["kind","index"])&&int(op.index,0,a.length-1)){next.splice(op.index,1);}
+ else return null;return state(next);
+}
+function parse(raw,seed=1){
+ if(typeof raw!=="string"||raw.length>160||/[\p{C}"“”「」『』<>]/u.test(raw)||!int(seed,1,1000000))return null;
+ // Apostrophe only inside a word contraction; not a quoted request.
+ if(/(?:^|\s)'|'(?:\s|$)/.test(raw))return null;
+ let s=raw.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ").replace(/[。.!?！？]+$/,"").trim();
+ if(!s||/\b(?:not|never|without|except|or|if|record\w*|copy\w*|song\w*|music|voice\w*|imitat\w*|celebrity|don't|can't|cannot)\b|ない|禁止|録音|音楽|曲|声真似|引用|または|かもしれ|もし|真似/.test(s))return null;
+ const ja={
+ "雨":"rain","雨音":"rain","雨が降る":"rain","雨が降っているような":"rain","降雨":"rain",
+ "風":"wind","風音":"wind","風が吹く":"wind","風の吹く":"wind",
+ "波":"waves","波音":"waves","海の波":"waves","海の波音":"waves",
+ "足音":"footsteps","歩く":"footsteps","歩行":"footsteps",
+ "打音":"knock","ノック":"knock","ノック音":"knock","ドアのノック":"knock","ドアをノックする":"knock",
+ "鳥":"bird","鳥の鳴き声":"bird","鳥のさえずり":"bird","さえずり":"bird",
+ "犬":"dog","犬の鳴き声":"dog","犬の吠え声":"dog","犬が吠える":"dog",
+ "猫":"cat","猫の鳴き声":"cat","猫が鳴く":"cat","ネコ":"cat","ネコの鳴き声":"cat"
+ };
+ const en={
+ "rain":"rain","rainfall":"rain","raining":"rain","wind":"wind","blowing wind":"wind","wind blowing":"wind",
+ "waves":"waves","wave":"waves","ocean wave":"waves","ocean waves":"waves","sea waves":"waves","surf":"waves",
+ "footsteps":"footsteps","footstep":"footsteps","walking":"footsteps",
+ "knock":"knock","knocks":"knock","knocking":"knock","door knocking":"knock","door knock":"knock","door knocks":"knock",
+ "bird":"bird","birds":"bird","bird chirping":"bird","bird chirps":"bird","bird chirp":"bird","birds chirping":"bird",
+ "dog":"dog","dogs":"dog","dog barking":"dog","dog bark":"dog","dog barks":"dog","dogs barking":"dog",
+ "cat":"cat","cats":"cat","cat meowing":"cat","cat meow":"cat","cat meows":"cat","cats meowing":"cat"
+ };
+ let type,seconds=4;
+ if(/[ぁ-んァ-ヶ一-龯]/.test(s)){
+  // Separate polite creation act, one duration, and exact sound NP.
+  const act=/(?:作って(?:ください|もらえますか|いただけますか|ほしいです)?|作成して(?:ください|もらえますか)?|生成して(?:ください|もらえますか)?|お願い(?:します|できますか))$/;
+  const am=s.match(act);if(!am)return null;s=s.slice(0,am.index).trim();
+  let d=s.match(/^(\d{1,2})\s*秒(?:間)?(?:の|[、,]\s*|\s*)/);
+  if(d){seconds=Number(d[1]);s=s.slice(d[0].length).trim();if(/\d/.test(s))return null;}
+  else {d=s.match(/(?:を\s*)?(\d{1,2})\s*秒(?:間|ほど|分)?(?:で)?\s*$/);if(d){seconds=Number(d[1]);s=s.slice(0,d.index).trim();}}
+  s=s.replace(/を$/,"").trim();
+  const candidates=new Set();
+  for(const [k,v] of Object.entries(ja)){
+    if(s===k||s===k+"の音"||s===k+"の効果音"||s===k+"音"||s===k+"効果音"||(["bird","dog","cat"].includes(v)&&["風","っぽい"].some(f=>["","の音","音","の効果音","効果音","鳴き声"].some(t=>s===k+f+t))))candidates.add(v);
+  }
+  if(candidates.size!==1)return null;type=[...candidates][0];
+ }else{
+  // Intention/quantity/nominal are separately consumed; no open
+  // content slot or approximate artist/person imitation.
+  const nums={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12};
+  const num="(\\d{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)";
+  const read=x=>Object.hasOwn(nums,x)?nums[x]:Number(x);
+  s=s.replace(/[, ]+please$/,"").replace(/^please\s+/,"");
+  const am=s.match(/^(?:(?:can|could|would) you (?:please )?)?(?:create|generate|make|synthesize|produce)\s+|^would you mind (?:creating|generating|making|synthesizing|producing)\s+|^(?:i'd|i would) like (?:you to (?:create|generate|make|synthesize|produce) )?/);
+  if(am)s=s.slice(am[0].length).trim();
+  else if(!/[, ]+please[.!?]*$/i.test(raw.trim()))return null;
+  let d=s.match(new RegExp("^"+num+"[ -](?:seconds?|secs?|s)(?: of | )"));
+  if(!d)d=s.match(new RegExp("^(?:a |an |the )"+num+"[ -](?:seconds?|secs?|s)(?: of | )"));
+  if(d){seconds=read(d[1]);s=s.slice(d[0].length).trim();if(/\d/.test(s))return null;}
+  else {d=s.match(new RegExp("(?: for | )"+num+"\\s*(?:seconds?|secs?|s)$"));if(d){seconds=read(d[1]);s=s.slice(0,d.index).trim();}}
+  // A single optional wrapper, parsed independently of the exact acoustic noun.
+  // The wrapper is a sound/effect type, not an arbitrary descriptor.
+  s=s.replace(/^(?:a |an |the |some )/,"");
+  const prefix=s.match(/^(?:sounds?|sound effects?|effects?) of (?:a |an |the |some )?/);
+  let wrapper=!!prefix;
+  if(prefix)s=s.slice(prefix[0].length);
+  const suffix=s.match(/ (?:sound effects?|sounds?|effects?)$/);
+  if(suffix){if(wrapper)return null;wrapper=true;s=s.slice(0,suffix.index);}
+  s=s.trim();
+  const c=new Set();
+  if(wrapper&&(s==="impact"||prefix&&s==="impacts"))c.add("knock");
+  if(Object.hasOwn(en,s))c.add(en[s]);
+  for(const [animal,v] of [["bird","bird"],["dog","dog"],["cat","cat"]])for(const tail of [""," chirp"," chirps"," bark"," barks"," meow"," meows"," chirping"," barking"," meowing"]) {
+    if((v==="bird"&&/bark|meow/.test(tail))||(v==="dog"&&/chirp|meow/.test(tail))||(v==="cat"&&/chirp|bark/.test(tail)))continue;
+    if(s===animal+"-like"+tail||s===animal+" like"+tail)c.add(v);
+  }
+  if(c.size!==1)return null;type=[...c][0];
+ }
+ return clean({type,seconds,gain:50,pitch:0,offset:0,seed});
+}
+const tau=Math.PI*2,clip=(x,lo,hi)=>Math.max(lo,Math.min(hi,x)),ramp=(t,n)=>Math.min(1,t/n),env=(t,d,a=.025,r=.045)=>clip(Math.min(ramp(t,a),ramp(d-t,r)),0,1);
+function random(seed){let z=seed>>>0;return ()=>{z^=z<<13;z^=z>>>17;z^=z<<5;return (z>>>0)/4294967296*2-1;};}
+function synth(raw){
+ const t=clean(raw);if(!t)return null;if(t.type==="local-wav")return synthWav(t);const N=t.seconds*SR,out=new Float32Array(N),rand=random(t.seed),rate=2**(t.pitch/12);let lo=0,mid=0,phase=0;
+ const base=(hz)=>1-Math.exp(-tau*Math.min(9000,hz*rate)/SR),lowA=base(120),midA=base(1250);
+ for(let i=0;i<N;i++){
+  const x=i/SR,n=rand(),pulse=(period,start=0)=>((x+start)%period+period)%period;
+  lo+=lowA*(n-lo);mid+=midA*(n-mid);const hi=n-mid;let y=0;
+  switch(t.type){
+  case "rain":{const drip=Math.abs(n)>.992?hi*.9:0;y=.34*hi+.28*mid+.22*drip;break;}
+  case "wind":{const gust=.58+.25*Math.sin(tau*.47*x)+.10*Math.sin(tau*.19*x);y=gust*(.86*lo+.19*mid);break;}
+  case "waves":{const swell=(.5+.5*Math.sin(tau*(x/3.4-.16)))**2;y=(.13+.85*swell)*(.42*hi+.55*mid+.5*lo);break;}
+  case "footsteps":{const a=pulse(.58);if(a<.20){const e=Math.min(1,a/.008)*Math.exp(-22*a);y=e*(.65*lo+.23*mid+.30*Math.sin(tau*80*rate*a)*Math.exp(-20*a));}break;}
+  case "knock":{const a=pulse(.74);if(a<.19){const e=Math.min(1,a/.002)*Math.exp(-31*a);y=e*(.52*mid+.32*Math.sin(tau*190*rate*a)+.16*Math.sin(tau*310*rate*a));}break;}
+  case "bird":{const a=pulse(.78);if(a<.24){const hz=(1450+1250*Math.sin(Math.PI*a/.24))*rate;phase+=tau*Math.min(11000,hz)/SR;y=env(a,.24,.015,.035)*(.37*Math.sin(phase)+.08*Math.sin(phase*2));}break;}
+  case "dog":{const a=pulse(1.02);if(a<.30){const hz=(125+100*Math.sin(Math.PI*a/.30))*rate;phase+=tau*hz/SR;const e=env(a,.30,.025,.06)*Math.exp(-2*a);y=e*(.33*Math.sin(phase)+.15*Math.sin(phase*2)+.11*Math.sin(phase*3)+.22*mid+.09*hi);}break;}
+  case "cat":{const a=pulse(1.45);if(a<.66){const hz=(390+115*Math.sin(Math.PI*a/.66)+20*Math.sin(tau*5*a))*rate;phase+=tau*hz/SR;const e=env(a,.66,.07,.13);y=e*(.35*Math.sin(phase)+.15*Math.sin(phase*2)+.07*Math.sin(phase*3)+.03*mid);}break;}
+  }
+  out[i]=clip(y*env(x,t.seconds),-.8,.8);
+ }
+ return out;
+}
+function mix(raw){
+ const a=state(raw);if(!a||!a.length)return null;const count=Math.max(...a.map(t=>trackSamples(t)+t.offset*SR)),out=new Float32Array(count);
+ for(const t of a){const src=synth(t),start=t.offset*SR,g=t.gain/100;for(let i=0;i<src.length;i++)out[start+i]+=src[i]*g;}
+ let peak=0;for(let x of out)peak=Math.max(peak,Math.abs(x));const scale=peak>.85?.85/peak:1;
+ if(scale!==1)for(let i=0;i<count;i++)out[i]*=scale;
+ return {samples:out,sampleRate:SR,seconds:count/SR,peak:peak*scale,scale};
+}
+function wav(m){
+ if(!m||!(m.samples instanceof Float32Array)||m.sampleRate!==SR||m.samples.length<1||m.samples.length>MAX*SR)return null;
+ const a=m.samples,N=a.length,b=new ArrayBuffer(44+2*N),v=new DataView(b);
+ for(const x of a)if(!Number.isFinite(x)||Math.abs(x)>.850001)return null;
+ const ascii=(i,s)=>{for(let j=0;j<s.length;j++)v.setUint8(i+j,s.charCodeAt(j));};
+ ascii(0,"RIFF");v.setUint32(4,36+N*2,true);ascii(8,"WAVE");ascii(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ascii(36,"data");v.setUint32(40,N*2,true);
+ for(let i=0;i<N;i++)v.setInt16(44+i*2,Math.round(a[i]*32767),true);return new Uint8Array(b);
+}
+window.PINKAudio=Object.freeze({SR,MAX,MAX_TRACKS,types,name,state,edit,parse,synth,mix,wav,readWav,localTrack,trackSamples,WAV_MAX_BYTES});
+})();
+
+// SPDX-License-Identifier: MIT — explicit local-only sound workshop.
+(function(){
+"use strict";
+const A=window.PINKAudio,$=id=>document.getElementById(id),copy=x=>[...x];let rows=A.state([]),selected=-1,undo=[],redo=[],seed=173,rendered=null,revision=0,context=null,active=null,playTicket=0,saveUrl=null;
+function say(t){$("status").textContent=t;}
+function stop(){playTicket++;if(active){try{active.stop();active.disconnect();}catch{}active=null;}$("stop").disabled=true;}
+function revoke(){if(saveUrl){URL.revokeObjectURL(saveUrl);saveUrl=null;}}
+function invalidate(){revision++;rendered=null;stop();revoke();$("play").disabled=true;$("save").disabled=true;$("metrics").textContent="合成待ち / Mix not prepared";draw(null);}
+function draw(m,c=$("wave")){const ctx=c.getContext("2d");if(!ctx)return;const w=c.width,h=c.height;ctx.fillStyle="#101827";ctx.fillRect(0,0,w,h);ctx.strokeStyle="#52627b";ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();if(!m)return;const a=m.samples;ctx.strokeStyle="#fa85ba";ctx.beginPath();for(let x=0;x<w;x++){const from=Math.floor(x*a.length/w),to=Math.max(from+1,Math.floor((x+1)*a.length/w));let lo=0,hi=0;for(let i=from;i<Math.min(to,a.length);i++){lo=Math.min(lo,a[i]);hi=Math.max(hi,a[i]);}ctx.moveTo(x,h/2-hi*h*.46);ctx.lineTo(x,h/2-lo*h*.46);}ctx.stroke();}
+function show(){const sel=$("track"),body=$("track-rows");sel.replaceChildren();body.replaceChildren();selected=rows.length?Math.max(0,Math.min(selected,rows.length-1)):-1;for(let i=0;i<rows.length;i++){const t=rows[i],o=document.createElement("option");o.value=String(i);o.textContent=(i+1)+" "+A.name[t.type];sel.append(o);const r=document.createElement("tr");for(const v of [i+1,A.name[t.type],t.type==="local-wav"?Number(t.seconds.toFixed(4)):t.seconds,t.offset,t.gain,t.type==="local-wav"?"—":t.pitch]){const e=document.createElement("td");e.textContent=String(v);r.append(e);}body.append(r);}
+ sel.disabled=!rows.length;refreshSelection();$("add").disabled=rows.length>=A.MAX_TRACKS;$("request-add").disabled=rows.length>=A.MAX_TRACKS;$("render").disabled=!rows.length;$("undo").disabled=!undo.length;$("redo").disabled=!redo.length;$("count").textContent=rows.length+" / "+A.MAX_TRACKS;}
+function selectedTrack(){return Number.isInteger(selected)&&selected>=0&&selected<rows.length?rows[selected]:null;}
+function refreshSelection(){const t=selectedTrack();$("track").value=t?String(selected):"";$("update").disabled=!t||t.type==="local-wav";$("wav-edit").disabled=!t||t.type!=="local-wav";$("delete").disabled=!t;fill();}
+function fill(){const t=selectedTrack();if(!t)return;for(const k of ["type","seconds","gain","pitch","offset"])$(k).value=String(t[k]);}
+function commit(next,i=selected){if(!next)return false;clearImport();undo.push(rows);if(undo.length>20)undo.shift();redo=[];rows=next;selected=i;invalidate();show();return true;}
+function changeHistory(isRedo){clearImport();const from=isRedo?redo:undo,to=isRedo?undo:redo;if(!from.length)return;to.push(rows);rows=from.pop();selected=0;invalidate();show();say("履歴を復元しました / History restored");}
+function val(k){const s=$(k).value;return /^-?\d{1,3}$/.test(s)?Number(s):NaN;}
+function fromForm(s){return {type:$("type").value,seconds:val("seconds"),gain:val("gain"),pitch:val("pitch"),offset:val("offset"),seed:s};}
+for(const t of A.types){const o=document.createElement("option");o.value=t;o.textContent=A.name[t];$("type").append(o);} const importedOption=document.createElement("option");importedOption.value="local-wav";importedOption.textContent="選択WAV / Local WAV";importedOption.disabled=true;$("type").append(importedOption);$("type").value="rain";$("seconds").value="4";$("gain").value="50";$("pitch").value="0";$("offset").value="0";
+$("track").addEventListener("change",()=>{clearImport();const v=$("track").value;selected=/^(0|[1-9]\d*)$/.test(v)?Number(v):-1;if(!selectedTrack())selected=-1;refreshSelection();});
+$("request-add").addEventListener("click",()=>{clearImport();const t=A.parse($("prompt").value,seed);if(!t||!commit(A.edit(rows,{kind:"add",track:t}),rows.length)){say("対応する効果音と秒数を明示してください。変更なし / Specify a supported sound effect and duration; unchanged");return;}seed=seed%1000000+1;say("トラック追加。合成ボタンで波形を作成 / Track added; prepare mix explicitly");});
+$("add").addEventListener("click",()=>{clearImport();if(commit(A.edit(rows,{kind:"add",track:fromForm(seed)}),rows.length)){seed=seed%1000000+1;say("追加しました / Added");}else say("範囲外または上限 / Invalid or track limit");});
+$("update").addEventListener("click",()=>{clearImport();if(selectedTrack()&&selectedTrack().type!=="local-wav"&&commit(A.edit(rows,{kind:"replace",index:selected,track:fromForm(rows[selected].seed)})))say("新設定へ更新・元に戻せます / Updated; Undo available");else say("変更なし / Unchanged");});
+$("delete").addEventListener("click",()=>{clearImport();if(selectedTrack()&&commit(A.edit(rows,{kind:"delete",index:selected})))say("トラック削除 / Track removed");});
+$("undo").addEventListener("click",()=>changeHistory(false));$("redo").addEventListener("click",()=>changeHistory(true));$("clear").addEventListener("click",()=>{clearImport();rows=A.state([]);undo=[];redo=[];selected=-1;$("prompt").value="";invalidate();show();say("すべて消去 / Cleared");});
+$("render").addEventListener("click",()=>{clearImport();invalidate();try{const m=A.mix(rows);if(!m)throw Error("mix");rendered={revision,m};draw(m);$("play").disabled=false;$("save").disabled=false;$("metrics").textContent=m.seconds+" s · 44,100 Hz · mono PCM 16-bit · peak "+(m.peak*100).toFixed(1)+"% · mix scale "+m.scale.toFixed(3);say("合成済み。再生・保存は各ボタンから / Mix prepared. Play or save explicitly");}catch{say("合成に失敗しました / Mix failed");}});
+$("play").addEventListener("click",async()=>{clearImport();if(!rendered||rendered.revision!==revision)return;stop();const t=++playTicket,r=rendered,isCurrent=()=>t===playTicket&&r===rendered&&revision===r.revision;$("stop").disabled=false;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)throw Error("Audio unavailable");context=context||new C();await context.resume();if(!isCurrent())return;const b=context.createBuffer(1,r.m.samples.length,A.SR);b.copyToChannel(r.m.samples,0);const src=context.createBufferSource();src.buffer=b;src.connect(context.destination);active=src;src.onended=()=>{if(active===src){try{src.disconnect()}catch{}active=null;$("stop").disabled=true;}};src.start();$("stop").disabled=false;say("端末内再生中 / Playing locally");}catch{if(!isCurrent())return;stop();say("再生できません / Playback unavailable");}});
+$("stop").addEventListener("click",()=>{clearImport();stop();say("停止 / Stopped");});
+$("save").addEventListener("click",()=>{clearImport();if(!rendered||rendered.revision!==revision)return;const bytes=A.wav(rendered.m);if(!bytes){say("保存できません / Invalid render");return;}revoke();const u=URL.createObjectURL(new Blob([bytes],{type:"audio/wav"}));saveUrl=u;const a=document.createElement("a");a.href=u;a.download="pink-sound-mix.wav";a.rel="noopener";a.click();say("WAV保存を要求しました / WAV download requested; browser completion unverified");});
+window.addEventListener?.("pagehide",()=>{clearImport();stop();revoke();if(context)context.close?.();});
+// SPDX-License-Identifier: MIT — explicit selected-file preview, trim, local mix; no network/microphone.
+let importEpoch=0,importSource=null,importKind=null,importIndex=-1,importRef=null,importPreview=null;
+const file=$("wav-file"),trimStart=$("wav-start"),trimEnd=$("wav-end"),wGain=$("wav-gain"),wOffset=$("wav-offset"),wPreview=$("wav-preview"),wApply=$("wav-apply"),wEdit=$("wav-edit"),wStatus=$("wav-status"),wWave=$("wav-wave");
+function importStatus(t){wStatus.textContent=t;}
+function clearImport(message="未選択 / No pending WAV"){
+ importEpoch++;importSource=null;importKind=null;importIndex=-1;importRef=null;importPreview=null;file.value="";wPreview.disabled=true;wApply.disabled=true;draw(null,wWave);importStatus(message);
+}
+function importSnapshot(){return JSON.stringify([trimStart.value,trimEnd.value,wGain.value,wOffset.value]);}
+function intField(el){return /^\d{1,3}$/u.test(el.value)?Number(el.value):NaN;}
+function invalidateImportPreview(){
+ importEpoch++;importPreview=null;wApply.disabled=true;draw(null,wWave);
+ if(importSource){wPreview.disabled=false;importStatus("入力変更。再プレビューしてください。 / Input changed; preview again.");}
+ else clearImport();
+}
+function setImportFields(t){trimStart.value=String(t?.trimStart??0);trimEnd.value=t?.trimEnd==null?"":String(t.trimEnd);wGain.value=String(t?.gain??100);wOffset.value=String(t?.offset??0);}
+function prepareWav(){
+ importPreview=null;wApply.disabled=true;draw(null,wWave);
+ if(!importSource)return;
+ const t=A.localTrack(importSource,intField(trimStart),trimEnd.value===""?null:intField(trimEnd),intField(wGain),intField(wOffset));
+ if(!t){importStatus("トリム・音量・開始と20秒上限を確認してください。 / Invalid trim, gain, offset or 20s limit.");return;}
+ if(importKind==="add"&&rows.length>=A.MAX_TRACKS||importKind==="edit"&&(selected!==importIndex||rows[importIndex]!==importRef)){importStatus("対象トラックまたは上限を確認してください。 / Track selection or limit changed.");return;}
+ const m=A.mix([t]);if(!m)return;draw(m,wWave);importPreview={token:importEpoch,revision,track:t,draft:importSnapshot(),source:importSource,kind:importKind,index:importIndex,ref:importRef};wApply.disabled=false;
+ importStatus("検証済み・未確定 / Validated, not applied. Source "+importSource.sampleCount+" samples · trim "+A.trackSamples(t)+" samples · timeline "+m.seconds.toFixed(4)+" s · peak "+(m.peak*100).toFixed(1)+"%. Apply explicitly.");
+}
+file.addEventListener("click",()=>clearImport());
+file.addEventListener("cancel",()=>clearImport("選択を取り消しました。 / Selection canceled."));
+file.addEventListener("change",async()=>{
+ const files=file.files,f=files?.[0],count=files?.length;clearImport();const token=importEpoch;
+ if(count!==1||!f||typeof f.name!=="string"||!/\.wav$/iu.test(f.name)||!Number.isSafeInteger(f.size)||f.size<44||f.size>A.WAV_MAX_BYTES||typeof f.arrayBuffer!=="function"){importStatus("WAV形式・容量を確認してください。 / Choose one bounded WAV file.");return;}
+ importStatus("端末内検証中 / Validating local WAV");
+ try{const bytes=await f.arrayBuffer();if(token!==importEpoch)return;if(!(bytes instanceof ArrayBuffer)||bytes.byteLength!==f.size){importStatus("読み込みサイズ不一致 / File size mismatch.");return;}
+  const r=A.readWav(bytes);if(!r.source){importStatus("非対応WAV / Unsupported WAV ("+r.reason+"). 44.1 kHz mono PCM16 only; no conversion.");return;}
+  importSource=r.source;importKind="add";setImportFields(null);wPreview.disabled=false;prepareWav();
+ }catch{if(token===importEpoch)importStatus("読み込み失敗 / File read failed.");}
+});
+for(const x of [trimStart,trimEnd,wGain,wOffset])for(const e of ["input","change"])x.addEventListener(e,invalidateImportPreview);
+wPreview.addEventListener("click",prepareWav);
+wEdit.addEventListener("click",()=>{const t=selectedTrack();if(t?.type!=="local-wav")return;clearImport();importSource=t.source;importKind="edit";importIndex=selected;importRef=t;setImportFields(t);wPreview.disabled=false;prepareWav();});
+$("wav-cancel").addEventListener("click",()=>clearImport("取り消しました。確定済み音声は変更なし。 / Canceled; tracks unchanged."));
+wApply.addEventListener("click",()=>{
+ const p=importPreview;if(!p||p.token!==importEpoch||p.revision!==revision||p.source!==importSource||p.draft!==importSnapshot()){clearImport("候補は失効しました。 / Candidate expired.");return;}
+ if(p.kind==="edit"&&(selected!==p.index||rows[p.index]!==p.ref)){clearImport("対象が変わりました。 / Selection changed.");return;}
+ const op=p.kind==="add"?{kind:"add",track:p.track}:{kind:"replace",index:p.index,track:p.track};
+ if(commit(A.edit(rows,op),p.kind==="add"?rows.length:p.index)){importStatus("WAVを確定しました。合成は別ボタンです。 / WAV applied; prepare mix explicitly.");say("WAVトラックを確定 / WAV track applied");}
+ else clearImport("範囲またはトラック上限 / Track or duration limit.");
+});
+for(const id of ["prompt","type","seconds","gain","pitch","offset"])for(const event of ["input","change"])$(id).addEventListener(event,()=>clearImport());
+clearImport();
+
+show();invalidate();say("効果音を追加してください / Add a sound effect");
+})();
+</script></body></html>
