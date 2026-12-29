@@ -1,0 +1,1262 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0yrebCWHMGoraSu3c3xDmtIf2ZxN6ou0r6LZTReu7OI='; style-src 'sha256-LRiGCxfPAg8fIiE7zjXWFm1jGZYc+oVj2Dcso+VVXOI='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<title>PINK Assembly 07 ｜ 組立工房</title>
+<style>
+#transfer{border-bottom:1px solid #d4c49f;background:#fff7e3;padding:12px 20px}
+#transfer input{width:auto;vertical-align:middle}#sheet{font:13px/1.55 system-ui;max-height:184px;overflow:auto}#loss,#pairWarning{color:#8e322a}#pairList{max-height:94px;overflow:auto;margin:6px 0}
+#motionNote{display:block;color:#7e2b52;max-height:86px;overflow:auto}
+#transport{margin-top:10px;gap:5px}#transport button{font-size:12px;padding:4px 7px}
+
+#contours{max-width:780px}#contours summary{font-weight:700;color:#ad2351;cursor:pointer}#points{width:100%;display:block;padding:6px;border:1px solid #cad3e1;border-radius:6px;color:#162039;background:#f8faff;font:14px monospace}#contours nav{margin:8px 0}#contours .row{flex-wrap:wrap}#contours label{min-width:130px}#contours small{display:block;margin:6px 0}
+#command{padding:10px 18px;background:#fff;border-bottom:1px solid #d5dce9}
+#prompt{flex:6;min-width:200px}#command nav{font-size:14px}
+#diff{margin:6px 0;max-height:156px;overflow:auto;background:#f0f4ff;padding:10px;font:13px/1.7 system-ui}
+#reply{color:#aa204d}#command details{margin-top:5px;font-size:12px;color:#4c5b76}
+#command details button{margin:3px;white-space:normal;text-align:left}
+#accept{background:#162039;color:white}#prompt:focus{outline:2px solid #f85386}
+#axis{width:auto}#pending{background:#fff3dd;padding:10px 20px}#importList{max-height:130px;overflow:auto;margin:0;font:13px/1.6 system-ui}#pending span{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;color:#192742;background:#edf1f6;font:14px/1.6 system-ui,sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{background:#162039;color:white;padding:14px 20px}strong{font-size:21px;letter-spacing:2px;color:#ff80a5}header b{margin-right:auto}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d6ddea;padding:6px 9px;border-radius:7px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:#f55282;color:#c12a61}button:disabled{opacity:.45;cursor:default}header button{background:#283651;border-color:#46516a;font-size:13px}.pink{background:#ff6392;color:#191f36;border-color:transparent}
+main{display:grid;grid-template-columns:218px 1fr 290px;gap:1px;background:#d6deeb;min-height:calc(100vh - 112px)}aside,article{background:white;padding:16px}h3{font-size:12px;letter-spacing:1px;color:#566786;margin:6px 0 12px}hr{border:none;border-top:1px solid #e3e8ef;margin:18px 0}#list button{text-align:left;width:100%;display:flex;gap:9px;align-items:center;border:0;padding:10px 6px;overflow-wrap:anywhere}i{width:12px;height:12px;border-radius:4px;flex:none}.sel{background:#ffedf3;color:#b9285a}small,label,footer{font-size:12px;color:#53627b}section{display:flex;flex-direction:column;background:radial-gradient(#c6d0de .9px,transparent 1px) 0 0/19px 19px,#f1f5fa;min-width:0;padding:16px}nav{font-size:12px}#stage{position:relative;flex:1;min-height:350px}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#status{position:absolute;top:10px;left:0;pointer-events:none;font-size:12px;background:#ffffffdc;padding:5px}#control{background:white;padding:14px;border-radius:12px;box-shadow:0 5px 20px #14274810}.row>*{flex:1}.row{flex-wrap:nowrap}input,select{width:100%;accent-color:#ec427a}input[type=color]{height:36px;padding:3px}input[type=range]{padding:0}label{display:block;margin-top:7px}#issues{color:#be294e;white-space:pre-line;max-height:230px;overflow:auto}.ok{color:#087e71}footer{padding:10px 18px}#read{font:13px/1.7 monospace;background:#f1f5fa;padding:10px;margin-top:12px}#hint{margin-left:auto}#name{overflow-wrap:anywhere}
+@media(max-width:1000px){main{grid-template-columns:1fr 270px}aside{grid-column:1/-1;grid-row:2}#list{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:670px){main{display:flex;flex-direction:column}section{order:-1;padding:10px}#list{grid-template-columns:1fr 1fr}header{padding:10px}}
+</style>
+<header><strong>PINK</strong><b>07　組立工房</b><button id=undo>↶ 戻す</button><button id=redo>↷ 進む</button><button id=lesson>輪郭の作例</button><button id=load>読込・Workshop</button><input hidden type=file id=file accept=".json"><button id=json class=pink>組立JSON保存</button><button id=outgoing>Workshopへ</button><button id=stl>全体 STL</button><button id=obj>OBJ</button><button id=csv>部品表 CSV</button></header>
+<div id=transfer hidden>
+<b>Workshop 用の別ファイル　／　現在の姿勢を全体で保存</b>
+<label><input type=checkbox id=approx> パレット外の色に限り近似候補を表示する</label>
+<pre id=sheet role=status></pre><div id=loss></div>
+<div id=pairWarning hidden><pre id=pairList></pre><label><input type=checkbox id=pairPermit> 接触判定が変わることを確認しました</label></div>
+<div id=approveRow hidden><label><input type=checkbox id=permit> 変換内容と失われる情報を確認しました</label></div>
+<button id=savePose class=pink disabled>Workshop JSONを保存</button> <button id=cancelPose>閉じる</button>
+</div>
+<div id=command>
+<nav><b>ことばで設計</b><input id=prompt autocomplete=off aria-label="日本語または英語の指示" placeholder="例　親 #1 に直径16mm 高さ20mmの青い円柱を追加"><button id=plan class=pink>差分を見る</button><button id=cancelPlan>クリア</button></nav>
+<details id=contours><summary>輪郭で作る　／　凸角柱・回転体</summary>
+<div class=row><label>輪郭の種類<select id=family><option value=prism>凸角柱　X, Y</option><option value=lathe>回転体　半径, Z</option></select></label>
+<label>接続先<select id=mount><option value=child>選択部品の上</option><option value=root>独立（原点）</option><option value=edit>選択中の輪郭を編集</option></select></label>
+<label id=hlabel>角柱の高さ mm<input type=number id=rise min=1 max=200 step=0.001 value=14></label></div>
+<label>局所座標 mm　／　1行に1点、3〜8点、小数3桁まで<textarea id=points rows=5 spellcheck=false></textarea></label>
+<small id=rule></small><nav><button id=outlinePlan class=pink>輪郭の差分を見る</button><button id=template>標準の点列</button><button id=activeOutline>選択部品の点列を使う</button></nav>
+</details>
+
+<details><summary>「輪郭の作例」を読込確定 → #3 を選ぶと関節とWorkshop出力を試せます。日英の入力例　／　1回に1部品。クリックで入力</summary>
+<button id=jaExample>親 #1 に直径16mm 高さ20mmの青い円柱を追加、接合点(15,18,0) 役割 支柱Ａ 固定</button>
+<button id=enExample>Add a pink box 32 × 12 × 8 mm on #2 anchor (0,0,0) pin (-8,0) Z hinge limits -60 to 60 degrees named Link_B</button>
+<button id=moveExample>部品 #3 の Z軸を 35度 に変更</button>
+<button id=rotExample>Set part #5 to a Y hinge limits -90 to 90 degrees Y 15°</button>
+<div>長さはmm、姿勢はXYZの絶対指定（子は親基準）。役割は空白なし1語。独立部品は中心、子部品は親上端からの接合点と子下面の子軸を指定します。省略した位置は追加時に原点。固定はスライダーを停止。回転関節は指定軸に限定。設定欄で取付姿勢を編集できます。</div>
+</details><div id=reply role=status></div>
+<div id=review hidden><pre id=diff></pre><button id=accept disabled>この変更を確定</button> <button id=back>案を破棄</button> <small>3Dは候補を表示中。部品表・出力は確定済みの設計です。</small></div>
+</div>
+<div id=pending hidden><pre id=importList></pre><span id=note role=status></span> <button id=commit disabled>読込を確定</button> <button id=clear>取り消す</button></div>
+<main><aside><h3 id=count></h3><div id=list></div><hr><button id=add>＋ 子部品</button> <button id=root>＋ 独立</button><hr><h3>静的検査　/　組立位置</h3><b id=summary></b><div id=issues></div><details><summary>接触ペア</summary><small id=touch></small></details><hr><small>上端と下端の基準点を接続。球の極・円すい先端・回転体の半径ゼロ端は点接触です。干渉判定は球のみ真球、他はメッシュです。</small><p><button id=reset>教材を復元</button></p></aside>
+<section><nav><button id=iso>立体</button><button id=topview>上面</button><button id=front>正面</button><button id=minus>−</button><button id=plus>＋</button><button id=fit>全体</button><small id=hint>ドラッグで回転</small></nav>
+<div id=stage><canvas id=c></canvas><span id=status></span></div>
+<div id=control><b id=name></b><label><select id=axis><option value=angle>Z</option><option value=rx>X</option><option value=ry>Y</option></select> 回転角　<span id=deg></span><input type=range min=-180 max=180 step=0.5 id=joint></label><label>分解図　<span id=mm></span>　/　表示のみ・立体視点推奨<input type=range min=0 max=45 value=0 id=explode></label>
+<nav id=transport><button id=play>関節を試す</button><button id=pause disabled>停止</button><button id=nextStep>1段進む</button><button id=restore disabled>リセット</button><button id=applyStep disabled>この角度を確定</button></nav>
+<small id=motionNote role=status></small></div></section>
+<article><h3>部品設定　/　mm・度</h3><form id=form></form><div id=read></div><label>中心間距離（組立時）<select id=target></select></label><b id=distance></b><p><button type=button id=single>選択部品の STL</button></p><p><button id=del>末端部品を削除</button></p><small>中心は組立時の世界座標。回転は親の座標で X → Y → Z の順です。親を変更すると接合位置を新しい親の座標で解釈します。</small></article></main>
+<footer>教育用の6形状・XYZ回転モデル（曲面は分割表示）。静的な幾何と運動のみ。強度・荷重・製造安全は評価しません。出力は警告がある場合も現在の組立位置です。<details><summary>07 ｜ MIT License（自作コード・同梱教材のみ）</summary>利用者の入力やその出力には適用しません。<pre>MIT License
+
+Copyright (c) 2026 PINK 3D Workshop contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer>
+<script>
+'use strict'
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PINK 3D Workshop contributors
+                             
+                                                           
+                               
+                
+                                                                                                                                       
+                           
+                                     
+function outlineKey(shape       ){
+ return shape==='prism'?'profile':shape==='lathe'?'meridian':null
+}
+function validateOutline(p     ){
+ const key=outlineKey(p.shape)
+ if(!key)return
+ const points=p[key]
+ const fail=(s       )      =>{throw Error('部品 #'+p.id+' '+p.shape+'　'+s)}
+ if(!Array.isArray(points)||points.length<3||points.length>8)fail('輪郭は3〜8点です')
+ const onGrid=(v       )=>Number.isFinite(v)&&Math.abs(v)<=100&&Number(v.toFixed(3))===v
+ let grid     =[]
+ for(let q of points ){
+ if(!Array.isArray(q)||q.length!==2||!onGrid(q[0])||!onGrid(q[1]))fail('各点は±100 mm、小数3桁以内の2数値です')
+ grid.push([Math.round(q[0]*1000),Math.round(q[1]*1000)])
+ }
+ let [w,d,h]=p.size
+ if(![w,d,h].every(x=>Number.isFinite(x)&&x>=1&&x<=200&&Number(x.toFixed(3))===x))fail('寸法は1〜200 mm、小数3桁以内です')
+ if(key==='profile'){
+ const extent=(axis       )=>{let v=grid.map(q=>q[axis]);return (Math.max(...v)-Math.min(...v))/1000}
+ if(extent(0)!==w||extent(1)!==d)fail('XY輪郭と幅・奥行が一致しません')
+ let orientation=0
+ for(let i=0;i<grid.length;i++){
+ let j=(i+1)%grid.length,[x,y]=grid[i],dx=grid[j][0]-x,dy=grid[j][1]-y
+ const side=(a       ,b       )=>dx*(b-y)-dy*(a-x)
+ if(!i)orientation=Math.sign(side(0,0))
+ if(orientation*side(0,0)<=0)fail('重複・交差または原点が内側にありません')
+ for(let k=0;k<grid.length;k++)if(k!==i&&k!==j&&orientation*side(...grid[k])<=0)fail('狭義の凸多角形が必要です')
+ }
+ }else{
+ let end=grid.length-1
+ if(grid[0][1]+grid[end][1]!==0||grid[end][1]*2/1000!==h)fail('Z両端は高さの±半分です')
+ let largest=0
+ grid.forEach(([r,z],i)=>{
+ if(r<0||(!r&&i>0&&i<end))fail('負半径と途中の半径ゼロは使えません')
+ if(i&&grid[i-1][1]>=z)fail('Zは下から上へ厳密に増加させます')
+ largest=Math.max(r,largest)
+ })
+ if(w!==d||2*largest/1000!==w)fail('最大直径と寸法が一致しません')
+ }
+}
+function meshOutline(p     ){
+ const vertices    =[],faces      =[]
+ if(p.shape==='prism'){
+ let xy=p.profile ,n=xy.length
+ for(let z of [-p.size[2]/2,p.size[2]/2])for(let [x,y] of xy)vertices.push([x,y,z])
+ let order=xy.map((_,i)=>i)
+ if(xy[0][0]*xy[1][1]<xy[1][0]*xy[0][1])order=[0,...order.slice(1).reverse()]
+ for(let i=1;i<n-1;i++){
+ let a=order[i],b=order[i+1]
+ faces.push([0,b,a],[n,a+n,b+n])
+ }
+ order.forEach((a,i)=>{let b=order[(i+1)%n];faces.push([a,b,b+n],[a,b+n,a+n])})
+ }else{
+ let rings           =[]
+ for(let [r,z] of p.meridian ){
+ let ids         =[]
+ for(let i=0;i<(r===0?1:32);i++){
+ let t=i*Math.PI/16
+ ids.push(vertices.length);vertices.push([r*Math.cos(t),r*Math.sin(t),z])
+ }
+ rings.push(ids)
+ }
+ for(let k=1;k<rings.length;k++){
+ const prev=rings[k-1],next=rings[k]
+ for(let i=0;i<32;i++){
+ const j=(i+1)%32,lo=prev[i%prev.length],hi=next[j%next.length]
+ if(prev.length>1)faces.push([lo,prev[j],hi])
+ if(next.length>1)faces.push([lo,hi,next[i]])
+ }
+ }
+ for(let k of [0,rings.length-1]){
+ const ids=rings[k]
+ if(ids.length===1)continue
+ let c=vertices.length;vertices.push([0,0,p.meridian [k][1]])
+ ids.forEach((a,i)=>{let b=ids[(i+1)%32];faces.push(k?[c,a,b]:[c,b,a])})
+ }
+ }
+ return {vertices,faces}
+}
+
+                                     
+                                                                                                                                                                                                         
+
+                                                                         
+const K=(()=>{
+const rad=Math.PI/180,eps=1e-7
+const rot=(x       ,y       ,a       )=>[x*Math.cos(a*rad)-y*Math.sin(a*rad),x*Math.sin(a*rad)+y*Math.cos(a*rad)]
+
+function part(id       ,role       ,color       ,size  ,parent=0,at  =[0,0,0],pin                =[0,0],angle=0,min=-180,max=180)     {
+ return {shape:'box',rx:0,ry:0,id,role,color,size,parent,at,pin,angle,min,max}
+}
+function demo()       {return {format:'PINK-03',unit:'mm',parts:[
+ part(1,'基台','#455780',[104,76,12]),
+ {...part(2,'円柱支柱','#869dd5',[28,28,26],1,[-28,0,0]),shape:'cylinder'},
+ part(3,'第１リンク','#f85386',[114,24,14],2,[0,0,0],[-43,0],18,-120,120),
+ {...part(4,'回転カラー','#ffb542',[18,18,10],3,[43,0,0]),shape:'cylinder'},
+ part(5,'第２リンク','#29b8ac',[90,20,12],4,[0,0,0],[-34,0],-77,-150,150),
+ {...part(6,'球マーカー','#ffb542',[24,24,24],5,[34,0,0]),shape:'sphere'},
+ {...part(7,'円すい目印','#a470dd',[26,26,32],1,[28,-19,0]),shape:'cone'}
+]}}
+const maxBytes=100000
+function exact(o    ,keys         ){
+ if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==keys.length||
+ keys.some(k=>!Object.hasOwn(o,k)))throw Error('項目の不足または未定義の項目')
+}
+function schema(d    ,old=false){
+ exact(d,['format','unit','parts'])
+ if(!(old?['PINK-02']:['PINK-03','PINK-04','PINK-06']).includes(d.format)||d.unit!=='mm'||!Array.isArray(d.parts)||d.parts.length<1||d.parts.length>24)throw Error('形式・単位・部品数を確認してください')
+ let keys=['id','role','color','size','parent','at','pin','angle','min','max']
+ if(!old)keys.push('shape','rx','ry')
+ if(d.format==='PINK-04'||d.format==='PINK-06')keys.push('joint')
+ for(let p of d.parts){
+ const extra=outlineKey(p?.shape)
+ if(extra&&d.format!=='PINK-06')throw Error('輪郭部品は PINK-06 が必要です')
+ exact(p,extra?[...keys,extra]:keys)
+ if(d.format==='PINK-04'||d.format==='PINK-06'){
+ if(!['free','fixed','x','y','z'].includes(p.joint))throw Error('関節形式が不正です')
+ if(['x','y','z'].includes(p.joint)){
+ let value=p.joint==='x'?p.rx:p.joint==='y'?p.ry:p.angle
+ if(value<p.min||value>p.max)throw Error('指定角が関節の範囲外です')
+ }
+ }
+ if(typeof p.role!=='string'||/[\uD800-\uDFFF]/u.test(p.role))throw Error('役割の文字を確認してください')
+ }
+}
+// Workshop geometry import only. Source labels never become markup.
+const origins=new WeakMap               ()
+function origin(d       ){return origins.get(d)||''}
+const workshopColors                      ={
+ blue:'#436fcc',green:'#35996e',red:'#d94655',pink:'#ed91ba',white:'#ffffff',
+ black:'#292d36',gray:'#838894',orange:'#ee863a',yellow:'#e4bd32',brown:'#95634f',purple:'#8a63b6'
+}
+const displayNames                     ={box:'箱',sphere:'球',cylinder:'円柱',cone:'円すい',prism:'凸角柱',lathe:'回転体'}
+function workshop(raw    ,bytes       )       {
+ if(bytes>8192)throw Error('Workshop は 8192 バイト以内です')
+ exact(raw,['format','units','parts'])
+ if(!/^pink3d-geometry-0[1-4]$/.test(raw.format))throw Error('Workshop の版に未対応です')
+ if(raw.units!=='mm')throw Error('Workshop の単位は mm 必須です')
+ if(!Array.isArray(raw.parts)||!raw.parts.length||raw.parts.length>6)throw Error('Workshop は 1〜6 部品です')
+ let version=raw.format.slice(-2)
+ const dimensions=['width','depth','height'],coordinates=['x','y','z'],angles=['rx','ry','rz']
+ const common=['shape','color',...dimensions,...coordinates,...(version==='01'?[]:angles)]
+ const parts=raw.parts.map((p    ,index       )     =>{
+ const id=index+1
+ function reject(reason       )      {throw Error('部品 #'+id+'　'+reason)}
+ if(!p||typeof p!=='object'||Array.isArray(p))reject('部品の型が不正です')
+ const key=outlineKey(p.shape)
+ if(key==='profile'&&version<'03'||key==='meridian'&&version!=='04')reject('この版に '+p.shape+' はありません')
+ const expected=key?[...common,key]:common
+ if(typeof p.shape!=='string'||!Object.hasOwn(displayNames,p.shape))reject('未知の形状です')
+ const missing=expected.filter(key=>!Object.hasOwn(p,key))
+ if(missing.length)reject(p.shape+' 必須項目が不足しています　'+missing.join(', '))
+ if(Object.keys(p).length!==expected.length)reject('余分な項目があります')
+ if(typeof p.color!=='string'||!Object.hasOwn(workshopColors,p.color))reject('未登録のパレット色です')
+ function scalar(key       ,lo       ,hi       )       {
+ let x=p[key]
+ if(!Number.isFinite(x)||x<lo||x>hi)reject(key+' は '+lo+'〜'+hi+' の数値です')
+ if(Number(x.toFixed(3))!==x)reject(key+' は小数第3位までです')
+ return x===0?0:x
+ }
+ let shape=p.shape         ,size=dimensions.map(k=>scalar(k,1,200))     
+ if(shape!=='box'&&shape!=='prism'&&size[0]!==size[1])reject('直径の幅・奥行が一致しません')
+ if(shape==='sphere'&&size[0]!==size[2])reject('球の直径と高さが一致しません')
+ let center=coordinates.map(k=>scalar(k,-500,500))     
+ let [rx,ry,angle]=version==='01'?[0,0,0]:angles.map(k=>scalar(k,-180,180))
+ return {...part(id,displayNames[shape],workshopColors[p.color],size,0,center,[0,0],angle,-180,180),shape,rx,ry,...(key?{[key]:p[key]}:{})}
+ })
+ const extended=parts.some(p=>outlineKey(p.shape))
+ if(extended&&version==='04'&&!parts.some(p=>p.shape==='lathe'))throw Error('Workshop v04 の輪郭入力には回転体が必要です')
+ if(extended)for(let item of parts)item.joint='free'
+ const design       ={format:extended?'PINK-06':'PINK-03',unit:'mm',parts}
+ valid(design)
+ origins.set(design,'Workshop v'+version+(!extended&&version>='03'?'（4形状限定の互換入力）':'')+' → '+design.format+'　全て独立部品')
+ return design
+}
+
+
+function parseDesign(text       ,byteCount        )       {
+ if(typeof text!=='string'||text.length>maxBytes||new TextEncoder().encode(text).length>maxBytes)throw Error('サイズ超過')
+ // Native JSON syntax validation. Scan the original tokens before using any values.
+ let raw    
+ try{raw=JSON.parse(text)}catch{throw Error('JSONの構文が不正です')}
+ let item=0,inParts=false,rootKey=''
+ let stack                     =[]
+ const tokens=/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]]/g
+ for(let m of text.matchAll(tokens)){
+ let t=m[0]
+ if(t==='{'||t==='['){
+ if(stack.length===1&&t==='[')inParts=rootKey==='parts'
+ if(inParts&&stack.length===2&&t==='{')item++
+ if(stack.length>=8)throw Error('階層が深すぎます')
+ stack.push(t==='{'?new Set        ():null)
+ }else if(t==='}'||t===']')stack.pop()
+ else{
+ let i=m.index +t.length
+ while(/[ \t\r\n]/.test(text.charAt(i)))i++
+ if(text[i]!==':')continue
+ let keys=stack[stack.length-1],key=JSON.parse(t)
+ if(stack.length===1)rootKey=key
+ if(!keys||keys.has(key))throw Error((inParts&&stack.length>=3?'部品 #'+item+'　':'')+'重複した項目名')
+ keys.add(key)
+ }
+ }
+ if(typeof raw?.format==='string'&&raw.format.startsWith('pink3d-geometry-'))return workshop(raw,Math.max(byteCount||0,new TextEncoder().encode(text).length))
+ return upgrade(raw)
+}
+async function readDesign(file     ){
+ if(!Number.isSafeInteger(file.size)||file.size<1||file.size>maxBytes)throw Error('1〜100,000 バイトのファイルを選択してください')
+ let bytes=await file.arrayBuffer()
+ if(bytes.byteLength!==file.size||bytes.byteLength>maxBytes)throw Error('読込サイズ不一致')
+ let str       
+ try{str=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}catch{throw Error('UTF-8 ではありません')}
+ let design=parseDesign(str,bytes.byteLength)
+ if(origin(design)&&!(/\.json$/i.test(file.name)))throw Error('Workshop は .json ファイルを選択してください')
+ return design
+}
+function safeCell(x              ){
+ if(typeof x!=='string')return String(x)
+ let check=x.normalize('NFKC').replace(/^[\p{White_Space}\p{C}\p{M}\p{Default_Ignorable_Code_Point}\u2800]*/u,'')
+ return /^[=+\-@\u2212]/u.test(check)||/^[\p{C}\p{White_Space}]/u.test(x)?"'"+x:x
+}
+
+
+function valid(d       ){
+ schema(d)
+ const n=(x       ,l=-500,h=500)=>Number.isFinite(x)&&x>=l&&x<=h
+ const vec=(a         ,k       ,l=-500)=>Array.isArray(a)&&a.length===k&&a.every(x=>n(x,l))
+ let ids=new Set        ()
+ if(!['PINK-03','PINK-04','PINK-06'].includes(d?.format)||d.unit!=='mm'||!Array.isArray(d.parts)||!n(d.parts.length,1,24))throw Error('形式または部品数が範囲外')
+ for(let p of d.parts){
+ if(!p||!['box','sphere','cone','cylinder','lathe','prism'].includes(p.shape)||![p.rx,p.ry].every(x=>n(x,-180,180))||!Number.isInteger(p.id)||!n(p.id,1,99999)||ids.has(p.id)||!(p.parent===0||ids.has(p.parent))||
+ typeof p.role!=='string'||!/^.{1,24}$/u.test(p.role)||/^[=+@\s-]|[\x00-\x1f]/.test(p.role)||typeof p.color!=='string'||!/^#[a-f0-9]{6}$/i.test(p.color)||
+ !vec(p.size,3,1)||(p.shape!=='box'&&p.shape!=='prism'&&p.size[0]!==p.size[1])||(p.shape==='sphere'&&p.size[2]!==p.size[0])||!vec(p.at,3)||!vec(p.pin,2)||(!p.parent&&p.pin.some(Boolean))||![p.angle,p.min,p.max].every(x=>n(x,-180,180))||p.min>p.max)throw Error('部品の入力範囲・親の順序・角度上下限を確認してください')
+ validateOutline(p)
+ ids.add(p.id)
+ }
+}
+const add=(a  ,b  )  =>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]
+const sub=(a  ,b  )  =>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
+const mul=(a  ,k       )  =>[a[0]*k,a[1]*k,a[2]*k]
+const dot=(a  ,b  )=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=(a  ,b  )  =>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const len=(a  )=>Math.sqrt(dot(a,a))
+const unit=(a  )=>mul(a,1/len(a))
+function apply(m    ,v  ){return add(add(mul(m[0],v[0]),mul(m[1],v[1])),mul(m[2],v[2]))}
+function mesh(p     ){
+ if(outlineKey(p.shape))return meshOutline(p)
+ let vertices    =[],faces      =[],[x,y,z]=p.size.map(v=>v/2),N=32
+ function ring(r       ,h       ){
+ let start=vertices.length
+ for(let j=0;j<N;j++){let t=2*Math.PI*j/N;vertices.push([r*Math.cos(t),r*Math.sin(t),h])}
+ return start
+ }
+ function band(a       ,b       ){
+ for(let j=0;j<N;j++){let k=(j+1)%N;faces.push([a+j,a+k,b+k],[a+j,b+k,b+j])}
+ }
+ function cap(a       ,c       ,up        ){
+ for(let j=0;j<N;j++){let k=(j+1)%N;faces.push(up?[c,a+j,a+k]:[c,a+k,a+j])}
+ }
+ if(p.shape==='box'){
+ for(let h of [-z,z])vertices.push([-x,-y,h],[x,-y,h],[x,y,h],[-x,y,h])
+ for(let [a,b,c,d] of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])faces.push([a,b,c],[a,c,d])
+ }else{
+ vertices.push([0,0,-z],[0,0,z])
+ let last=-1
+ if(p.shape==='sphere'){
+ for(let i=1;i<16;i++){
+ let t=i*Math.PI/16,a=ring(x*Math.sin(t),-x*Math.cos(t))
+ if(i===1)cap(a,0,false);else band(last,a)
+ last=a
+ }
+ }else{
+ last=ring(x,-z);cap(last,0,false)
+ if(p.shape==='cylinder'){let a=ring(x,z);band(last,a);last=a}
+ }
+ cap(last,1,true)
+ }
+ return {vertices,faces}
+}
+function solve(d       ){
+ valid(d)
+ let out       =[]
+ for(let p of d.parts){
+ let q=out.find(b=>b.id===p.parent)
+ function turn([x,y,z]  )  {
+ let [a,b]=rot(y,z,p.rx),[c,e]=rot(b,x,p.ry),[f,g]=rot(e,a,p.angle)
+ return q?apply(q.m,[f,g,c]):[f,g,c]
+ }
+ let m    =[turn([1,0,0]),turn([0,1,0]),turn([0,0,1])]
+ let center  =q?sub(add(q.center,apply(q.m,add(p.at,[0,0,q.size[2]/2]))),apply(m,[...p.pin,-p.size[2]/2])):p.at
+ function makeBody(geo                           ,collision        )     {
+ let vertices=geo.vertices.map(v=>add(center,apply(m,v))),faces=geo.faces
+ let normals    =[],edges    =[],segments                  =[]
+ function push(a    ,v  ){if(!a.some(u=>len(cross(u,v))<1e-10))a.push(v)}
+ if(collision&&p.shape!=='sphere'){
+ let seen=new Map          ()
+ for(let [i,j,k] of faces){
+ let n=unit(cross(sub(vertices[j],vertices[i]),sub(vertices[k],vertices[i])))
+ push(normals,n)
+ for(let [a,b] of [[i,j],[j,k],[k,i]]){
+ let key=Math.min(a,b)*1000+Math.max(a,b),prev=seen.get(key)
+ if(!prev)seen.set(key,n)
+ else if(len(cross(n,prev))>1e-10){segments.push([a,b]);push(edges,unit(sub(vertices[a],vertices[b])))}
+ }
+ }
+ }
+ return {...p,m,center,vertices,faces:geo.faces,normals,edges,segments,level:q?q.level+1:0}
+ }
+ let body=makeBody(mesh(p),p.shape!=='lathe')
+ if(p.shape==='lathe'){
+ const line=p.meridian 
+ body.chunks=line.slice(1).map((v,i)=>makeBody(meshOutline({...p,meridian:[line[i],v]}),true))
+ }
+ out.push(body)
+ }
+ return out
+}
+const bounds=new WeakMap                        ()
+function boxBounds(b     )                  {
+ const cached=bounds.get(b)
+ if(cached)return cached
+ const result                  =[]
+ for(let i=0;i<3;i++){
+ if(b.shape==='sphere')result.push([b.center[i]-b.size[0]/2,b.center[i]+b.size[0]/2])
+ else{
+ let low=Infinity,high=-Infinity
+ for(let v of b.vertices){low=Math.min(low,v[i]);high=Math.max(high,v[i])}
+ result.push([low,high])
+ }
+ }
+ bounds.set(b,result)
+ return result
+}
+function separation(a     ,b     )       {
+ if(a.shape==='lathe'||b.shape==='lathe'){
+ const left=boxBounds(a),right=boxBounds(b)
+ for(let k=0;k<3;k++)if(left[k][0]>right[k][1]+eps||right[k][0]>left[k][1]+eps)return Infinity
+ }
+ if(a.chunks||b.chunks){
+ let best=Infinity
+ for(let left of a.chunks??[a])for(let right of b.chunks??[b]){
+ best=Math.min(best,separation(left,right))
+ if(best < -eps)return best
+ }
+ return best
+ }
+ if(a.shape==='sphere'&&b.shape==='sphere')return len(sub(a.center,b.center))-(a.size[0]+b.size[0])/2
+ function extent(p     ,n  ){
+ if(p.shape==='sphere'){let c=dot(n,p.center),r=p.size[0]/2;return [c-r,c+r]}
+ let lo=Infinity,hi=-Infinity
+ for(let v of p.vertices){let t=dot(n,v);lo=Math.min(lo,t);hi=Math.max(hi,t)}
+ return [lo,hi]
+ }
+ let gap=-Infinity
+ function check(axis  ){
+ if(len(axis)<1e-10)return false
+ let n=unit(axis),[l,h]=extent(a,n),[u,v]=extent(b,n)
+ gap=Math.max(gap,l-v,u-h);return gap>eps
+ }
+ for(let n of [...a.normals,...b.normals])if(check(n))return gap
+ if(a.shape==='sphere'||b.shape==='sphere'){
+ let [ball,poly]=a.shape==='sphere'?[a,b]:[b,a]
+ for(let [i,j] of poly.segments){
+ let x=poly.vertices[i],e=sub(poly.vertices[j],x),d=sub(ball.center,x)
+ if(check(sub(d,mul(e,Math.min(1,Math.max(0,dot(d,e)/dot(e,e)))))))return gap
+ }
+ }else for(let u of a.edges)for(let v of b.edges)if(check(cross(u,v)))return gap
+ return gap
+}
+function inspect(bs       ){
+ let issues         =[],touch         =[]
+ const point=(p     ,top        )=>p.shape==='sphere'||top&&p.shape==='cone'||p.shape==='lathe'&&p.meridian [top?p.meridian .length-1:0][0]===0
+ function margin(p     ,x       ,y       ,top        ){
+ if(p.shape==='prism'){
+ const a=p.profile 
+ return Math.min(...a.map(([u,v],i)=>{
+ let [r,s]=a[(i+1)%a.length],dx=r-u,dy=s-v
+ return Math.sign(u*s-v*r)*(dx*(y-v)-dy*(x-u))/Math.hypot(dx,dy)
+ }))
+ }
+ if(p.shape==='box')return Math.min(p.size[0]/2-Math.abs(x),p.size[1]/2-Math.abs(y))
+ if(p.shape==='sphere'||(top&&p.shape==='cone'))return -Math.hypot(x,y)
+ let radius=p.shape==='lathe'?p.meridian [top?p.meridian .length-1:0][0]:p.size[0]/2
+ if(radius===0)return -Math.hypot(x,y)
+ let v=Infinity
+ for(let i=0;i<32;i++){let a=(2*i+1)*Math.PI/32;v=Math.min(v,radius*Math.cos(Math.PI/32)-x*Math.cos(a)-y*Math.sin(a))}
+ return v
+ }
+ for(let [i,p] of bs.entries()){
+ let q=bs.find(b=>b.id===p.parent)
+ if((!p.joint||p.joint==='free')&&(p.angle<p.min||p.angle>p.max))issues.push('#'+p.id+' Z角度範囲外')
+ if(q){
+ let tag='#'+q.id+' → #'+p.id+' '
+ if(Math.abs(p.at[2])>eps)issues.push(tag+'基準間隔 '+p.at[2]+' mm')
+ let u=margin(q,p.at[0],p.at[1],true),v=margin(p,...p.pin,false)
+ if(Math.min(u,v)<-eps)issues.push(tag+'接合点が範囲外')
+ else if(!point(q,true)&&!point(p,false)&&Math.min(u,v)<=eps)issues.push(tag+'面の境界上・接合要確認')
+ if(len(sub(q.m[2],p.m[2]))>eps)issues.push(tag+'傾斜あり・面接合要確認')
+ if(separation(p,q)>eps)issues.push(tag+'接触なし')
+ }
+ for(let b of bs.slice(0,i)){
+ let g=separation(b,p),tag='#'+b.id+' / #'+p.id
+ if(g < -eps)issues.push(tag+' 干渉')
+ else if(g<=eps)touch.push(tag+([b.shape,p.shape].includes('sphere')||p.parent===b.id&&(point(b,true)||point(p,false))?'（点接触候補）':''))
+ }
+ }
+ return {issues,touch}
+}
+function normal(b     ,[a,c,d]    ){return unit(cross(sub(b.vertices[c],b.vertices[a]),sub(b.vertices[d],b.vertices[a])))}
+function obj(bs       ){
+ let offset=1,lines=['# PINK-03 mm Z-up']
+ for(let b of bs){
+ lines.push('o P'+b.id)
+ for(let v of b.vertices)lines.push('v '+v.map(x=>x.toFixed(9)).join(' '))
+ for(let f of b.faces)lines.push('f '+f.map(k=>k+offset).join(' '))
+ offset+=b.vertices.length
+ }
+ return lines.join('\n')+'\n'
+}
+function stl(bs       ){
+ let lines=['solid PINK03']
+ for(let b of bs)for(let f of b.faces){
+ lines.push('facet normal '+normal(b,f).join(' '),'outer loop',...f.map(i=>'vertex '+b.vertices[i].join(' ')),'endloop','endfacet')
+ }
+ return lines.join('\n')+'\nendsolid PINK03\n'
+}
+function upgrade(d    )       {
+ schema(d,d?.format==='PINK-02')
+ if(d.format==='PINK-02')d= {...d,format:'PINK-03',parts:d.parts.map((p     )=>({...p,shape:'box',rx:0,ry:0}))}
+ valid(d);return d
+}
+
+function csv(bs       ){
+ return '\ufeff'+[['ID','役割','数量','親','X寸法','Y寸法','Z寸法','中心X','中心Y','中心Z','形状','局所X°','局所Y°','局所Z°','色'],...bs.map(b=>[b.id,b.role,1,b.parent,...b.size,...b.center,b.shape,b.rx,b.ry,b.angle,b.color])].map(row=>row.map(x=>'"'+safeCell(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PINK 3D Workshop contributors
+                
+                                                                            
+                                                                     
+                                                              
+ 
+                                                              
+                                                                                        
+                                                                                   
+                                                                                                                          
+function rotationColumns([x,y,z]  )    {
+ const [cx,cy,cz]=[x,y,z].map(v=>Math.cos(v*rad))
+ const [sx,sy,sz]=[x,y,z].map(v=>Math.sin(v*rad))
+ return [[cz*cy,sz*cy,-sy],[cz*sy*sx-sz*cx,sz*sy*sx+cz*cx,cy*sx],
+ [cz*sy*cx+sz*sx,sz*sy*cx-cz*sx,cy*cx]]
+}
+function rotationError(a    ,b    ){
+ return Math.max(...a.map((col,i)=>len(sub(col,b[i]))))
+}
+function worldAngles(m    ){
+ const [u,v,w]=m,cosine=Math.hypot(u[0],u[1]),singular=cosine<=1e-12
+ const x=singular?0:Math.atan2(v[2],w[2])
+ const y=Math.atan2(-u[2],cosine)
+ const z=singular?Math.atan2(-v[0],v[1]):Math.atan2(u[1],u[0])
+ const xyzDegrees=[x/rad,y/rad,z/rad]     
+ const e=rotationError(m,rotationColumns(xyzDegrees))
+ if(!Number.isFinite(e)||e>1e-9||Math.abs(dot(u,cross(v,w))-1)>1e-9)throw Error('回転行列の等価性を確認できません')
+ return {xyzDegrees,singular}
+}
+function toWorld(bs       )           {
+ return {unit:'mm',order:'Rz Ry Rx',parts:bs.map((p)          =>({
+ id:p.id,role:p.role,parent:p.parent,joint:p.joint??'free',limits:[p.min,p.max],
+ at:[...p.at],pin:[...p.pin],shape:p.shape,color:p.color,size:[...p.size],
+ center:[...p.center],axes:p.m.map(c=>c.slice())       ,...worldAngles(p.m),
+ ...(p.profile?{profile:p.profile.map(([x,y])   =>[x,y])}:{}),
+ ...(p.meridian?{meridian:p.meridian.map(([r,z])   =>[r,z])}:{})
+ })) }
+}
+function worldScene(d       ){return toWorld(solve(d))}
+const poseTolerance={center:0.000867,axis:0.0000262,vertex:0.006}
+function exchange(d       ,allowPalette=false){
+ valid(d)
+ if(d.parts.length>6)throw Error('Workshop は全体で1〜6部品です。現在 '+d.parts.length+' 部品。部分出力は行いません。')
+ const bodies=solve(d),world=toWorld(bodies)
+ const quant=(x       )=>Number(x.toFixed(3))||0
+ const colors=Object.keys(workshopColors)
+ const rgb=(hex       )=>[1,3,5].map(k=>parseInt(hex.slice(k,k+2),16))     
+ const changed         =[]
+ const items=world.parts.map((p,i)             =>{
+ const tag='部品 #'+p.id+'　'
+ if(p.size.some(x=>x<1||x>200||quant(x)!==x))throw Error(tag+'寸法は1〜200 mm、小数3桁以内です。寸法は丸めません。')
+ if(p.center.some(x=>!Number.isFinite(x)||Math.abs(x)>500+1e-10))throw Error(tag+'世界中心が ±500 mm の範囲外です')
+ const [x,y,z]=p.center.map(quant),[rx,ry,rz]=p.xyzDegrees.map(quant)
+ const [width,depth,height]=p.size
+ let name=colors.find(k=>workshopColors[k]===p.color.toLowerCase())
+ if(!name){
+ if(allowPalette!==true)throw Error(tag+p.color+' はパレット外です。近似色を許可して再確認するか、組立JSONを使ってください。')
+ const target=rgb(p.color)
+ let best=Infinity
+ for(let k of colors){
+ let v=len(sub(rgb(workshopColors[k]),target))
+ if(v<best){best=v;name=k}
+ }
+ changed.push('#'+p.id+'　'+p.color+' → '+name+' '+workshopColors[name ])
+ }
+ const item             ={shape:p.shape,x,y,z,rx,ry,rz,width,depth,height,color:name }
+ if(p.profile)item.profile=p.profile
+ if(p.meridian)item.meridian=p.meridian
+ return item
+ })
+ const format=items.some(p=>p.shape==='lathe')?'pink3d-geometry-04':items.some(p=>p.shape==='prism')?'pink3d-geometry-03':'pink3d-geometry-02'
+ const file              ={format,units:'mm',parts:items}
+ const text=JSON.stringify(file,null,2)
+ const returned=parseDesign(text),round=solve(returned)
+ let vertex=0,axis=0,center=0,normalDelta=0
+ if(round.length!==bodies.length)throw Error('部品数が一致しません')
+ for(let i=0;i<bodies.length;i++){
+ let a=bodies[i],b=round[i]
+ if(a.shape!==b.shape||a.color.toLowerCase()!==b.color&&!allowPalette||
+ JSON.stringify([a.size,a.profile,a.meridian])!==JSON.stringify([b.size,b.profile,b.meridian])||
+ a.vertices.length!==b.vertices.length||a.faces.length!==b.faces.length)throw Error('部品 #'+a.id+'　形状の照合不一致')
+ center=Math.max(center,len(sub(a.center,b.center)));axis=Math.max(axis,rotationError(a.m,b.m))
+ for(let j=0;j<a.vertices.length;j++)vertex=Math.max(vertex,len(sub(a.vertices[j],b.vertices[j])))
+ for(let j=0;j<a.faces.length;j++){
+ let f=a.faces[j],g=b.faces[j]
+ if(f.some((idx,k)=>idx!==g[k]))throw Error('面の順序が変わりました')
+ normalDelta=Math.max(normalDelta,len(sub(normal(a,f),normal(b,g))))
+ }
+ }
+ if(![center,vertex,axis,normalDelta].every(Number.isFinite)||center>poseTolerance.center||axis>poseTolerance.axis||vertex>poseTolerance.vertex||normalDelta>poseTolerance.axis+1e-7)throw Error('再読込した位置・姿勢・面の誤差が許容範囲外です')
+ const checks=inspect(round),original=inspect(bodies)
+ const signature=(a     ,b     )=>{let s=separation(a,b);return s< -eps?'干渉':s<=eps?'接触':'離隔'}
+ const transitions         =[]
+ for(let i=1;i<round.length;i++)for(let j=0;j<i;j++){
+ let from=signature(bodies[i],bodies[j]),to=signature(round[i],round[j])
+ if(from!==to)transitions.push('#'+bodies[j].id+' / #'+bodies[i].id+'　'+from+' → '+to)
+ }
+ return {world,text,file,changed,round,original,checks,transitions,errors:{center,axis,vertex,normalDelta}}
+}
+function frames(d       ,id       ){
+ valid(d)
+ const p=d.parts.find(item=>item.id===id)
+ if(!p||!p.joint||!['x','y','z'].includes(p.joint)||p.min>=p.max)throw Error('可動域のある X・Y・Z 回転関節を選択してください。')
+ const key=p.joint==='x'?'rx':p.joint==='y'?'ry':'angle'
+ const stops=[p[key],p.max,p.min,p[key]]
+ const angles=[stops[0]]
+ for(let k=1;k<4;k++)for(let j=1;j<=8;j++){
+ if(stops[k]===stops[k-1])break
+ angles.push(j===8?stops[k]:stops[k-1]+(stops[k]-stops[k-1])*j/8)
+ }
+ return {key,angles}
+}
+
+return {exchange,worldScene,frames,origin,solve,inspect,obj,stl,csv,normal,upgrade,parseDesign,readDesign,safeCell,part,demo,rot,valid}
+})()
+
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PINK 3D Workshop contributors
+                
+                                                                         
+                                                                                  
+                                                                                
+                                     
+ 
+const Language=(()=>{
+ const labels                      ={box:'直方体',cylinder:'円柱',cone:'円すい',sphere:'球'}
+ const colors                      ={red:'#e74b54',blue:'#426ad9',green:'#239869',yellow:'#f7c13d',pink:'#f85386',white:'#ffffff',black:'#202532',purple:'#9265cb',orange:'#f09438',gray:'#8993a4',grey:'#8993a4',赤:'#e74b54',青:'#426ad9',緑:'#239869',黄:'#f7c13d',ピンク:'#f85386',白:'#ffffff',黒:'#202532',紫:'#9265cb',オレンジ:'#f09438',灰:'#8993a4'}
+ const axes                                 ={x:'rx',y:'ry',z:'angle'}
+ const num='[+-]?(?:[0-9]{1,6}(?:\\.[0-9]{1,6})?|\\.[0-9]{1,6})(?![0-9.]|e[+-]?\\d)'
+ const length='(?:mm\\b|ミリ(?:メートル)?|㎜)'
+ const deg='(?:°|度|deg(?:rees?)?\\b)'
+ const word='(?:box|cuboid|cylinder|sphere|ball|cone)\\b|直方体|箱|円柱|球体?|円すい|円錐'
+ const color=Object.keys(colors).map(k=>/^[a-z]/.test(k)?k+'\\b':k+'(?:\\s*(?:色い?|い))?').join('|')
+ const stop=(reason       )      =>{throw Error(reason)}
+ const unknown='指示を特定できません。例に沿って一つの部品の操作だけを入力できますか？'
+ const segments=new Intl.Segmenter('ja',{granularity:'grapheme'})
+ const cache=new Map               ()
+ function parse(source       )          {
+ if(!source.trim()||source.length>360||/[\p{C}"'“”‘’「」『』«»〈〉《》＂＇<>;；！？?!]/u.test(source))stop(unknown)
+ // Keep grapheme boundaries in both the source and the parsing view.
+ const starts=new Map               ()
+ let s=''
+ for(let {segment,index} of segments.segment(source)){
+ starts.set(s.length,index)
+ const g=segment.replace(/[！-～]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/　/g,' ').replace(/−/g,'-').replace(/、/g,',')
+ let token=/[\uFF61-\uFF9F]/u.test(g)&&/^[\uFF61-\uFF9F\u3099\u309a]+$/u.test(g)?g.normalize('NFKC'):g.normalize('NFC')
+ s+=token.replace(/[A-Z]/g,c=>c.toLowerCase())
+ }
+ starts.set(s.length,source.length)
+ function original(a       ,b       ){
+ if(!starts.has(a)||!starts.has(b))stop(unknown)
+ return source.slice(starts.get(a),starts.get(b))
+ }
+ if(/ない|なかった|せず|禁止|やめ|不要|せぬ|ではなく|しません|するな|ません|しなく|ならば|または|あるいは|引用|という|と言|してから|続いて/.test(s.replace(/\s+/gu,'')))stop(unknown)
+
+ if(/(?:and|with|to|of|on|and then|を|と|また)\s*[。.,]?\s*$/.test(s))stop(unknown)
+ if(/ない|なかった|せず|しず|禁止|やめ|不要|せぬ|ではなく|しません|しない|するな|ません|しなく|ならば|または|あるいは|引用|という|と言|してから|続いて|\b(?:no|not|never|without|unless|avoid|except|instead|then|or|if|quote|ignore|delete|remove)\b/.test(s))stop(unknown)
+ const compact=s.normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{M}_]/gu,'')
+ if(/武器|火器|発射|弾丸|銃|爆|刃物|兵器|ミサイル|引き金|雷管|危険|毒物|薬莢|火薬|強度|耐荷重|荷重|製造|weapon|firearm|gun|rifle|pistol|trigger|grenade|bullet|rocket|ammunition|missile|explos|bomb|knife|blade|loadbearing|manufactur|stress/.test(compact))stop('教育用の一般立体のみ対応します。')
+ let pos=0,req          ={},seen=new Set        ()
+ function put                           (k  ,v             ){
+ if(seen.has(k))stop('同じ項目が複数あります。値を一つにできますか？')
+ seen.add(k);req[k]=v
+ }
+ function take(pattern       ){
+ let re=cache.get(pattern);if(!re){const spaced=pattern.replace(/([\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])(?=[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー])/gu,'$1\\s*');re=new RegExp('^(?:'+spaced+')','u');cache.set(pattern,re)};let m=re.exec(s.slice(pos))
+ if(m)pos+=m[0].length
+ return m
+ }
+ const ws=()=>take('\\s+')
+ const join=()=>{if(take('\\s+of\\s+(?:part\\s*)?(?=#?\\d+\\s+(?:to|is)\\b)')){put('id',target())}return take('\\s*(?:(?:は|を|が|に|:|=|of\\b|is\\b|to\\b)\\s*)?')}
+ function number(unit=''){
+ ws();let m=take('('+num+')');if(!m)stop('明示する数値は何ですか？')
+ let value=Number(m [1]);ws();if(unit)take(unit)
+ return value
+ }
+ function tuple(n       ,unit       ,dim=false){
+ join();let open=take('\\('),values         =[]
+ for(let k=0;k<n;k++){
+ if(k){ws();if(!take(dim?'[×x*,]':','))stop(n+' 個の数値をカンマ区切りで指定できますか？')}
+ values.push(number(unit))
+ }
+ ws();if(open&&!take('\\)'))stop(unknown)
+ ws();take(unit);return values
+ }
+ function axis(k       ){return axes[k]                     }
+ function target(){
+ join();take('(?:part\\b|部品番号|部品)\\s*');take('#\\s*')
+ let m=take('([0-9]{1,5})(?![0-9.])');if(!m)stop('部品番号は何番ですか？')
+ take('番');return Number(m [1])
+ }
+ let explicit=false,verb='',possibleParent=false
+ while(pos<s.length){
+ if(take('[\\s,]+'))continue
+ if(take('(?:。|\\.)\\s*$'))break
+ let m                     
+ if(take('(?:please|could you|can you|would you|i want to)\\b\\s*|お願い(?:します)?\\s*$|ください\\s*[。.]?\\s*$'))continue
+ if(take('(?:add|create|make|place|attach)\\b|(?:追加|作成|配置)(?:\\s*(?:してください|して下さい|したい|して|する))?|作って(?:\\s*ください)?')){put('action','add');continue}
+ if((m=take('(?:set|change|edit|update|move|rotate|connect)\\b|(?:設定|変更|移動|接続)(?:\\s*(?:してください|して下さい|したい|して|する))?|(?:回転(?!\\s*(?:関節|角))|回して|回す)(?:\\s*(?:してください|して|ください))?|(?:に\\s*)?して(?:\\s*ください)?'))){verb=m[0];put('action','edit');continue}
+ if(req.action==='add'&&take('to\\s+(?=(?:part\\b|#))')){put('parent',target());continue}
+ if(take('(?:as a child of|parent(?!\\s+offset)(?: part)?|under|on top of|onto|on|to part)\\b|親部品|親番号|親(?!\\s*(?:軸|側))')){put('parent',target());continue}
+ if(take('(?:independent|root)\\b|独立')){put('parent',0);continue}
+ if(!/^#[a-f0-9]{6}(?![a-z0-9])/.test(s.slice(pos))&&take('(?:part\\b|部品番号|部品)\\s*(?=#?\\s*\\d)|(?=#\\s*\\d)')){
+ let n=target()
+ if(take('\\s*(?:の上に|の子として|を親に|を親として)'))put('parent',n)
+ else {possibleParent=/^\s*に/.test(s.slice(pos));put('id',n)}
+ continue
+ }
+ if(take('(?:role|named|name|called|label)\\b|役割|名前|名称')){
+ if(/^\s*=/.test(s.slice(pos)))stop(unknown);join();let start=pos
+ let label=take('[\\p{L}\\p{N}][\\p{L}\\p{N}_\\-ー]{0,23}(?=\\s|,|。|$)')
+ if(!label||/(?:追加|変更|設定|して|を作|回転|接続|削除|しろ|するな|ください|しては|(?:add|set|edit|change|rotate|create|delete|not)\\b)/.test(label[0]))stop('役割は24文字以内の一つのラベルで指定できますか？')
+ put('role',original(start,pos));continue
+ }
+ if(take('(?:colou?r)\\b|色')){join();explicit=true}
+ if((m=take('(?:#[a-f0-9]{6}(?![a-z0-9])|'+color+')'))){
+ let key=m[0].replace(/\s+/gu,'').replace(/(?:色い?|い)$/,'');put('color',key.startsWith('#')?key:colors[key]);explicit=false;continue
+ }
+ if(explicit)stop('色名か #RRGGBB を指定できますか？')
+ if((m=take(word))){
+ let v=m[0].replace(/\s+/gu,'');put('shape',/box|cuboid|直方体|箱/.test(v)?'box':/円柱|cylinder/.test(v)?'cylinder':/cone|円すい|円錐/.test(v)?'cone':'sphere');continue
+ }
+ if(take('(?:dimensions?|size)\\b|寸法|サイズ')||take('(?='+num+'\\s*(?:'+length+')?\\s*[×x*])')){put('size',tuple(3,length,true)     );continue}
+ if((m=take('(diameter|height|width|depth)\\b|直径|高さ|幅|奥行き?|[φΦ⌀]'))){
+ let k=m[0].replace(/\s+/gu,'');join();put(/直径|diameter|φ|Φ|⌀/.test(k)?'diameter':/高さ|height/.test(k)?'height':/幅|width/.test(k)?'width':'depth',number(length));continue
+ }
+ if((m=take('('+num+')\\s*(?:'+length+')?\\s*(?:in\\s+)?(diameter|high|tall|wide|deep|height)\\b'))){
+ put(m[2]==='diameter'?'diameter':m[2]==='wide'?'width':m[2]==='deep'?'depth':'height',+m[1]);continue
+ }
+ if(take('(?:anchor|joint point|attachment point|parent offset)\\b|接合座標|接合点|親軸|親側座標')){
+ put('anchor',tuple(3,length)     );continue
+ }
+ if(take('(?:child pin|pin)\\b|子軸|子側座標')){put('pin',tuple(2,length)                   );continue}
+ if(take('(?:center|centre|position|at)\\b|中心座標|中心|位置')){put('center',tuple(3,length)     );continue}
+ if(take('(?:orientation|rotation|xyz)\\b|姿勢|向き|回転角')){
+ let [x,y,z]=tuple(3,deg);put('rx',x);put('ry',y);put('angle',z);continue
+ }
+ if(take('(?:limits?|range)\\b|制限角|角度範囲|制限|可動域')){
+ join();let open=take('\\('),lo=number(deg);ws()
+ if(!take('(?:to\\b|から|~|〜|\\.\\.|,)'))stop('下限と上限を「-45〜45度」の形で指定できますか？')
+ let hi=number(deg);ws();if(open&&!take('\\)'))stop(unknown);take('まで');put('limits',[lo,hi]);continue
+ }
+ if(take('(?:fixed|rigid)(?: joint)?\\b|固定(?:関節)?')){put('joint','fixed');continue}
+ if(take('free\\b|自由関節')){put('joint','free');continue}
+ if((m=take('([xyz])\\s*(?:軸(?:\\s*の)?)?\\s*(?:回転関節|ヒンジ|hinge\\b|revolute(?: joint)?\\b)'))||
+ (m=take('(?:hinge\\b|revolute(?: joint)?\\b|回転関節|ヒンジ)\\s*(?:about\\s+|around\\s+|on\\s+|を|は|:|=)?\\s*([xyz])(?:軸|\\b)'))){
+ put('joint',m[1]         );continue
+ }
+ if((m=take('(?:around\\s+|about\\s+)?([xyz])(?:軸)?\\s*(?:方向|回転|角度|角|axis\\b)?'))){
+ join();put(axis(m[1]),number(deg));continue
+ }
+ if((m=take('('+num+')\\s*(?:'+deg+')\\s*(?:around|about|on)\\s+([xyz])(?:\\s*axis)?\\b'))){
+ put(axis(m[2]),+m[1]);continue
+ }
+ if(take('(?:a|an|the|with|and|to|of|in|joint)\\b|(?:を|に|は|の|で|が)|として'))continue
+ stop(unknown)
+ }
+ if(req.action==='add'&&possibleParent){put('parent',req.id );delete req.id}
+ if(/^(?:rotate|回)/.test(verb)&&[req.rx,req.ry,req.angle].every(v=>v===undefined))stop('どの軸を何度にしますか？')
+ if(verb==='move'&&!req.center&&!req.anchor)stop('移動先の座標は何mmですか？')
+ return req
+ }
+ function propose(base       ,source       ){
+ let q=parse(source)
+ if(!q.action)stop('追加と変更のどちらですか？')
+ let d       =JSON.parse(JSON.stringify(base))
+ let adding=q.action==='add'
+ let p     
+ if(adding){
+ if(!q.shape)stop('追加する形状は直方体・円柱・球・円すいのどれですか？')
+ if(q.id!==undefined&&d.parts.some(x=>x.id===q.id))stop('追加する番号が使用中です。空き番号を指定できますか？')
+ if(d.parts.length>=24)stop('部品は24個までです。')
+ let n=q.id??1
+ if(q.id===undefined)while(d.parts.some(x=>x.id===n))n++
+ p={...K.part(n,labels[q.shape ],'#9272d9',[20,20,20]),shape:q.shape }
+ if(d.format!=='PINK-03')p.joint='free'
+ d.parts.push(p)
+ }else{
+ if(q.id===undefined)stop('変更する部品は何番ですか？')
+ p=d.parts.find(x=>x.id===q.id) 
+ if(!p)stop('登録済みの部品番号を指定できますか？')
+ }
+ const old=base.parts.find(x=>x.id===p.id)
+ const shape=q.shape??p.shape,full=adding||shape!==p.shape
+ if(q.size&&[q.width,q.depth,q.height,q.diameter].some(x=>x!==undefined))stop('寸法を一通りだけ指定できますか？')
+ if(p.shape==='prism'||p.shape==='lathe'){
+ if(q.shape||q.size||[q.width,q.height,q.depth,q.diameter].some(v=>v!==undefined))stop('輪郭形状と寸法は「輪郭で作る」から編集できます。')
+ }else if(shape==='box'){
+ if(q.diameter!==undefined)stop('直方体の幅・奥行・高さは何mmですか？')
+ if(q.size)p.size=q.size
+ else{
+ if(full&&[q.width,q.depth,q.height].some(x=>x===undefined))stop('直方体の寸法を 幅×奥行×高さ mm で指定できますか？')
+ p.size=[q.width??p.size[0],q.depth??p.size[1],q.height??p.size[2]]
+ }
+ }else{
+ if(q.width!==undefined||q.depth!==undefined||q.size||shape==='sphere'&&q.height!==undefined)stop('この形状は直径と、球以外では高さを指定できますか？')
+ if(full&&q.diameter===undefined)stop('直径は何mmですか？')
+ if(full&&shape!=='sphere'&&q.height===undefined)stop('高さは何mmですか？')
+ let diam=q.diameter??p.size[0];p.size=[diam,diam,shape==='sphere'?diam:q.height??p.size[2]]
+ }
+ p.shape=shape
+ if(q.parent!==undefined){
+ if(q.parent!==0&&!d.parts.slice(0,d.parts.indexOf(p)).some(b=>b.id===q.parent))stop('親にする先行部品は何番ですか？')
+ if(p.parent!==q.parent){p.at=[0,0,0];p.pin=[0,0]}
+ p.parent=q.parent
+ }
+ if(p.parent&&q.center||!p.parent&&(q.anchor||q.pin))stop('独立部品には中心、子部品には親と接合点を指定できますか？')
+ p.at=q.center??q.anchor??p.at;p.pin=q.pin??p.pin
+ if(q.joint!==undefined){
+ if(d.format==='PINK-03'){d.format='PINK-04';for(let item of d.parts)item.joint='free'}
+ if(p.joint!==q.joint){p.min=-180;p.max=180}
+ p.joint=q.joint
+ }
+ if(q.limits){
+ if((p.joint==='free'||!p.joint)&&(q.rx!==undefined||q.ry!==undefined||q.angle===undefined))stop('制限する回転関節の軸はどれですか？')
+ if(p.joint==='fixed')stop('固定関節に制限角は設定できません。回転軸はどれですか？')
+ ;[p.min,p.max]=q.limits
+ }
+ for(let k of ['rx','ry','angle']         )if(q[k]!==undefined){
+ if(!adding&&!q.joint&&p.joint&&p.joint!=='free'&&(p.joint==='fixed'||axes[p.joint]!==k))stop('関節で固定された軸です。関節設定を明示しますか？')
+ p[k]=q[k] 
+ }
+ p.role=q.role??p.role;p.color=q.color??p.color
+ if(!adding&&JSON.stringify(p)===JSON.stringify(old))stop('変更する項目と新しい値を指定できますか？')
+ if(p.joint&&p.joint!=='fixed'&&p.joint!=='free'&&(p[axes[p.joint]]<p.min||p[axes[p.joint]]>p.max))stop('可動域内の角度を指定できますか？')
+ K.valid(d)
+ let before=K.solve(base),after=K.solve(d),checks=K.inspect(after)
+ const titles={shape:'形状',role:'役割',size:'寸法 mm',color:'色',parent:'親',at:p.parent?'接合点 mm':'中心 mm',pin:'子軸 mm',joint:'関節',rx:'X°',ry:'Y°',angle:'Z°',min:'下限°',max:'上限°'}
+ const show=(v        )=>v===undefined?'—':Array.isArray(v)?v.join(', '):String(v)
+ const rows=[(adding?'追加':'変更')+' #'+p.id+'　'+p.role]
+ for(let k of Object.keys(titles)                           ){
+ let v=k==='joint'?p.joint??'free':p[k],u=k==='joint'&&old?old.joint??'free':old?.[k]
+ if(!old||show(v)!==show(u))rows.push(titles[k]+'　'+show(u)+' → '+show(v))
+ }
+ let moved=after.filter((b,i)=>b.id!==p.id&&before[i]&&JSON.stringify(b.vertices)!==JSON.stringify(before[i].vertices))
+ if(moved.length)rows.push('追従　'+moved.map(x=>'#'+x.id).join(' '))
+ if(base.format!==d.format)rows.push('保存形式　PINK-04（旧版では読込不可）')
+ rows.push('幾何の指摘　'+checks.issues.length+' 件',...checks.issues)
+ return {data:d,id:p.id,summary:rows.join('\n'),source}
+ }
+ return {parse,propose}
+})()
+
+const $=id=>document.getElementById(id),canvas=$('c'),ctx=canvas.getContext('2d')
+let d=K.demo(),id=3,bs,undo=[],redo=[],yaw=14,tilt=34,zoom=1,picks=[],drag=null
+const cur=()=>d.parts.find(p=>p.id===id),snap=()=>JSON.stringify([d,id])
+function record(old){if(old===snap())return;undo.push(old);if(undo.length>100)undo.shift();redo=[]}
+function change(fn){invalidate();let old=snap();try{fn();K.valid(d);record(old)}catch(e){[d,id]=JSON.parse(old);alert(e.message)}refresh()}
+function travel(from,to){invalidate();if(!from.length)return;to.push(snap());[d,id]=JSON.parse(from.pop());refresh()}
+$('undo').onclick=()=>travel(undo,redo);$('redo').onclick=()=>travel(redo,undo)
+function select(n){invalidate();id=n;refresh()}
+function measure(){
+ let p=bs.find(b=>b.id===id),q=bs.find(b=>b.id===+$('target').value)
+ $('distance').textContent=q?Math.hypot(...p.center.map((v,i)=>v-q.center[i])).toFixed(3)+' mm':''
+}
+$('target').onchange=measure
+function refresh(){
+ const dest=$('target'),previous=+dest.value
+ dest.replaceChildren()
+ dest.add(new Option('比較部品を選択',0))
+ for(let item of d.parts)if(item.id!==id)dest.add(new Option('#'+item.id+' '+item.role,item.id))
+ dest.value=d.parts.some(item=>item.id===previous&&previous!==id)?previous:0
+ const p=cur()
+ $('count').textContent='部品表　'+d.parts.length+' / 24'
+ $('list').replaceChildren()
+ for(let b of d.parts){
+ let e=document.createElement('button'),i=document.createElement('i')
+ i.style.background=b.color;e.append(i,(b.parent?'↳ ':'')+'#'+b.id+' '+b.role)
+ e.className=b===p?'sel':'';e.onclick=()=>select(b.id);$('list').append(e)
+ }
+ $('name').textContent='#'+id+'　'+p.role+'　/　'+(p.parent?'親 #'+p.parent:'独立')
+ $('del').disabled=d.parts.length===1||d.parts.some(b=>b.parent===id)
+ $('add').disabled=$('root').disabled=d.parts.length>=24
+ let form=$('form');form.replaceChildren();form.oninput=invalidate;form.onsubmit=e=>e.preventDefault()
+ function row(){let r=document.createElement('div');r.className='row';form.append(r);return r}
+ function field(r,label,key,k,type='number'){
+ let l=document.createElement('label'),e=document.createElement('input');l.textContent=label;l.append(e);r.append(l)
+ e.type=type;e.step='any';e.value=k===undefined?p[key]:p[key][k]
+ e.onchange=()=>change(()=>{let v=type==='number'?e.valueAsNumber:e.value;if(k===undefined)p[key]=v;else p[key][k]=v;if(key==="size"&&k===0&&p.shape!=="box"){p.size[1]=v;if(p.shape==="sphere")p.size[2]=v}})
+ return e
+ }
+ let r=row();field(r,'役割','role',undefined,'text').maxLength=24;field(r,'色','color',undefined,'color')
+ let l=document.createElement('label');l.textContent='親部品（登録済みの前の部品）';let s=document.createElement('select');s.add(new Option('独立','0'))
+ for(let b of d.parts){if(b===p)break;s.add(new Option('#'+b.id+' '+b.role,b.id))}
+ s.value=p.parent;s.onchange=()=>change(()=>{p.parent=+s.value;if(!p.parent)p.pin=[0,0]});l.append(s);form.append(l)
+ function triple(key,names){let r=row();names.forEach((n,i)=>field(r,n,key,i))}
+ let shape=document.createElement('select')
+ for(let [v,n] of Object.entries({box:'直方体',cylinder:'円柱',sphere:'球',cone:'円すい'}))shape.add(new Option(n,v))
+ const custom=p.shape==='prism'||p.shape==='lathe'
+ if(custom){shape.add(new Option(p.shape==='prism'?'凸角柱':'回転体',p.shape));shape.disabled=true}
+ shape.value=p.shape;shape.id='shape';shape.onchange=()=>change(()=>{p.shape=shape.value;if(p.shape!=='box')p.size[1]=p.size[0];if(p.shape==='sphere')p.size[2]=p.size[0]})
+ l=document.createElement('label');l.textContent='形状';l.append(shape);form.append(l)
+ if(custom){
+ let info=document.createElement('small');info.textContent=p.size.join(' × ')+' mm ｜ '+(p.profile?'XY':'半径, Z')+'　'+JSON.stringify(p.profile||p.meridian)
+ let btn=document.createElement('button');btn.type='button';btn.textContent='輪郭を編集';btn.onclick=()=>{$('activeOutline').onclick();$('contours').scrollIntoView({block:'nearest'})}
+ form.append(info,btn)
+ }else if(p.shape==='box')triple('size',['寸法 X','寸法 Y','寸法 Z'])
+ else {r=row();field(r,'直径','size',0);if(p.shape!=='sphere')field(r,'高さ','size',2)}
+ triple('at',p.parent?['親軸 X','親軸 Y','基準間隔']:['中心 X','中心 Y','中心 Z'])
+ if(p.parent)triple('pin',['子の軸 X','子の軸 Y'])
+ r=row();for(let [key,n] of [['rx','回転 X'],['ry','回転 Y'],['angle','回転 Z']])field(r,n,key).id=key
+ let kind=document.createElement('select');kind.id='kind'
+ for(let [v,n] of Object.entries({free:'自由 XYZ（Z 警告）',fixed:'固定',x:'X 回転関節',y:'Y 回転関節',z:'Z 回転関節'}))kind.add(new Option(n,v))
+ kind.value=p.joint||'free';kind.onchange=()=>change(()=>{if(d.format==='PINK-03'){d.format='PINK-04';for(let item of d.parts)item.joint='free'}p.joint=kind.value;p.min=-180;p.max=180})
+ l=document.createElement('label');l.textContent='関節　/　変更時は制限を初期化';l.append(kind);form.append(l)
+ let spin=p.joint&&p.joint!=='free',locked=p.joint==='fixed',key={x:'rx',y:'ry',z:'angle'}[p.joint]
+ if(!locked){let label=spin?p.joint.toUpperCase():'Z';r=row();field(r,label+' 下限','min');field(r,label+' 上限','max')}
+ if(key)$('axis').value=key
+ $('axis').disabled=!!spin;$('joint').disabled=locked
+ $('joint').min=key?p.min:-180;$('joint').max=key?p.max:180;$('joint').step=key?'any':'0.5'
+ $('joint').value=p[$('axis').value];update()
+}
+function update(){
+ bs=K.solve(d);measure();let b=bs.find(p=>p.id===id),r=K.inspect(bs)
+ $('read').textContent='XYZ　'+b.center.map(x=>x.toFixed(2)).join(' / ')+' mm ｜部品Z軸の世界方向 '+b.m[2].map(v=>v.toFixed(2)).join(' / ')
+ $('summary').textContent=r.issues.length?'要確認 '+r.issues.length+' 件':'✓ 指摘なし'
+ $('summary').className=r.issues.length?'':'ok'
+ $('touch').textContent=r.touch.join('　')||'なし';$('issues').textContent=r.issues.join('\n')
+ let key=$('axis').value;$('deg').textContent=b[key]+'°'+(b.joint==='fixed'?' 固定':(key==='angle'||['x','y','z'].includes(b.joint))?' （'+b.min+' ～ '+b.max+'°）':'')
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;draw()
+}
+$('axis').onchange=()=>{invalidate();refresh()};let before
+$('joint').oninput=e=>{if(cur().joint==='fixed')return;invalidate();before??=snap();let key=$('axis').value;let kind=cur().joint,required={x:'rx',y:'ry',z:'angle'}[kind]
+ if(required&&required!==key)return
+ let value=+e.target.value
+ if(!Number.isFinite(value))return
+ cur()[key]=required?Math.max(cur().min,Math.min(cur().max,value)):Math.max(-180,Math.min(180,value));$(key).value=cur()[key];update()}
+$('joint').onchange=()=>{if(before)record(before);before=null;update()}
+$('explode').oninput=()=>draw()
+function add(child){
+ change(()=>{let n=1;while(d.parts.some(b=>b.id===n))n++
+ d.parts.push(K.part(n,'ブロック','#9272d9',[20,20,16],child?id:0,child?[0,0,0]:[-80,0,0]));if(d.format!=='PINK-03')d.parts.at(-1).joint='free';id=n})
+}
+$('add').onclick=()=>add(true);$('root').onclick=()=>add(false)
+$('del').onclick=()=>change(()=>{let parent=cur().parent;d.parts=d.parts.filter(b=>b.id!==id);id=parent||d.parts[0].id})
+$('reset').onclick=()=>{change(()=>{d=K.demo();id=3});$('explode').value=0;view(14,34)}
+let epoch=0,staged=null,proposal=null
+let transfer=null,motion=null
+function dropTransport(){
+ let redraw=!!(motion||transfer)
+ if(motion?.timer!=null)clearTimeout(motion.timer)
+ motion=null;transfer=null
+ $('pairWarning').hidden=true;$('pairPermit').checked=false;$('pairList').textContent='';$('transfer').hidden=true;$('savePose').disabled=true;$('permit').checked=false
+ $('sheet').textContent='';$('loss').textContent='';$('motionNote').textContent=''
+ $('pause').disabled=$('restore').disabled=$('applyStep').disabled=true
+ if(redraw)draw()
+}
+function downloadPose(text,format){
+ const link=document.createElement('a')
+ link.download=format+'.json'
+ const url=URL.createObjectURL(new Blob([text],{type:'application/json'}))
+ link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),3000)
+}
+function prepareTransfer(){
+ if(motion||proposal||staged){
+  if(motion)pauseSteps()
+  $('reply').textContent='表示中の案を確定するか、取り消してから「Workshopへ」を押してください。'
+  return
+ }
+ const approx=$('approx').checked===true
+ invalidate()
+ $('transfer').hidden=false
+ $('approveRow').hidden=true
+ try{
+ const pack=K.exchange(d,approx)
+ const {world,file,errors}=pack
+ 
+ const lines=[file.format+'　全 '+file.parts.length+' 部品 ｜ 組立位置 mm・世界角 XYZ°']
+ world.parts.forEach((p,i)=>{
+ let b=file.parts[i]
+ lines.push('#'+p.id+' '+p.role+' → '+(i+1)+'　'+b.shape+'　'+b.color+'　中心 ('+[b.x,b.y,b.z].join(', ')+')　姿勢 ('+[b.rx,b.ry,b.rz].join(', ')+')'+(p.singular?' ※特異姿勢':'')+'　寸法 '+p.size.join(' × ')+'　親 #'+p.parent+'・'+p.joint+' → 独立')
+ })
+ lines.push('再読込照合　最大頂点差 '+errors.vertex.toExponential(3)+' mm ｜ 最大中心差 '+errors.center.toExponential(3)+' mm')
+ if(pack.changed.length)lines.push('近似色に変更',...pack.changed)
+ if(pack.transitions.length){
+ $('pairWarning').hidden=false;$('pairList').textContent=['注意　丸めによる接触判定の変化',...pack.transitions].join('\n')
+ }
+ lines.push('変換後の干渉 '+pack.checks.issues.length+' 件',...pack.checks.issues)
+ $('sheet').textContent=lines.join('\n')
+ $('loss').textContent='設計の正本は「組立JSON保存」で残してください。Workshopには親子・接合点・関節・制限角・部品名・元の番号・材質情報を保存できません。色は11色限定。中心と角度を小数3桁に丸めます。分解量は含みません。'
+ transfer={pack,epoch,original:snap(),approx}
+ $('approveRow').hidden=false;draw()
+ }catch(e){$('sheet').textContent='書き出せません。'+e.message+(d.parts.length>6?'　「輪郭の作例」を読み込むと3部品で試せます。':'')}
+}
+$('outgoing').onclick=()=>{$('approx').checked=false;prepareTransfer()}
+$('approx').onchange=prepareTransfer
+function approved(){return transfer&&$('permit').checked&&(!transfer.pack.transitions.length||$('pairPermit').checked)}
+$('pairPermit').onchange=$('permit').onchange=()=>{$('savePose').disabled=!approved()}
+$('cancelPose').onclick=invalidate
+$('savePose').onclick=()=>{
+ const t=transfer
+ if(!t||t.epoch!==epoch||snap()!==t.original||t.approx!==$('approx').checked||!approved()){invalidate();return}
+ try{
+ const fresh=K.exchange(d,t.approx)
+ if(fresh.text!==t.pack.text)throw Error('候補が変化しました。再確認してください。')
+ downloadPose(fresh.text,fresh.file.format)
+ invalidate()
+ }catch(e){invalidate();$('reply').textContent=e.message}
+}
+function paintStep(m){
+ if(!m||m!==motion||m.ticket!==epoch||m.original!==snap())return false
+ const candidate=JSON.parse(m.original)[0],p=candidate.parts.find(b=>b.id===id)
+ p[m.key]=m.angles[m.index]
+ m.candidate=candidate;m.bodies=K.solve(candidate)
+ const issues=K.inspect(m.bodies).issues
+ $('motionNote').textContent='#'+id+'　'+m.index+' / '+(m.angles.length-1)+'　'+p.joint.toUpperCase()+' '+p[m.key].toFixed(3)+'°　指摘 '+issues.length+' 件'+(issues.length?'　'+issues.join('、'):'')+'　表示のみ。保存は確定済み設計。'
+ $('applyStep').disabled=m.angles[m.index]===m.angles[0]
+ $('restore').disabled=false
+ draw();return true
+}
+function pauseSteps(){
+ if(!motion)return
+ if(motion.timer!=null)clearTimeout(motion.timer)
+ motion.timer=null;motion.playing=false;$('pause').disabled=true
+}
+function getMotion(){
+ if(motion)return motion
+ invalidate()
+ try{
+ motion={...K.frames(d,id),index:0,original:snap(),ticket:epoch,playing:false,timer:null}
+ return motion
+ }catch(e){$('motionNote').textContent=e.message;return null}
+}
+function advance(m){
+ if(!m||m!==motion||m.ticket!==epoch||snap()!==m.original)return
+ if(m.index<m.angles.length-1)m.index++
+ if(!paintStep(m))return
+ if(m.index===m.angles.length-1){pauseSteps();return}
+ if(m.playing)m.timer=setTimeout(()=>{if(m.playing&&m===motion)advance(m)},240)
+}
+$('play').onclick=()=>{
+ const m=getMotion()
+ if(!m||m.playing)return
+ if(m.index===m.angles.length-1)m.index=0
+ m.playing=true;$('pause').disabled=false;advance(m)
+}
+$('pause').onclick=pauseSteps
+$('nextStep').onclick=()=>{pauseSteps();advance(getMotion())}
+$('restore').onclick=invalidate
+$('applyStep').onclick=()=>{
+ const m=motion
+ if(!m||!m.candidate||epoch!==m.ticket||m.original!==snap()||$('applyStep').disabled){invalidate();return}
+ pauseSteps()
+ change(()=>{d=m.candidate})
+}
+
+const defaults={prism:[[-22,-9],[-12,-16],[16,-16],[22,0],[10,16],[-22,8]],lathe:[[12,-22],[16,-18],[8,-8],[6,2],[12,16],[11,22]]}
+const writeProfile=points=>points.map(q=>q.join(', ')).join('\n')
+function describeProfile(){
+ const flat=$('family').value==='prism'
+ $('hlabel').hidden=!flat
+ $('rule').textContent=flat?'原点を内側に含む凸多角形。点を周順に指定。終点に始点を繰り返しません。':'半径は0以上、途中は正。Zは下から上に増加、両端は±同じ高さ。'
+}
+function preset(){
+ invalidate();describeProfile()
+ $('points').value=writeProfile(defaults[$('family').value])
+}
+$('template').onclick=preset
+$('family').onchange=preset
+for(let key of ['points','mount','rise']){ $(key).oninput=invalidate;$(key).onchange=invalidate }
+$('activeOutline').onclick=()=>{
+ invalidate()
+ const p=cur(),coords=p.profile||p.meridian
+ if(!coords){$('reply').textContent='凸角柱または回転体を選択してください。';return}
+ $('contours').open=true;$('family').value=p.shape;$('mount').value='edit'
+ $('rise').value=String(p.size[2]);$('points').value=writeProfile(coords);describeProfile()
+}
+function outlineStamp(){return JSON.stringify(['family','points','mount','rise'].map(k=>$(k).value))}
+$('outlinePlan').onclick=()=>{
+ invalidate()
+ try{
+ let data=JSON.parse(JSON.stringify(d)),shape=$('family').value,flat=shape==='prism',mode=$('mount').value
+ let p=data.parts.find(b=>b.id===id)
+ let edit=mode==='edit'
+ if(edit&&p.shape!==shape)throw Error('同じ輪郭の種類を選択してください。')
+ let rows=$('points').value.trim().split(/\r?\n/)
+ if(rows.length<3||rows.length>8)throw Error('3〜8行で指定してください。')
+ function scalar(s){
+ if(!/^[+-]?(?:[0-9]{1,3}(?:\.[0-9]{1,3})?|\.[0-9]{1,3})$/.test(s.trim()))throw Error('小数3桁以内の数値を指定してください。')
+ return Number(s)
+ }
+ const points=rows.map((r,i)=>{
+ let fields=r.split(',')
+ if(fields.length!==2)throw Error('行 '+(i+1)+' は2つの数値をカンマで区切ります。')
+ return fields.map(scalar)
+ })
+ const span=k=>{let a=points.map(q=>Math.round(q[k]*1000));return (Math.max(...a)-Math.min(...a))/1000}
+ let diameter=Math.max(...points.map(q=>Math.round(q[0]*1000)))*2/1000
+ let size=flat?[span(0),span(1),scalar($('rise').value)]:[diameter,diameter,span(1)]
+ if(!edit){
+ let n=1;while(data.parts.some(b=>b.id===n))n++
+ p=K.part(n,flat?'凸角柱':'回転体',flat?'#3c9da5':'#ef6886',size,mode==='child'?id:0)
+ data.parts.push(p)
+ }
+ const previous=p.profile||p.meridian
+ data.format='PINK-06';for(let b of data.parts)b.joint??='free'
+ p.shape=shape;p.size=size;p[flat?'profile':'meridian']=points
+ K.valid(data)
+ let bodies=K.solve(data),result=K.inspect(bodies),body=bodies.find(b=>b.id===p.id)
+ let summary=[(edit?'輪郭変更':'追加')+' #'+p.id+' '+p.role+'　親 #'+p.parent+'　PINK-06',size.join(' × ')+' mm ｜ '+body.vertices.length+' 頂点・'+body.faces.length+' 三角形',(flat?'XY':'半径, Z')+'　'+(previous?JSON.stringify(previous)+' → ':'')+JSON.stringify(points),'幾何の指摘 '+result.issues.length+' 件',...result.issues]
+ proposal={data,id:p.id,epoch,original:snap(),bodies,outline:outlineStamp()}
+ $('diff').textContent=summary.join('\n');$('review').hidden=false;$('accept').disabled=false;draw()
+ }catch(e){$('reply').textContent=e.message}
+}
+$('family').value='prism';$('mount').value='child';$('rise').value='14'
+$('points').value=writeProfile(defaults.prism);describeProfile()
+
+function dropPlan(){
+ let had=!!proposal
+ proposal=null;$('accept').disabled=true;$('review').hidden=true;$('diff').textContent='';$('reply').textContent=''
+ if(had)draw()
+}
+$('prompt').oninput=invalidate
+$('prompt').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('plan').click()}}
+for(let k of ['jaExample','enExample','moveExample','rotExample'])$(k).onclick=()=>{invalidate();$('prompt').value=$(k).textContent}
+$('back').onclick=invalidate
+$('cancelPlan').onclick=()=>{invalidate();$('prompt').value=''}
+$('plan').onclick=()=>{
+ invalidate()
+ try{
+ let source=$('prompt').value,ans=Language.propose(d,source)
+ proposal={...ans,epoch,original:snap(),bodies:K.solve(ans.data)}
+ $('diff').textContent=source+'\n'+ans.summary
+ $('accept').disabled=false;$('review').hidden=false;draw()
+ }catch(e){$('reply').textContent=e.message}
+}
+$('accept').onclick=()=>{
+ let x=proposal
+ if(!x||x.epoch!==epoch||snap()!==x.original||(x.outline?x.outline!==outlineStamp():$('prompt').value!==x.source)){invalidate();return}
+ change(()=>{d=x.data;id=x.id})
+ if(x.outline)$('contours').open=false;else $('prompt').value='';$('reply').textContent='確定しました。戻す操作で取り消せます。'
+}
+function invalidate(){
+ dropTransport()
+ dropPlan()
+ let hadFile=!!staged;epoch++;staged=null;$('importList').textContent='';if(hadFile)draw();$('commit').disabled=true;$('pending').hidden=true;$('note').textContent=''
+}
+function statusText(s){$('pending').hidden=false;$('note').textContent=s}
+$('clear').onclick=invalidate
+$('load').onclick=()=>{invalidate();$('file').value='';$('file').click()}
+$('file').oncancel=invalidate
+$('file').onchange=async e=>{
+ invalidate()
+ const ticket=epoch,f=e.target.files[0];e.target.value=''
+ if(!f)return
+ statusText('検証中…')
+ try{
+ const data=await K.readDesign(f)
+ if(ticket!==epoch)return
+ stageDesign(data,f.name,ticket)
+ }catch(err){if(ticket===epoch){invalidate();statusText('全体を読込できません。'+(err instanceof Error?err.message:'入力を確認してください'))}}
+}
+$('lesson').onclick=()=>{
+ invalidate()
+ stageDesign(K.parseDesign("{\"format\":\"PINK-06\",\"unit\":\"mm\",\"parts\":[{\"shape\":\"prism\",\"rx\":0,\"ry\":0,\"id\":1,\"role\":\"七角形の台座\",\"color\":\"#436fcc\",\"size\":[72,54,10],\"parent\":0,\"at\":[0,0,0],\"pin\":[0,0],\"angle\":0,\"min\":-180,\"max\":180,\"profile\":[[-36,-9],[-18,-27],[19,-27],[36,-12],[30,19],[4,27],[-28,18]],\"joint\":\"fixed\"},{\"shape\":\"lathe\",\"rx\":0,\"ry\":0,\"id\":2,\"role\":\"回転体の支柱\",\"color\":\"#ed91ba\",\"size\":[38,38,58],\"parent\":1,\"at\":[0,0,0],\"pin\":[0,0],\"angle\":0,\"min\":-180,\"max\":180,\"meridian\":[[16,-29],[19,-24],[13,-17],[7,-7],[7,5],[13,14],[17,25],[13,29]],\"joint\":\"fixed\"},{\"shape\":\"prism\",\"rx\":0,\"ry\":0,\"id\":3,\"role\":\"回転する六角板\",\"color\":\"#e4bd32\",\"size\":[36,24,8],\"parent\":2,\"at\":[0,0,0],\"pin\":[0,0],\"angle\":24,\"min\":-90,\"max\":90,\"profile\":[[-18,0],[-9,-12],[9,-12],[18,0],[9,12],[-9,12]],\"joint\":\"z\"}]}"),'作例　回転台',epoch)
+}
+function stageDesign(data,name,ticket){
+ const bodies=K.solve(data),checks=K.inspect(bodies)
+ staged={ticket,data,bodies,original:snap()}
+ $('importList').textContent=[K.origin(data)||data.format,...bodies.map(b=>'#'+b.id+' '+b.role+' '+b.shape+' '+b.color+' ｜ '+b.size.join('×')+' mm ｜ 中心 ('+b.center.map(v=>+v.toFixed(6)).join(', ')+') ｜ 局所角 ('+[b.rx,b.ry,b.angle].join(', ')+')° ｜ 親 '+b.parent+' '+(b.joint||'free')+((b.profile||b.meridian)?' ｜ '+b.faces.length+' 面 '+JSON.stringify(b.profile||b.meridian):'')),...checks.issues].join('\n')
+ draw()
+ statusText(name+' ｜ '+data.parts.length+' 部品 ｜ 幾何の指摘 '+checks.issues.length+' 件 ｜ 確定すると現在の設計を置き換えます。')
+ $('commit').disabled=false
+}
+$('commit').onclick=()=>{
+ if(!staged||epoch!==staged.ticket||snap()!==staged.original){invalidate();return}
+ const data=staged.data
+ change(()=>{d=data;id=d.parts[0].id})
+ zoom=1;draw()
+}
+for(let t of ['json','obj','csv','stl','single'])$(t).onclick=()=>{
+ let a=document.createElement('a');a.download=t==='single'?'PINK-Assembly07-P'+id+'.stl':'PINK-Assembly07.'+t
+ a.href=URL.createObjectURL(new Blob([t==='single'?K.stl(bs.filter(p=>p.id===id)):t==='json'?JSON.stringify(d,null,2):K[t](bs)],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function view(y,t){yaw=y;tilt=t;zoom=1;draw()}
+$('iso').onclick=()=>view(14,34);$('topview').onclick=()=>view(0,90);$('front').onclick=()=>view(0,0)
+function scale(v){zoom=Math.min(6,Math.max(.25,zoom*v));draw()}
+$('plus').onclick=()=>scale(1.2);$('minus').onclick=()=>scale(1/1.2);$('fit').onclick=()=>scale(1/zoom)
+canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY>0?.9:1.1)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt]}
+canvas.onpointercancel=()=>drag=null
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.5;tilt=Math.max(-90,Math.min(90,drag[3]+(e.clientY-drag[1])*.5));draw()}
+canvas.onpointerup=e=>{if(!motion&&!transfer&&!staged&&!proposal&&drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+ let n=picks[Math.floor(e.offsetY*canvas.height/canvas.clientHeight)*canvas.width+Math.floor(e.offsetX*canvas.width/canvas.clientWidth)]
+ if(n)select(n)
+}drag=null}
+function draw(){
+ let W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return
+ let ratio=Math.min(1.5,1000/Math.max(W,H)),w=canvas.width=Math.round(W*ratio),h=canvas.height=Math.round(H*ratio)
+ let gap=transfer?0:+$('explode').value
+ $('mm').textContent=gap+' mm / 段'
+ $('status').textContent=(gap?'分解表示':'組立表示')+'　'+Math.round(zoom*100)+'%'+(motion?'　/　動作候補':transfer?'　/　Workshop 出力候補':staged?'　/　読込候補（出力は確定済み設計）':proposal?'　/　候補 #'+proposal.id:'　/　選択 #'+id)
+ function project([x,y,z]){let [u,v]=K.rot(x,y,yaw),[a,b]=K.rot(v,z,tilt);return [u,-b,-a]}
+ const shown=motion?.bodies||transfer?.pack.round||staged?.bodies||proposal?.bodies||bs,focus=transfer?d.parts.findIndex(p=>p.id===id)+1:staged?.data.parts[0].id||proposal?.id||id
+ let parts=shown.map(b=>b.vertices.map(([x,y,z])=>project([x,y,z+gap*b.level])))
+ let all=parts.flat(),xs=all.map(v=>v[0]),ys=all.map(v=>v[1]),x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(...xs)-x,dy=Math.max(...ys)-y
+ let s=.78*zoom*Math.min(w/dx,h/dy)
+ let screen=([u,v,z])=>[(u-x-dx/2)*s+w/2,(v-y-dy/2)*s+h/2,z]
+ let img=ctx.createImageData(w,h),buf=img.data,depth=new Float64Array(w*h).fill(-Infinity)
+ picks=new Uint32Array(w*h)
+ for(let [i,vs] of parts.entries()){
+ let b=shown[i],rgb=b.color.slice(1).match(/../g).map(v=>parseInt(v,16)),points=vs.map(screen)
+ for(let f of b.faces){
+ let [A,B,D]=f.map(k=>points[k]),C=D,u=B[0]-A[0],v=B[1]-A[1],r=D[0]-A[0],t=D[1]-A[1],det=u*t-v*r
+ if(det>=-1e-8)continue
+ let left=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0],D[0]))),right=Math.min(w-1,Math.floor(Math.max(A[0],B[0],C[0],D[0])))
+ let low=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1],D[1]))),high=Math.min(h-1,Math.floor(Math.max(A[1],B[1],C[1],D[1])))
+ let n=project(K.normal(b,f)),light=.63+.42*Math.max(0,-.38*n[0]-.7*n[1]+.6*n[2]),col=rgb.map(c=>c*light)
+ let ex=Math.abs(det)/Math.hypot(r,t),ey=Math.abs(det)/Math.hypot(u,v)
+ for(let Y=low;Y<=high;Y++)for(let X=left;X<=right;X++){
+ let a=((X-A[0])*t-(Y-A[1])*r)/det,c=((Y-A[1])*u-(X-A[0])*v)/det
+ if(a< -1e-8||c< -1e-8||a+c>1.00000001)continue
+ let z=A[2]+a*(B[2]-A[2])+c*(D[2]-A[2]),k=Y*w+X
+ if(z<depth[k])continue
+ depth[k]=z;picks[k]=b.id
+ let color=col
+ buf[4*k]=color[0];buf[4*k+1]=color[1];buf[4*k+2]=color[2];buf[4*k+3]=255
+ }
+ }
+ }
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+ let i=y*w+x,k=picks[i];if(k&&(picks[i-1]!==k||picks[i+1]!==k||picks[i-w]!==k||picks[i+w]!==k))buf.set(k===focus?[180,18,80]:[46,56,82],4*i)
+ }
+ ctx.putImageData(img,0,0)
+ ctx.scale(ratio,ratio);ctx.lineWidth=2;ctx.font='bold 11px system-ui'
+ for(let [i,p] of [[1,0,0],[0,1,0],[0,0,1]].entries()){
+ let [a,b]=project(p);ctx.strokeStyle=ctx.fillStyle=['#c92b63','#008678','#415cbc'][i];ctx.beginPath();ctx.moveTo(44,H-46);ctx.lineTo(44+26*a,H-46+26*b);ctx.stroke();ctx.fillText('XYZ'[i],40+36*a,H-42+36*b)
+ }
+}
+refresh();new ResizeObserver(draw).observe(canvas)
+</script></html>
+
+
