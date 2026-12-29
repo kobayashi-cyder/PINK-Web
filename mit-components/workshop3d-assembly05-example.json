@@ -1,0 +1,32 @@
+{
+  "format": "pink3d-geometry-02",
+  "units": "mm",
+  "parts": [
+    {
+      "shape": "box",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "width": 36,
+      "depth": 28,
+      "height": 14,
+      "color": "blue",
+      "rx": 31,
+      "ry": -47,
+      "rz": 83
+    },
+    {
+      "shape": "cylinder",
+      "x": 45,
+      "y": 0,
+      "z": 0,
+      "width": 24,
+      "depth": 24,
+      "height": 35,
+      "color": "green",
+      "rx": 0,
+      "ry": 0,
+      "rz": 0
+    }
+  ]
+}
