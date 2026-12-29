@@ -1,0 +1,452 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+RN+GP9SYmmQ7rARIE8MOscALYN6uadXMZvehVXdh30='; style-src 'sha256-LnN6MsGpHnz7U5L+G1FXCNtxbu+W5zKRaGzJdGSKOK4='; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; script-src-attr 'none'; style-src-attr 'none'">
+<title>PINK 03b ｜ 組立工房</title>
+<style>
+#axis{width:auto}#pending{background:#fff3dd;padding:10px 20px}#pending span{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;color:#192742;background:#edf1f6;font:14px/1.6 system-ui,sans-serif}header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header{background:#162039;color:white;padding:14px 20px}strong{font-size:21px;letter-spacing:2px;color:#ff80a5}header b{margin-right:auto}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #d6ddea;padding:6px 9px;border-radius:7px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:#f55282;color:#c12a61}button:disabled{opacity:.45;cursor:default}header button{background:#283651;border-color:#46516a;font-size:13px}.pink{background:#ff6392;color:#191f36;border-color:transparent}
+main{display:grid;grid-template-columns:218px 1fr 290px;gap:1px;background:#d6deeb;min-height:calc(100vh - 112px)}aside,article{background:white;padding:16px}h3{font-size:12px;letter-spacing:1px;color:#566786;margin:6px 0 12px}hr{border:none;border-top:1px solid #e3e8ef;margin:18px 0}#list button{text-align:left;width:100%;display:flex;gap:9px;align-items:center;border:0;padding:10px 6px;overflow-wrap:anywhere}i{width:12px;height:12px;border-radius:4px;flex:none}.sel{background:#ffedf3;color:#b9285a}small,label,footer{font-size:12px;color:#53627b}section{display:flex;flex-direction:column;background:radial-gradient(#c6d0de .9px,transparent 1px) 0 0/19px 19px,#f1f5fa;min-width:0;padding:16px}nav{font-size:12px}#stage{position:relative;flex:1;min-height:350px}canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#status{position:absolute;top:10px;left:0;pointer-events:none;font-size:12px;background:#ffffffdc;padding:5px}#control{background:white;padding:14px;border-radius:12px;box-shadow:0 5px 20px #14274810}.row>*{flex:1}.row{flex-wrap:nowrap}input,select{width:100%;accent-color:#ec427a}input[type=color]{height:36px;padding:3px}input[type=range]{padding:0}label{display:block;margin-top:7px}#issues{color:#be294e;white-space:pre-line;max-height:230px;overflow:auto}.ok{color:#087e71}footer{padding:10px 18px}#read{font:13px/1.7 monospace;background:#f1f5fa;padding:10px;margin-top:12px}#hint{margin-left:auto}#name{overflow-wrap:anywhere}
+@media(max-width:1000px){main{grid-template-columns:1fr 270px}aside{grid-column:1/-1;grid-row:2}#list{display:grid;grid-template-columns:repeat(3,1fr)}}
+@media(max-width:670px){main{display:flex;flex-direction:column}section{order:-1;padding:10px}#list{grid-template-columns:1fr 1fr}header{padding:10px}}
+</style>
+<header><strong>PINK</strong><b>03b　組立工房</b><button id=undo>↶ 戻す</button><button id=redo>↷ 進む</button><button id=load>読込</button><input hidden type=file id=file accept=".json"><button id=json class=pink>保存 JSON</button><button id=stl>全体 STL</button><button id=obj>OBJ</button><button id=csv>部品表 CSV</button></header>
+<div id=pending hidden><span id=note role=status></span> <button id=commit disabled>読込を確定</button> <button id=clear>取り消す</button></div>
+<main><aside><h3 id=count></h3><div id=list></div><hr><button id=add>＋ 子部品</button> <button id=root>＋ 独立</button><hr><h3>静的検査　/　組立位置</h3><b id=summary></b><div id=issues></div><details><summary>接触ペア</summary><small id=touch></small></details><hr><small>上端と下端の基準点を接続。球の極・円すい先端は点接触です。干渉判定は球のみ真球、他はメッシュです。</small><p><button id=reset>教材を復元</button></p></aside>
+<section><nav><button id=iso>立体</button><button id=topview>上面</button><button id=front>正面</button><button id=minus>−</button><button id=plus>＋</button><button id=fit>全体</button><small id=hint>ドラッグで回転</small></nav>
+<div id=stage><canvas id=c></canvas><span id=status></span></div>
+<div id=control><b id=name></b><label><select id=axis><option value=angle>Z</option><option value=rx>X</option><option value=ry>Y</option></select> 回転角　<span id=deg></span><input type=range min=-180 max=180 step=0.5 id=joint></label><label>分解図　<span id=mm></span>　/　表示のみ・立体視点推奨<input type=range min=0 max=45 value=0 id=explode></label></div></section>
+<article><h3>部品設定　/　mm・度</h3><form id=form></form><div id=read></div><label>中心間距離（組立時）<select id=target></select></label><b id=distance></b><p><button type=button id=single>選択部品の STL</button></p><p><button id=del>末端部品を削除</button></p><small>中心は組立時の世界座標。回転は親の座標で X → Y → Z の順です。親を変更すると接合位置を新しい親の座標で解釈します。</small></article></main>
+<footer>教育用の4形状・XYZ回転モデル（曲面は分割表示）。静的な幾何と運動のみ。強度・荷重・製造安全は評価しません。出力は警告がある場合も現在の組立位置です。<details><summary>03b ｜ MIT License（自作コード・同梱教材のみ）</summary>利用者の入力やその出力には適用しません。<pre>MIT License
+
+Copyright (c) 2026 PINK 3D Workshop contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details></footer>
+<script>
+'use strict'
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 PINK 3D Workshop contributors
+                             
+                                                                                                                                                               
+
+                                                     
+const K=(()=>{
+const rad=Math.PI/180,eps=1e-7
+const rot=(x       ,y       ,a       )=>[x*Math.cos(a*rad)-y*Math.sin(a*rad),x*Math.sin(a*rad)+y*Math.cos(a*rad)]
+
+function part(id       ,role       ,color       ,size  ,parent=0,at  =[0,0,0],pin                =[0,0],angle=0,min=-180,max=180)     {
+ return {shape:'box',rx:0,ry:0,id,role,color,size,parent,at,pin,angle,min,max}
+}
+function demo()       {return {format:'PINK-03',unit:'mm',parts:[
+ part(1,'基台','#455780',[104,76,12]),
+ {...part(2,'円柱支柱','#869dd5',[28,28,26],1,[-28,0,0]),shape:'cylinder'},
+ part(3,'第１リンク','#f85386',[114,24,14],2,[0,0,0],[-43,0],18,-120,120),
+ {...part(4,'回転カラー','#ffb542',[18,18,10],3,[43,0,0]),shape:'cylinder'},
+ part(5,'第２リンク','#29b8ac',[90,20,12],4,[0,0,0],[-34,0],-77,-150,150),
+ {...part(6,'球マーカー','#ffb542',[24,24,24],5,[34,0,0]),shape:'sphere'},
+ {...part(7,'円すい目印','#a470dd',[26,26,32],1,[28,-19,0]),shape:'cone'}
+]}}
+const maxBytes=100000
+function exact(o    ,keys         ){
+ if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).length!==keys.length||
+ keys.some(k=>!Object.hasOwn(o,k)))throw Error('項目の不足または未定義の項目')
+}
+function schema(d    ,old=false){
+ exact(d,['format','unit','parts'])
+ if(d.format!==(old?'PINK-02':'PINK-03')||d.unit!=='mm'||!Array.isArray(d.parts)||d.parts.length<1||d.parts.length>24)throw Error('形式・単位・部品数を確認してください')
+ let keys=['id','role','color','size','parent','at','pin','angle','min','max']
+ if(!old)keys.push('shape','rx','ry')
+ for(let p of d.parts){
+ exact(p,keys)
+ if(typeof p.role!=='string'||/[\uD800-\uDFFF]/u.test(p.role))throw Error('役割の文字を確認してください')
+ }
+}
+function parseDesign(text       )       {
+ if(typeof text!=='string'||text.length>maxBytes||new TextEncoder().encode(text).length>maxBytes)throw Error('サイズ超過')
+ // Native JSON syntax validation. Scan the original tokens before using any values.
+ const raw=JSON.parse(text)
+ let stack                     =[]
+ const tokens=/"(?:\\[\s\S]|[^"\\])*"|[{}\[\]]/g
+ for(let m of text.matchAll(tokens)){
+ let t=m[0]
+ if(t==='{'||t==='['){
+ if(stack.length>=4)throw Error('階層が深すぎます')
+ stack.push(t==='{'?new Set        ():null)
+ }else if(t==='}'||t===']')stack.pop()
+ else{
+ let i=m.index +t.length
+ while(/[ \t\r\n]/.test(text.charAt(i)))i++
+ if(text[i]!==':')continue
+ let keys=stack[stack.length-1],key=JSON.parse(t)
+ if(!keys||keys.has(key))throw Error('重複した項目名')
+ keys.add(key)
+ }
+ }
+ return upgrade(raw)
+}
+async function readDesign(file     ){
+ if(!Number.isSafeInteger(file.size)||file.size<1||file.size>maxBytes)throw Error('1〜100,000 バイトのファイルを選択してください')
+ let bytes=await file.arrayBuffer()
+ if(bytes.byteLength!==file.size||bytes.byteLength>maxBytes)throw Error('読込サイズ不一致')
+ return parseDesign(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+}
+function safeCell(x              ){
+ if(typeof x!=='string')return String(x)
+ let check=x.normalize('NFKC').replace(/^[\p{White_Space}\p{C}\p{M}\p{Default_Ignorable_Code_Point}\u2800]*/u,'')
+ return /^[=+\-@\u2212]/u.test(check)||/^[\p{C}\p{White_Space}]/u.test(x)?"'"+x:x
+}
+
+
+function valid(d       ){
+ schema(d)
+ const n=(x       ,l=-500,h=500)=>Number.isFinite(x)&&x>=l&&x<=h
+ const vec=(a         ,k       ,l=-500)=>Array.isArray(a)&&a.length===k&&a.every(x=>n(x,l))
+ let ids=new Set        ()
+ if(d?.format!=='PINK-03'||d.unit!=='mm'||!Array.isArray(d.parts)||!n(d.parts.length,1,24))throw Error('形式または部品数が範囲外')
+ for(let p of d.parts){
+ if(!p||!['box','sphere','cone','cylinder'].includes(p.shape)||![p.rx,p.ry].every(x=>n(x,-180,180))||!Number.isInteger(p.id)||!n(p.id,1,99999)||ids.has(p.id)||!(p.parent===0||ids.has(p.parent))||
+ typeof p.role!=='string'||!/^.{1,24}$/u.test(p.role)||/^[=+@\s-]|[\x00-\x1f]/.test(p.role)||typeof p.color!=='string'||!/^#[a-f0-9]{6}$/i.test(p.color)||
+ !vec(p.size,3,1)||(p.shape!=='box'&&p.size[0]!==p.size[1])||(p.shape==='sphere'&&p.size[2]!==p.size[0])||!vec(p.at,3)||!vec(p.pin,2)||(!p.parent&&p.pin.some(Boolean))||![p.angle,p.min,p.max].every(x=>n(x,-180,180))||p.min>p.max)throw Error('部品の入力範囲・親の順序・角度上下限を確認してください')
+ ids.add(p.id)
+ }
+}
+                                           
+                               
+                
+                                                                                                                        
+const add=(a  ,b  )  =>[a[0]+b[0],a[1]+b[1],a[2]+b[2]]
+const sub=(a  ,b  )  =>[a[0]-b[0],a[1]-b[1],a[2]-b[2]]
+const mul=(a  ,k       )  =>[a[0]*k,a[1]*k,a[2]*k]
+const dot=(a  ,b  )=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const cross=(a  ,b  )  =>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+const len=(a  )=>Math.sqrt(dot(a,a))
+const unit=(a  )=>mul(a,1/len(a))
+function apply(m    ,v  ){return add(add(mul(m[0],v[0]),mul(m[1],v[1])),mul(m[2],v[2]))}
+function mesh(p     ){
+ let vertices    =[],faces      =[],[x,y,z]=p.size.map(v=>v/2),N=32
+ function ring(r       ,h       ){
+ let start=vertices.length
+ for(let j=0;j<N;j++){let t=2*Math.PI*j/N;vertices.push([r*Math.cos(t),r*Math.sin(t),h])}
+ return start
+ }
+ function band(a       ,b       ){
+ for(let j=0;j<N;j++){let k=(j+1)%N;faces.push([a+j,a+k,b+k],[a+j,b+k,b+j])}
+ }
+ function cap(a       ,c       ,up        ){
+ for(let j=0;j<N;j++){let k=(j+1)%N;faces.push(up?[c,a+j,a+k]:[c,a+k,a+j])}
+ }
+ if(p.shape==='box'){
+ for(let h of [-z,z])vertices.push([-x,-y,h],[x,-y,h],[x,y,h],[-x,y,h])
+ for(let [a,b,c,d] of [[0,3,2,1],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]])faces.push([a,b,c],[a,c,d])
+ }else{
+ vertices.push([0,0,-z],[0,0,z])
+ let last=-1
+ if(p.shape==='sphere'){
+ for(let i=1;i<16;i++){
+ let t=i*Math.PI/16,a=ring(x*Math.sin(t),-x*Math.cos(t))
+ if(i===1)cap(a,0,false);else band(last,a)
+ last=a
+ }
+ }else{
+ last=ring(x,-z);cap(last,0,false)
+ if(p.shape==='cylinder'){let a=ring(x,z);band(last,a);last=a}
+ }
+ cap(last,1,true)
+ }
+ return {vertices,faces}
+}
+function solve(d       ){
+ valid(d)
+ let out       =[]
+ for(let p of d.parts){
+ let q=out.find(b=>b.id===p.parent)
+ function turn([x,y,z]  )  {
+ let [a,b]=rot(y,z,p.rx),[c,e]=rot(b,x,p.ry),[f,g]=rot(e,a,p.angle)
+ return q?apply(q.m,[f,g,c]):[f,g,c]
+ }
+ let m    =[turn([1,0,0]),turn([0,1,0]),turn([0,0,1])]
+ let center  =q?sub(add(q.center,apply(q.m,add(p.at,[0,0,q.size[2]/2]))),apply(m,[...p.pin,-p.size[2]/2])):p.at
+ let geo=mesh(p),vertices=geo.vertices.map(v=>add(center,apply(m,v))),faces=geo.faces
+ let normals    =[],edges    =[],segments                  =[]
+ function push(a    ,v  ){if(!a.some(u=>len(cross(u,v))<1e-10))a.push(v)}
+ if(p.shape!=='sphere'){
+ let seen=new Map          ()
+ for(let [i,j,k] of faces){
+ let n=unit(cross(sub(vertices[j],vertices[i]),sub(vertices[k],vertices[i])))
+ push(normals,n)
+ for(let [a,b] of [[i,j],[j,k],[k,i]]){
+ let key=Math.min(a,b)*1000+Math.max(a,b),prev=seen.get(key)
+ if(!prev)seen.set(key,n)
+ else if(len(cross(n,prev))>1e-10){segments.push([a,b]);push(edges,unit(sub(vertices[a],vertices[b])))}
+ }
+ }
+ }
+ out.push({...p,m,center,vertices,faces:geo.faces,normals,edges,segments,level:q?q.level+1:0})
+ }
+ return out
+}
+function separation(a     ,b     ){
+ if(a.shape==='sphere'&&b.shape==='sphere')return len(sub(a.center,b.center))-(a.size[0]+b.size[0])/2
+ function extent(p     ,n  ){
+ if(p.shape==='sphere'){let c=dot(n,p.center),r=p.size[0]/2;return [c-r,c+r]}
+ let lo=Infinity,hi=-Infinity
+ for(let v of p.vertices){let t=dot(n,v);lo=Math.min(lo,t);hi=Math.max(hi,t)}
+ return [lo,hi]
+ }
+ let gap=-Infinity
+ function check(axis  ){
+ if(len(axis)<1e-10)return false
+ let n=unit(axis),[l,h]=extent(a,n),[u,v]=extent(b,n)
+ gap=Math.max(gap,l-v,u-h);return gap>eps
+ }
+ for(let n of [...a.normals,...b.normals])if(check(n))return gap
+ if(a.shape==='sphere'||b.shape==='sphere'){
+ let [ball,poly]=a.shape==='sphere'?[a,b]:[b,a]
+ for(let [i,j] of poly.segments){
+ let x=poly.vertices[i],e=sub(poly.vertices[j],x),d=sub(ball.center,x)
+ if(check(sub(d,mul(e,Math.min(1,Math.max(0,dot(d,e)/dot(e,e)))))))return gap
+ }
+ }else for(let u of a.edges)for(let v of b.edges)if(check(cross(u,v)))return gap
+ return gap
+}
+function inspect(bs       ){
+ let issues         =[],touch         =[]
+ function margin(p     ,x       ,y       ,top        ){
+ if(p.shape==='box')return Math.min(p.size[0]/2-Math.abs(x),p.size[1]/2-Math.abs(y))
+ if(p.shape==='sphere'||(top&&p.shape==='cone'))return -Math.hypot(x,y)
+ let v=Infinity
+ for(let i=0;i<32;i++){let a=(2*i+1)*Math.PI/32;v=Math.min(v,p.size[0]/2*Math.cos(Math.PI/32)-x*Math.cos(a)-y*Math.sin(a))}
+ return v
+ }
+ for(let [i,p] of bs.entries()){
+ let q=bs.find(b=>b.id===p.parent)
+ if(p.angle<p.min||p.angle>p.max)issues.push('#'+p.id+' Z角度範囲外')
+ if(q){
+ let tag='#'+q.id+' → #'+p.id+' '
+ if(Math.abs(p.at[2])>eps)issues.push(tag+'基準間隔 '+p.at[2]+' mm')
+ let u=margin(q,p.at[0],p.at[1],true),v=margin(p,...p.pin,false)
+ if(Math.min(u,v)<-eps)issues.push(tag+'接合点が範囲外')
+ else if(q.shape!=='sphere'&&q.shape!=='cone'&&p.shape!=='sphere'&&Math.min(u,v)<=eps)issues.push(tag+'面の境界上・接合要確認')
+ if(len(sub(q.m[2],p.m[2]))>eps)issues.push(tag+'傾斜あり・面接合要確認')
+ if(separation(p,q)>eps)issues.push(tag+'接触なし')
+ }
+ for(let b of bs.slice(0,i)){
+ let g=separation(b,p),tag='#'+b.id+' / #'+p.id
+ if(g < -eps)issues.push(tag+' 干渉')
+ else if(g<=eps)touch.push(tag+([b.shape,p.shape].includes('sphere')||p.parent===b.id&&b.shape==='cone'?'（点接触候補）':''))
+ }
+ }
+ return {issues,touch}
+}
+function normal(b     ,[a,c,d]    ){return unit(cross(sub(b.vertices[c],b.vertices[a]),sub(b.vertices[d],b.vertices[a])))}
+function obj(bs       ){
+ let offset=1,lines=['# PINK-03 mm Z-up']
+ for(let b of bs){
+ lines.push('o P'+b.id)
+ for(let v of b.vertices)lines.push('v '+v.map(x=>x.toFixed(9)).join(' '))
+ for(let f of b.faces)lines.push('f '+f.map(k=>k+offset).join(' '))
+ offset+=b.vertices.length
+ }
+ return lines.join('\n')+'\n'
+}
+function stl(bs       ){
+ let lines=['solid PINK03']
+ for(let b of bs)for(let f of b.faces){
+ lines.push('facet normal '+normal(b,f).join(' '),'outer loop',...f.map(i=>'vertex '+b.vertices[i].join(' ')),'endloop','endfacet')
+ }
+ return lines.join('\n')+'\nendsolid PINK03\n'
+}
+function upgrade(d    )       {
+ schema(d,d?.format==='PINK-02')
+ if(d.format==='PINK-02')d= {...d,format:'PINK-03',parts:d.parts.map((p     )=>({...p,shape:'box',rx:0,ry:0}))}
+ valid(d);return d
+}
+
+function csv(bs       ){
+ return '\ufeff'+[['ID','役割','数量','親','X寸法','Y寸法','Z寸法','中心X','中心Y','中心Z','形状','局所X°','局所Y°','局所Z°','色'],...bs.map(b=>[b.id,b.role,1,b.parent,...b.size,...b.center,b.shape,b.rx,b.ry,b.angle,b.color])].map(row=>row.map(x=>'"'+safeCell(x).replaceAll('"','""')+'"').join(',')).join('\r\n')
+}
+return {solve,inspect,obj,stl,csv,normal,upgrade,parseDesign,readDesign,safeCell,part,demo,rot,valid}
+})()
+
+const $=id=>document.getElementById(id),canvas=$('c'),ctx=canvas.getContext('2d')
+let d=K.demo(),id=3,bs,undo=[],redo=[],yaw=14,tilt=34,zoom=1,picks=[],drag=null
+const cur=()=>d.parts.find(p=>p.id===id),snap=()=>JSON.stringify([d,id])
+function record(old){if(old===snap())return;undo.push(old);if(undo.length>100)undo.shift();redo=[]}
+function change(fn){invalidate();let old=snap();try{fn();K.valid(d);record(old)}catch(e){[d,id]=JSON.parse(old);alert(e.message)}refresh()}
+function travel(from,to){invalidate();if(!from.length)return;to.push(snap());[d,id]=JSON.parse(from.pop());refresh()}
+$('undo').onclick=()=>travel(undo,redo);$('redo').onclick=()=>travel(redo,undo)
+function select(n){invalidate();id=n;refresh()}
+function measure(){
+ let p=bs.find(b=>b.id===id),q=bs.find(b=>b.id===+$('target').value)
+ $('distance').textContent=q?Math.hypot(...p.center.map((v,i)=>v-q.center[i])).toFixed(3)+' mm':''
+}
+$('target').onchange=measure
+function refresh(){
+ const dest=$('target'),previous=+dest.value
+ dest.replaceChildren()
+ dest.add(new Option('比較部品を選択',0))
+ for(let item of d.parts)if(item.id!==id)dest.add(new Option('#'+item.id+' '+item.role,item.id))
+ dest.value=d.parts.some(item=>item.id===previous&&previous!==id)?previous:0
+ const p=cur()
+ $('count').textContent='部品表　'+d.parts.length+' / 24'
+ $('list').replaceChildren()
+ for(let b of d.parts){
+ let e=document.createElement('button'),i=document.createElement('i')
+ i.style.background=b.color;e.append(i,(b.parent?'↳ ':'')+'#'+b.id+' '+b.role)
+ e.className=b===p?'sel':'';e.onclick=()=>select(b.id);$('list').append(e)
+ }
+ $('name').textContent='#'+id+'　'+p.role+'　/　'+(p.parent?'親 #'+p.parent:'独立')
+ $('del').disabled=d.parts.length===1||d.parts.some(b=>b.parent===id)
+ $('add').disabled=$('root').disabled=d.parts.length>=24
+ let form=$('form');form.replaceChildren();form.oninput=invalidate;form.onsubmit=e=>e.preventDefault()
+ function row(){let r=document.createElement('div');r.className='row';form.append(r);return r}
+ function field(r,label,key,k,type='number'){
+ let l=document.createElement('label'),e=document.createElement('input');l.textContent=label;l.append(e);r.append(l)
+ e.type=type;e.step='any';e.value=k===undefined?p[key]:p[key][k]
+ e.onchange=()=>change(()=>{let v=type==='number'?e.valueAsNumber:e.value;if(k===undefined)p[key]=v;else p[key][k]=v;if(key==="size"&&k===0&&p.shape!=="box"){p.size[1]=v;if(p.shape==="sphere")p.size[2]=v}})
+ return e
+ }
+ let r=row();field(r,'役割','role',undefined,'text').maxLength=24;field(r,'色','color',undefined,'color')
+ let l=document.createElement('label');l.textContent='親部品（登録済みの前の部品）';let s=document.createElement('select');s.add(new Option('独立','0'))
+ for(let b of d.parts){if(b===p)break;s.add(new Option('#'+b.id+' '+b.role,b.id))}
+ s.value=p.parent;s.onchange=()=>change(()=>{p.parent=+s.value;if(!p.parent)p.pin=[0,0]});l.append(s);form.append(l)
+ function triple(key,names){let r=row();names.forEach((n,i)=>field(r,n,key,i))}
+ let shape=document.createElement('select')
+ for(let [v,n] of Object.entries({box:'直方体',cylinder:'円柱',sphere:'球',cone:'円すい'}))shape.add(new Option(n,v))
+ shape.value=p.shape;shape.id='shape';shape.onchange=()=>change(()=>{p.shape=shape.value;if(p.shape!=='box')p.size[1]=p.size[0];if(p.shape==='sphere')p.size[2]=p.size[0]})
+ l=document.createElement('label');l.textContent='形状';l.append(shape);form.append(l)
+ if(p.shape==='box')triple('size',['寸法 X','寸法 Y','寸法 Z'])
+ else {r=row();field(r,'直径','size',0);if(p.shape!=='sphere')field(r,'高さ','size',2)}
+ triple('at',p.parent?['親軸 X','親軸 Y','基準間隔']:['中心 X','中心 Y','中心 Z'])
+ if(p.parent)triple('pin',['子の軸 X','子の軸 Y'])
+ r=row();for(let [key,n] of [['rx','回転 X'],['ry','回転 Y'],['angle','回転 Z']])field(r,n,key).id=key
+ r=row();field(r,'Z 下限','min');field(r,'Z 上限','max')
+ $('joint').value=p[$('axis').value];update()
+}
+function update(){
+ bs=K.solve(d);measure();let b=bs.find(p=>p.id===id),r=K.inspect(bs)
+ $('read').textContent='XYZ　'+b.center.map(x=>x.toFixed(2)).join(' / ')+' mm ｜部品Z軸の世界方向 '+b.m[2].map(v=>v.toFixed(2)).join(' / ')
+ $('summary').textContent=r.issues.length?'要確認 '+r.issues.length+' 件':'✓ 指摘なし'
+ $('summary').className=r.issues.length?'':'ok'
+ $('touch').textContent=r.touch.join('　')||'なし';$('issues').textContent=r.issues.join('\n')
+ let key=$('axis').value;$('deg').textContent=b[key]+'°'+(key==='angle'?' （'+b.min+' ～ '+b.max+'°）':'')
+ $('undo').disabled=!undo.length;$('redo').disabled=!redo.length;draw()
+}
+$('axis').onchange=refresh;let before
+$('joint').oninput=e=>{invalidate();before??=snap();let key=$('axis').value;cur()[key]=+e.target.value;$(key).value=cur()[key];update()}
+$('joint').onchange=()=>{if(before)record(before);before=null;update()}
+$('explode').oninput=()=>draw()
+function add(child){
+ change(()=>{let n=1;while(d.parts.some(b=>b.id===n))n++
+ d.parts.push(K.part(n,'ブロック','#9272d9',[20,20,16],child?id:0,child?[0,0,0]:[-80,0,0]));id=n})
+}
+$('add').onclick=()=>add(true);$('root').onclick=()=>add(false)
+$('del').onclick=()=>change(()=>{let parent=cur().parent;d.parts=d.parts.filter(b=>b.id!==id);id=parent||d.parts[0].id})
+$('reset').onclick=()=>{change(()=>{d=K.demo();id=3});$('explode').value=0;view(14,34)}
+let epoch=0,staged=null
+function invalidate(){
+ epoch++;staged=null;$('commit').disabled=true;$('pending').hidden=true;$('note').textContent=''
+}
+function statusText(s){$('pending').hidden=false;$('note').textContent=s}
+$('clear').onclick=invalidate
+$('load').onclick=()=>{invalidate();$('file').value='';$('file').click()}
+$('file').oncancel=invalidate
+$('file').onchange=async e=>{
+ invalidate()
+ const ticket=epoch,f=e.target.files[0];e.target.value=''
+ if(!f)return
+ statusText('検証中…')
+ try{
+ const data=await K.readDesign(f)
+ if(ticket!==epoch)return
+ const checks=K.inspect(K.solve(data))
+ staged={ticket,data}
+ statusText(f.name+' ｜ '+data.parts.length+' 部品 ｜ 幾何の指摘 '+checks.issues.length+' 件 ｜ 確定すると現在の設計を置き換えます。')
+ $('commit').disabled=false
+ }catch(err){if(ticket===epoch)statusText('読込失敗　形式・文字コード・サイズ・重複項目を確認してください。')}
+}
+$('commit').onclick=()=>{
+ if(!staged||epoch!==staged.ticket)return
+ const data=staged.data
+ change(()=>{d=data;id=d.parts[0].id})
+ zoom=1;draw()
+}
+for(let t of ['json','obj','csv','stl','single'])$(t).onclick=()=>{
+ let a=document.createElement('a');a.download=t==='single'?'PINK-03b-P'+id+'.stl':'PINK-03b.'+t
+ a.href=URL.createObjectURL(new Blob([t==='single'?K.stl(bs.filter(p=>p.id===id)):t==='json'?JSON.stringify(d,null,2):K[t](bs)],{type:'application/octet-stream'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function view(y,t){yaw=y;tilt=t;zoom=1;draw()}
+$('iso').onclick=()=>view(14,34);$('topview').onclick=()=>view(0,90);$('front').onclick=()=>view(0,0)
+function scale(v){zoom=Math.min(6,Math.max(.25,zoom*v));draw()}
+$('plus').onclick=()=>scale(1.2);$('minus').onclick=()=>scale(1/1.2);$('fit').onclick=()=>scale(1/zoom)
+canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY>0?.9:1.1)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,tilt]}
+canvas.onpointercancel=()=>drag=null
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.5;tilt=Math.max(-90,Math.min(90,drag[3]+(e.clientY-drag[1])*.5));draw()}
+canvas.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4){
+ let n=picks[Math.floor(e.offsetY*canvas.height/canvas.clientHeight)*canvas.width+Math.floor(e.offsetX*canvas.width/canvas.clientWidth)]
+ if(n)select(n)
+}drag=null}
+function draw(){
+ let W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return
+ let ratio=Math.min(1.5,1000/Math.max(W,H)),w=canvas.width=Math.round(W*ratio),h=canvas.height=Math.round(H*ratio)
+ let gap=+$('explode').value
+ $('mm').textContent=gap+' mm / 段'
+ $('status').textContent=(gap?'分解表示':'組立表示')+'　'+Math.round(zoom*100)+'%　/　選択 #'+id
+ function project([x,y,z]){let [u,v]=K.rot(x,y,yaw),[a,b]=K.rot(v,z,tilt);return [u,-b,-a]}
+ let parts=bs.map(b=>b.vertices.map(([x,y,z])=>project([x,y,z+gap*b.level])))
+ let all=parts.flat(),xs=all.map(v=>v[0]),ys=all.map(v=>v[1]),x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(...xs)-x,dy=Math.max(...ys)-y
+ let s=.78*zoom*Math.min(w/dx,h/dy)
+ let screen=([u,v,z])=>[(u-x-dx/2)*s+w/2,(v-y-dy/2)*s+h/2,z]
+ let img=ctx.createImageData(w,h),buf=img.data,depth=new Float64Array(w*h).fill(-Infinity)
+ picks=new Uint32Array(w*h)
+ for(let [i,vs] of parts.entries()){
+ let b=bs[i],rgb=b.color.slice(1).match(/../g).map(v=>parseInt(v,16)),points=vs.map(screen)
+ for(let f of b.faces){
+ let [A,B,D]=f.map(k=>points[k]),C=D,u=B[0]-A[0],v=B[1]-A[1],r=D[0]-A[0],t=D[1]-A[1],det=u*t-v*r
+ if(det>=-1e-8)continue
+ let left=Math.max(0,Math.ceil(Math.min(A[0],B[0],C[0],D[0]))),right=Math.min(w-1,Math.floor(Math.max(A[0],B[0],C[0],D[0])))
+ let low=Math.max(0,Math.ceil(Math.min(A[1],B[1],C[1],D[1]))),high=Math.min(h-1,Math.floor(Math.max(A[1],B[1],C[1],D[1])))
+ let n=project(K.normal(b,f)),light=.63+.42*Math.max(0,-.38*n[0]-.7*n[1]+.6*n[2]),col=rgb.map(c=>c*light)
+ let ex=Math.abs(det)/Math.hypot(r,t),ey=Math.abs(det)/Math.hypot(u,v)
+ for(let Y=low;Y<=high;Y++)for(let X=left;X<=right;X++){
+ let a=((X-A[0])*t-(Y-A[1])*r)/det,c=((Y-A[1])*u-(X-A[0])*v)/det
+ if(a< -1e-8||c< -1e-8||a+c>1.00000001)continue
+ let z=A[2]+a*(B[2]-A[2])+c*(D[2]-A[2]),k=Y*w+X
+ if(z<depth[k])continue
+ depth[k]=z;picks[k]=b.id
+ let color=col
+ buf[4*k]=color[0];buf[4*k+1]=color[1];buf[4*k+2]=color[2];buf[4*k+3]=255
+ }
+ }
+ }
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+ let i=y*w+x,k=picks[i];if(k&&(picks[i-1]!==k||picks[i+1]!==k||picks[i-w]!==k||picks[i+w]!==k))buf.set(k===id?[180,18,80]:[46,56,82],4*i)
+ }
+ ctx.putImageData(img,0,0)
+ ctx.scale(ratio,ratio);ctx.lineWidth=2;ctx.font='bold 11px system-ui'
+ for(let [i,p] of [[1,0,0],[0,1,0],[0,0,1]].entries()){
+ let [a,b]=project(p);ctx.strokeStyle=ctx.fillStyle=['#c92b63','#008678','#415cbc'][i];ctx.beginPath();ctx.moveTo(44,H-46);ctx.lineTo(44+26*a,H-46+26*b);ctx.stroke();ctx.fillText('XYZ'[i],40+36*a,H-42+36*b)
+ }
+}
+refresh();new ResizeObserver(draw).observe(canvas)
+</script></html>
+
+
