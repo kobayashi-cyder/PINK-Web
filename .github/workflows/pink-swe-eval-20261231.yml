@@ -1,0 +1,115 @@
+name: PINK SWE-bench Verified development-only evaluation
+on:
+  push:
+    branches: [pink-swe-eval-20261231]
+    paths: ['.github/workflows/pink-swe-eval-20261231.yml', 'swe-eval/predictions.jsonl']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pink-swe-eval-20261231-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    if: github.ref == 'refs/heads/pink-swe-eval-20261231'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        instance: [astropy__astropy-12907, astropy__astropy-13033]
+    env:
+      INSTANCE: ${{ matrix.instance }}
+      RUN_ID: pink-dev-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.instance }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_DATASETS_DISABLE_PROGRESS_BARS: '1'
+      PYTHONUNBUFFERED: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify fixed inputs and install pinned official harness
+        id: setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$RUNNER_TEMP/pink-verified"
+          mkdir -p "$work"
+          printf '%s  %s\n' f899a1df22113500ff700f8c4140e9c6a6256b47f68fc456d1d13eb3b255e213 "$GITHUB_WORKSPACE/swe-eval/predictions.jsonl" | sha256sum -c -
+          df -h "$RUNNER_TEMP"
+          docker version --format '{{.Server.Version}}'
+          python3 -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip download --only-binary=:all: --no-deps swebench==4.1.0 -d "$work"
+          printf '%s  %s\n' 1243776f720047cc9e20a427f7a52b75c13a07abda6154fb60fe77f82ec8af57 "$work/swebench-4.1.0-py3-none-any.whl" | sha256sum -c -
+          "$work/venv/bin/python" -m pip install "$work/swebench-4.1.0-py3-none-any.whl" 'datasets==3.6.0' 'docker==7.1.0'
+          "$work/venv/bin/python" -c 'import importlib.metadata as m; assert m.version("swebench")=="4.1.0"; print("swebench",m.version("swebench"))'
+          curl --fail --location --silent --show-error --max-time 120 -o "$work/verified.parquet" 'https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified/resolve/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/data/test-00000-of-00001.parquet'
+          printf '%s  %s\n' a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd "$work/verified.parquet" | sha256sum -c -
+          "$work/venv/bin/python" - <<'PY'
+          import hashlib, json, os, pathlib
+          import pyarrow.parquet as pq
+          p=pathlib.Path(os.environ['RUNNER_TEMP'])/'pink-verified'
+          instance=os.environ['INSTANCE']
+          expected={'astropy__astropy-12907':('d16bfe05a744909de4b27f5875fe0d4ed41ce607','67d13e046d394909447f43e1c0e2f6ed8b94cff58262bbe7af280e4f4b40ff4f'), 'astropy__astropy-13033':('298ccb478e6bf092953bca67a3d29dc6c35f6752','ae3efc48ed0c65012890ba7520c0959df51215fa86b35b0f57abeac0db53fc98')}
+          preds=[json.loads(line) for line in (pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'swe-eval/predictions.jsonl').read_text().splitlines()]
+          assert len(preds)==2 and {x['instance_id'] for x in preds}==set(expected)
+          pred=next(x for x in preds if x['instance_id']==instance)
+          assert set(pred)=={'instance_id','model_name_or_path','model_patch'} and hashlib.sha256(pred['model_patch'].encode()).hexdigest()==expected[instance][1]
+          # Only the official harness consumes evaluation tests/labels; never decode the gold patch or hints.
+          cols=['repo','instance_id','base_commit','version','environment_setup_commit','test_patch','FAIL_TO_PASS','PASS_TO_PASS','problem_statement','created_at']
+          assert pq.ParquetFile(p/'verified.parquet').metadata.num_rows==500
+          rows=pq.read_table(p/'verified.parquet',columns=cols,filters=[('instance_id','=',instance)]).to_pylist()
+          assert len(rows)==1 and rows[0]['repo']=='astropy/astropy' and rows[0]['base_commit']==expected[instance][0]
+          (p/'instance.json').write_text(json.dumps(rows))
+          (p/'one-prediction.jsonl').write_text(json.dumps(pred)+'\n')
+          print('Verified pinned instance:',instance,'base',expected[instance][0], 'patch SHA',expected[instance][1])
+          PY
+      - name: Run one instance using official SWE-bench harness
+        id: evaluation
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/pink-verified"
+          cd "$work"
+          # Raw harness log and evaluation test material remain in ephemeral runner only.
+          set +e
+          timeout --kill-after=20s 36m "$work/venv/bin/python" -m swebench.harness.run_evaluation --dataset_name "$work/instance.json" --split test --predictions_path "$work/one-prediction.jsonl" --instance_ids "$INSTANCE" --max_workers 1 --run_id "$RUN_ID" --cache_level instance --clean False --timeout 1200 > "$work/harness.log" 2>&1
+          code=$?
+          set -e
+          printf '%s\n' "$code" > "$work/harness-exit"
+          echo "Harness exit status: $code (raw test material withheld; see summary)"
+      - name: Read official report and publish aggregate only
+        if: always()
+        shell: bash
+        env:
+          SETUP_OUTCOME: ${{ steps.setup.outcome }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib
+          w=pathlib.Path(os.environ['RUNNER_TEMP'])/'pink-verified'; inst=os.environ['INSTANCE']
+          result='ERROR'; reason='setup failure or missing official report'; stats={}; official_resolved=None
+          exitcode=(w/'harness-exit').read_text().strip() if (w/'harness-exit').is_file() else 'none'
+          reports=list(w.glob(f'logs/run_evaluation/{os.environ["RUN_ID"]}/**/{inst}/report.json'))
+          if len(reports)==1:
+              try:
+                  a=json.loads(reports[0].read_text())[inst]
+                  if type(a['resolved']) is bool and a.get('patch_successfully_applied') is True:
+                      official_resolved=a['resolved']; result='RESOLVED' if official_resolved else 'UNRESOLVED'; reason='official harness report'
+                      for key in ('FAIL_TO_PASS','PASS_TO_PASS'):
+                          v=a.get('tests_status',{}).get(key,{})
+                          if isinstance(v.get('success'),list) and isinstance(v.get('failure'),list):stats[key]={'passed':len(v['success']),'failed':len(v['failure'])}
+                  else: reason='official report says patch/test execution not successful'
+              except (KeyError,ValueError,TypeError,OSError):reason='invalid official report'
+          elif exitcode in ('124','137'):reason='harness timed out'
+          elif os.environ.get('SETUP_OUTCOME')=='success':reason='official report absent (image/build/runner/test error)'
+          summary={'instance_id':inst,'status':result,'official_resolved':official_resolved,'reason':reason,'harness_exit':exitcode,'harness_version':'4.1.0','dataset_revision':'c104f840cc67f8b6eec6f759ebc8b2693d585d4a','dataset_sha256':'a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd','development_subset_only':True,'test_counts':stats}
+          print(json.dumps(summary,sort_keys=True))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              out.write(f'### {inst}: {result}\n\nDevelopment-only; not a 500-instance benchmark score.\n\n')
+              out.write('```json\n'+json.dumps(summary,indent=2,sort_keys=True)+'\n```\n')
+          if result=='ERROR':raise SystemExit(1)
+          PY
