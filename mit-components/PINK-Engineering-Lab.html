@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-vxexH6XAt32LK9ma0ptVJHZ6eTbnhXSVBA1eNvwnvhY='; style-src 'sha256-V5eZbj32+SynJ9sSDvW1jyW53VHcaAqXwvIHmrrokyM='; script-src-attr 'none'; style-src-attr 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; img-src data:;">
+<title>PINK Engineering Lab | ソフトウェアエンジニアリング</title>
+<style>:root{color-scheme:light;--bg:#fdf7fa;--ink:#2b2430;--muted:#645b69;--pink:#92375a;--dark:#67223f;--rose:#fbe7ef;--line:#e7d4df;--white:#fff;--green:#216344;--greenbg:#e8f5ed;--red:#a52745;--redbg:#fce9ef;--amber:#725414;--amberbg:#fff5d7;--code:#261f2e;--codefg:#f1eaf4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid transparent;font-weight:700;transition:background .12s,box-shadow .12s;line-height:1.3}
+button:disabled{cursor:not-allowed;opacity:.48}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,pre:focus-visible{outline:3px solid #a7507b;outline-offset:3px}
+.skip{position:absolute;top:-80px;left:10px;color:var(--dark);background:white;padding:10px;z-index:50}
+.skip:focus{top:5px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:10px clamp(14px,5vw,66px);border-bottom:1px solid var(--line);background:#fff}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:40px;height:40px;display:grid;place-items:center;background:var(--pink);color:white;font-weight:850;font-size:24px;border-radius:14px;box-shadow:0 4px 10px #92375a24}
+.brand strong{font-size:17px;color:var(--dark);letter-spacing:.13em;display:block;line-height:1.1}
+.brand span{display:block;font-size:12px;color:var(--muted);font-weight:650;white-space:nowrap}
+.labels{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.pill{display:inline-flex;gap:6px;align-items:center;font-weight:700;font-size:12px;color:#2c6448;background:#edf8f0;border:1px solid #c6e4d0;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pill i{display:inline-block;background:#49956b;width:7px;height:7px;border-radius:50%}
+.pill.quiet{background:var(--rose);color:var(--dark);border-color:#e8c5d5}
+main{max-width:1240px;padding:0 clamp(12px,3.4vw,36px) 42px;margin:auto}
+.hero{display:grid;grid-template-columns:1.3fr .75fr;gap:30px;align-items:center;padding:36px 0 28px}
+.eyebrow{margin:0;color:var(--pink);font-size:11px;font-weight:850;letter-spacing:.15em}
+h1{font-size:clamp(30px,4.4vw,51px);line-height:1.14;margin:10px 0 12px;letter-spacing:-.035em}
+h1 em{color:var(--pink);font-style:normal}
+.lead{max-width:680px;margin:0;color:#554d5b;font-size:16px}
+.herofoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+.herofoot span{font-size:12px;color:var(--dark);font-weight:700;border:1px solid #e4c2d1;border-radius:10px;padding:5px 10px;background:#fff}
+.hero-card{background:linear-gradient(145deg,#f8e7f1,#fff);border:1px solid #e9cedb;padding:20px;border-radius:18px;box-shadow:0 8px 28px #6d37570c}
+.hero-label{font-size:13px;font-weight:800;color:var(--dark);margin-bottom:8px}
+.hero-row{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ebd5e1;font-size:14px}
+.hero-row b{color:var(--pink);font-size:12px}
+.hero-row span{font-weight:700}
+.hero-row small{color:var(--muted);font-size:11px}
+.hero-note{margin:9px 0 0;font-size:11px;color:#66535f}
+.scope{padding:12px 15px;border:1px solid var(--line);border-left:4px solid var(--pink);border-radius:10px;background:#fff;font-size:13px;color:var(--muted);margin-bottom:26px}
+.scope strong{color:var(--dark)}
+.section-head{display:flex;justify-content:space-between;gap:10px;align-items:end;margin-bottom:12px}
+.section-head h2{margin:1px 0 0;font-size:24px;letter-spacing:-.02em}
+.small{font-size:12px;color:var(--muted);margin:7px 0;overflow-wrap:anywhere}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.case{min-width:0;text-align:left;background:#fff;border-color:var(--line);padding:12px;display:flex;flex-direction:column;gap:4px;min-height:94px;color:var(--ink)}
+.case:hover:not(:disabled){border-color:var(--pink)}
+.case[aria-pressed="true"]{background:#fdf0f5;border:2px solid var(--pink);padding:11px;box-shadow:0 2px 10px #92375a19}
+.case .case-num{font-size:11px;color:var(--pink);font-weight:850;letter-spacing:.1em}
+.case strong{font-size:15px;line-height:1.25}
+.case small{font-weight:500;color:var(--muted);font-size:11px;line-height:1.35}
+.work-grid{display:grid;grid-template-columns:minmax(280px,.83fr) minmax(0,1.37fr);gap:16px;align-items:start}
+.left,.right{display:flex;flex-direction:column;gap:15px;min-width:0}
+.card{background:white;border-radius:16px;border:1px solid var(--line);padding:16px;min-width:0;box-shadow:0 4px 15px #50273e08}
+.card-title{display:flex;gap:10px;align-items:start;margin-bottom:14px}
+.index{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--rose);color:var(--dark);font-size:13px;font-weight:850}
+.card-title h3{font-size:17px;line-height:1.25;margin:0;color:#3b2636}
+.card-title p{font-size:12px;color:var(--muted);margin:3px 0 0}
+label{font-weight:650;font-size:13px}
+textarea{resize:vertical;width:100%;padding:10px 11px;border:1px solid #c9a9bd;border-radius:10px;background:#fffdfd;color:var(--ink);min-height:108px;margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.buttons button{padding:10px 12px;flex:1;min-width:0}
+.buttons.slim{margin-top:7px}
+.buttons.slim button{min-height:36px;font-size:12px;padding:7px}
+.buttons.stacked{display:grid;grid-template-columns:1fr;margin-top:0}
+.primary{color:white;background:var(--pink);border-color:var(--pink)}
+.primary:hover:not(:disabled){background:var(--dark)}
+.primary span{margin-left:8px}
+.secondary{color:var(--dark);background:#fff5f8;border-color:#dfbdcf}
+.secondary:hover:not(:disabled){background:#f9dbe8}
+.ghost{color:var(--muted);background:#fff;border-color:var(--line)}
+.ghost:hover:not(:disabled){background:#f7edf2}
+.help{margin-top:11px;font-size:12px;color:var(--muted);border-top:1px solid #f0e3ea;padding-top:8px}
+.help summary{cursor:pointer;color:var(--dark);font-weight:700;min-height:30px}
+.help p{margin:7px 0}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0e5eb}
+.steps li b{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:#f3edf1;color:#6d5c68;font-size:11px}
+.steps li strong{font-size:13px}
+.steps li span{font-size:11px;color:var(--muted);border-radius:8px;padding:2px 6px}
+.steps li.done b,.steps li.done span{background:var(--greenbg);color:var(--green)}
+.steps li.current b,.steps li.current span{background:var(--rose);color:var(--dark)}
+.steps li.hold b,.steps li.hold span{background:var(--amberbg);color:var(--amber)}
+.status{margin-top:12px;padding:10px 12px;border-radius:10px;color:var(--dark);background:#fcf1f6;font-size:13px;overflow-wrap:anywhere}
+.status.hold{color:var(--amber);background:var(--amberbg)}
+.status.good{color:var(--green);background:var(--greenbg)}
+.confirm-box{padding:12px;margin-top:14px;background:#faf3f7;border:1px solid var(--line);border-radius:12px}
+.check-label{display:flex;align-items:start;gap:8px;font-size:12px;color:var(--ink);font-weight:600}
+.check-label input{width:20px;height:20px;accent-color:var(--pink);flex:none;margin:0}
+.confirm-box button{width:100%;margin-top:10px;padding:9px}
+.foot{margin-bottom:0}
+.summary-card{background:linear-gradient(160deg,#fff 62%,#fef1f6)}
+.scores{display:grid;grid-template-columns:1fr 30px 1fr;align-items:center;border:1px solid var(--line);background:white;border-radius:13px;padding:15px 9px}
+.scores>div:not(.arrow){text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}
+.scores small,.metrics small{color:var(--muted);font-size:12px;font-weight:650}
+.scores strong{font-size:clamp(29px,4.3vw,45px);letter-spacing:-.05em;line-height:1.12;color:var(--dark);font-variant-numeric:tabular-nums}
+.scores>div:last-child strong{color:var(--green)}
+.scores span{font-size:11px;color:var(--muted)}
+.arrow{text-align:center;color:var(--pink);font-size:25px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.metrics>div{padding:7px;text-align:center;border:1px solid var(--line);border-radius:9px;background:#fff}
+.metrics strong{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.graph{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:2px 0 12px;padding:10px;background:#faf4f8;border-radius:10px}
+.node{font-size:12px;padding:7px 9px;border:1px solid #d5b4c6;border-radius:9px;background:white;font-weight:700;overflow-wrap:anywhere;max-width:100%}
+.node.target{border:2px solid var(--pink);background:#fff5f9}
+.edge{font-size:17px;color:var(--pink);font-weight:800}
+.file-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:#6b5362;padding:7px 0;overflow-wrap:anywhere}
+.file-head span:last-child{font-size:10px;background:var(--rose);padding:2px 6px;border-radius:7px;flex:none}
+pre{margin:0 0 10px;white-space:pre;overflow:auto;max-width:100%;background:var(--code);color:var(--codefg);padding:12px;border-radius:9px;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.diff{min-height:66px;color:#f3d9e7}
+.diff .minus{color:#ffa8b5}
+.diff .plus{color:#a6e4b8}
+.divider{border-top:1px solid #f0e1e9;margin:13px 0}
+h4{font-size:14px;margin:5px 0 7px;color:#493045}
+.plan{font-size:13px;color:var(--muted);padding-left:20px;margin:0 0 13px}
+.plan li{margin-bottom:4px}
+.progress{display:flex;gap:9px;align-items:center;margin-bottom:10px}
+progress{width:100%;flex:1;min-width:0;height:10px;accent-color:var(--pink)}
+.progress span{font-size:11px;color:var(--muted);white-space:nowrap}
+.testlist{display:grid;gap:7px}
+.testrow{border:1px solid var(--line);border-radius:10px;padding:9px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.testrow p{font-size:12px;font-weight:700;margin:0;overflow-wrap:anywhere}
+.testrow small{font-size:11px;color:var(--muted);display:block;overflow-wrap:anywhere}
+.tags{display:flex;gap:4px;align-items:center}
+.tag{font-size:10px;padding:3px 6px;border-radius:7px;color:#5d515b;background:#eee8ed;white-space:nowrap;font-weight:700}
+.tag.pass{color:var(--green);background:var(--greenbg)}
+.tag.fail{color:var(--red);background:var(--redbg)}
+.empty{font-size:12px;color:var(--muted);background:#faf3f7;border-radius:9px;padding:12px;margin:0}
+.comparison{margin:32px 0 0}
+.comparison h2{font-size:22px;margin:2px 0 12px}
+.comparison-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.comparison-grid article{background:#fff;padding:13px;border:1px solid var(--line);border-radius:12px}
+.comparison h3{font-size:14px;color:var(--dark);margin:0 0 4px}
+.comparison p{font-size:13px;color:var(--muted);margin:0}
+footer{border-top:1px solid var(--line);padding:18px clamp(12px,4vw,38px);font-size:12px;color:var(--muted);max-width:1240px;margin:auto}
+footer strong{color:var(--dark)}
+footer summary{cursor:pointer;color:var(--dark);margin:9px 0}
+footer pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px}
+footer p{margin:4px 0}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:16px;padding:24px 0 18px}.hero-card{display:none}.cases{grid-template-columns:1fr 1fr}.work-grid{grid-template-columns:1fr}.summary-card{order:0}.section-head{align-items:start;flex-direction:column;gap:2px}.comparison-grid{grid-template-columns:1fr}.scope{margin-bottom:18px}.herofoot{margin-top:12px}}
+@media(max-width:380px){.top{padding:9px 11px}.brand{gap:7px}.mark{width:34px;height:34px;border-radius:10px;font-size:20px}.brand span{font-size:11px}.labels .quiet{display:none}.pill{font-size:10px;padding:3px 6px}.card{padding:12px}.testrow{grid-template-columns:1fr}.tags{justify-content:start}.cases{gap:7px}.case{padding:9px;min-height:80px}.case[aria-pressed="true"]{padding:8px}.case strong{font-size:14px}.scores{padding:10px 4px}.metrics{gap:4px}.metrics>div{padding:6px 3px}.section-head h2{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+footer a{color:var(--dark);text-underline-offset:3px}
+</style>
+</head>
+<body>
+<a class="skip" href="#workbench">実験台に移動</a>
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">P</div><div><strong>PINK</strong><span>Engineering Lab</span></div></div><div class="labels"><span class="pill"><i></i>端末内・通信なし</span><span class="pill quiet">公開研究デモ</span></div></header>
+<main>
+<section class="hero" aria-labelledby="title">
+ <div><p class="eyebrow">SOFTWARE ENGINEERING / 01</p><h1 id="title">要件から差分へ。<br><em>テストで確かめる。</em></h1><p class="lead">壊れた条件を見つけ、関連する処理を追い、修正候補を検証する。PINKの開発工程を、4つの合成課題で手を動かして体験できます。</p><div class="herofoot"><span>4つの実験</span><span>安全な限定AST</span><span>確認してから保存</span></div></div>
+ <div class="hero-card"><div class="hero-label">信頼できる修正の流れ</div><div class="hero-row"><b>01</b><span>何を直す？</span><small>要件を固定</small></div><div class="hero-row"><b>02</b><span>どこを直す？</span><small>依存・候補</small></div><div class="hero-row"><b>03</b><span>本当に直った？</span><small>前後・回帰</small></div><div class="hero-row"><b>04</b><span>採用する？</span><small>明示確認</small></div><p class="hero-note">テスト未実行は未測定。正解数を先に決めない。</p></div>
+</section>
+<div class="scope"><strong>このページの範囲</strong>　独自の合成コード専用です。外部リポジトリや任意コードの実行、正式SWE-benchの採点、PINK Fullの機能は含みません。</div>
+<section id="workbench" aria-labelledby="lab-head">
+ <div class="section-head"><div><p class="eyebrow">SELECT AN EXPERIMENT</p><h2 id="lab-head">実験を選ぶ</h2></div><span class="small">切り替えると未確認の候補を破棄します。</span></div>
+ <div id="caseList" class="cases" role="group" aria-label="合成課題"></div>
+ <div class="work-grid">
+  <div class="left">
+   <section class="card" aria-labelledby="request-head">
+    <div class="card-title"><span class="index">01</span><div><h3 id="request-head">要件を入力</h3><p>例文・限定自然文・型付きJSONに対応</p></div></div>
+    <label for="request">修復の指示</label><textarea id="request" rows="4" maxlength="600" spellcheck="false" autocomplete="off"></textarea>
+    <div class="buttons slim"><button id="example" class="secondary" type="button">例文を入れる</button><button id="typed" class="secondary" type="button">型付きJSON</button></div>
+    <details class="help"><summary>入力できる形式と理由</summary><p id="helpText"></p><p>引用・否定・複合要求・未知の目的は保留になります。入力コードを実行することはありません。</p></details>
+    <div class="buttons"><button id="analyze" class="primary" type="button">要件・関連コードを解析 <span aria-hidden="true">→</span></button><button id="reset" class="ghost" type="button">初期化</button></div>
+   </section>
+   <section class="card" aria-labelledby="steps-head">
+    <div class="card-title"><span class="index">02</span><div><h3 id="steps-head">工程の進み具合</h3><p>状態は実際の結果に連動します</p></div></div>
+    <ol id="steps" class="steps" aria-live="polite"></ol>
+    <div id="status" class="status" role="status" aria-live="polite">要件の解析を始めてください。</div>
+   </section>
+   <section class="card" aria-labelledby="test-control">
+    <div class="card-title"><span class="index">03</span><div><h3 id="test-control">候補と検証</h3><p>確認前の候補は保存できません</p></div></div>
+    <div class="buttons stacked"><button id="generate" class="primary" type="button" disabled>修正候補を生成</button><button id="run" class="primary" type="button" disabled>自動テストを実行</button><button id="cancel" class="secondary" type="button" disabled>候補・テストを取消</button></div>
+    <div class="confirm-box"><label class="check-label"><input id="review" type="checkbox" disabled>結果と差分を確認しました。合成課題の差分として扱います。</label><button id="approve" class="primary" type="button" disabled>この候補を確定</button><p id="confirmState" class="small">未確定・未保存</p></div>
+    <div class="buttons"><button id="savePatch" class="secondary" type="button" disabled>差分 .patch</button><button id="saveReport" class="secondary" type="button" disabled>検証 .json</button></div><p class="small foot">明示ダウンロードのみ。元コードへの自動適用はありません。</p>
+   </section>
+  </div>
+  <div class="right">
+   <section class="card summary-card" aria-labelledby="score-head">
+    <div class="card-title"><span class="index">●</span><div><h3 id="score-head">検証結果</h3><p>前後のテストを同じ期待値で計算します</p></div></div>
+    <div class="scores"><div><small>修正前</small><strong id="beforeScore">—</strong><span id="beforeSub">未測定</span></div><div class="arrow" aria-hidden="true">→</div><div><small>修正候補</small><strong id="afterScore">—</strong><span id="afterSub">未測定</span></div></div>
+    <div class="metrics"><div><small>既存回帰</small><strong id="regScore">—</strong></div><div><small>負例拒否</small><strong id="negScore">—</strong></div><div><small>正式SWE</small><strong>未測定</strong></div></div>
+    <p id="scoreNote" class="small">候補生成後、自動テストを実行してください。</p>
+   </section>
+   <section class="card" aria-labelledby="graph-head">
+    <div class="card-title"><span class="index">04</span><div><h3 id="graph-head">コードと依存関係</h3><p>合成リポジトリを読み取り専用で表示</p></div></div>
+    <div id="graph" class="graph" aria-label="処理依存関係"></div><div id="files"></div>
+    <div class="divider"></div><h4>修正計画</h4><ol id="plan" class="plan"><li>要件解析後に表示します。</li></ol>
+    <h4>差分プレビュー</h4><pre id="diff" class="diff" tabindex="0">未生成</pre><p id="candidateNote" class="small">元コードは変更されません。</p>
+   </section>
+   <section class="card" aria-labelledby="results-head">
+    <div class="card-title"><span class="index">05</span><div><h3 id="results-head">自動テストの内訳</h3><p>要求・回帰・拒否を個別に観測</p></div></div>
+    <div id="testProgress" class="progress" role="progressbar" aria-label="テスト進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><progress id="progress" max="100" value="0"></progress><span id="progressText">未実行</span></div>
+    <div id="testRows" class="testlist"><p class="empty">結果はここに表示されます。未測定の状態は点数に含めません。</p></div>
+    <details class="help"><summary>採点方法</summary><p>期待値は合成課題ごとに固定し、候補を生成した後に独立のテスト集合を実行します。候補探索は別の少数例だけを用います。負例は拒否判定を別計算し、正式SWE得点にはしません。</p></details>
+   </section>
+  </div>
+ </div>
+</section>
+<section class="comparison"><p class="eyebrow">PUBLIC RESEARCH</p><h2>今回の公開デモで確認できること</h2><div class="comparison-grid"><article><h3>工程が見える</h3><p>要件、依存、候補、確認を一つの実験台に統合。工程が止まった理由を表示。</p></article><article><h3>数値で判断</h3><p>実テストの前後・回帰・拒否を別々に表示。期待値も確認できます。</p></article><article><h3>手元で完結</h3><p>単一HTML、外部ライブラリなし。明示確認後の差分と検証報告を保存できます。</p></article></div><p class="small">従来の公開カタログ・チャット・FLEXロードマップを置き換えない独立デモです。AI能力全般や他製品より優れているという主張ではありません。</p></section>
+</main>
+<footer><div><strong>PINK</strong> — Probing Ideas, Navigating Knowledge · <a href="./index.html">公開部品の一覧へ</a></div><details><summary>ライセンス・制約（MIT）</summary><pre id="license">MIT License
+
+Copyright (c) 2026 PINK Project (kobayashi-cyder)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details><p>限定研究デモ · 合成データのみ · 正式SWE-bench未測定 · 個人用Fullとは別</p></footer>
+<script>'use strict';
+// Public synthetic-only PINK Engineering Lab. No eval, network, storage, user source execution.
+(()=>{
+const $=id=>document.getElementById(id);
+const make=(tag,text='',cls='')=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const V=value=>({kind:'value',value}),E=code=>({kind:'error',code}),H=reason=>({kind:'hold',reason});
+const C=n=>({op:'const',value:n}),A=()=>({op:'arg'}),cmp=(operator,left,right)=>({op:'cmp',operator,left,right});
+const mul=(left,right)=>({op:'mul',left,right}),choose=(test,yes,no)=>({op:'if',test,yes,no});
+const call=name=>({op:'call',name,input:A()}),err=code=>({op:'throw',code});
+const fixture=(input,expected,group,label)=>({input,expected,group,label});
+const cases=[
+ {id:'boundary',title:'比較境界',subtitle:'条件式 · 以上と超過',icon:'≥',entry:'eligible',arg:'score',unit:'整数 0〜100',range:[0,100],file:'eligibility.py',
+  phrases:['70点以上なら合格に修正してください','70点ちょうども合格にして','70点以上を合格に修正'],
+  requirement:'70点以上を合格、70点未満は不合格。',example:'70 → true（旧 false）',
+  functions:[{name:'eligible',arg:'score',file:'eligibility.py',body:cmp('>',A(),C(70))}], mutation:'cmp',
+  search:[fixture(70,V(true),'要求','境界'),fixture(69,V(false),'回帰','下側'),fixture(71,V(true),'回帰','上側')],
+  tests:[fixture(70,V(true),'要求','70点ちょうど'),fixture(72,V(true),'要求','上側の合格'),fixture(100,V(true),'要求','上限'),fixture(69,V(false),'回帰','境界直前'),fixture(0,V(false),'回帰','下限'),fixture(45,V(false),'回帰','中間の不合格')]},
+ {id:'exception',title:'例外境界',subtitle:'入力検証 · 0件を拒否',icon:'!',entry:'quantity',arg:'count',unit:'整数 -100〜100',range:[-100,100],file:'quantity.py',
+  phrases:['数量が0以下なら例外に修正してください','0件も例外にして','数量0以下を拒否するように修正'],
+  requirement:'数量0以下は INVALID_QUANTITY、正の数量は値を返す。',example:'0 → INVALID_QUANTITY（旧 0）',
+  functions:[{name:'quantity',arg:'count',file:'quantity.py',body:choose(cmp('<',A(),C(0)),err('INVALID_QUANTITY'),A())}],mutation:'cmp',
+  search:[fixture(0,E('INVALID_QUANTITY'),'要求','ゼロ'),fixture(-1,E('INVALID_QUANTITY'),'回帰','負'),fixture(1,V(1),'回帰','正')],
+  tests:[fixture(0,E('INVALID_QUANTITY'),'要求','ゼロを拒否'),fixture(-7,E('INVALID_QUANTITY'),'回帰','負の数量'),fixture(-100,E('INVALID_QUANTITY'),'回帰','負の下限'),fixture(1,V(1),'回帰','最少の正数'),fixture(42,V(42),'回帰','正の数量'),fixture(100,V(100),'回帰','正の上限')]},
+ {id:'unit',title:'単位変換',subtitle:'値の変換 · cm → mm',icon:'×',entry:'millimetres',arg:'cm',unit:'整数 0〜1000 cm',range:[0,1000],file:'units.py',
+  phrases:['センチメートルをミリメートルに正しく変換してください','cmからmmを10倍に修正','1cmを10mmに修正してください'],
+  requirement:'整数cmをmmへ換算する。1cm＝10mm。0cmは0mm。',example:'1 → 10（旧 100）',
+  functions:[{name:'millimetres',arg:'cm',file:'units.py',body:mul(A(),C(100))}],mutation:'const',values:[0,1,2,5,10,20,100,1000],
+  search:[fixture(1,V(10),'要求','換算'),fixture(0,V(0),'回帰','ゼロ')],
+  tests:[fixture(1,V(10),'要求','1 cm'),fixture(2,V(20),'要求','2 cm'),fixture(13,V(130),'要求','13 cm'),fixture(57,V(570),'要求','57 cm'),fixture(1000,V(10000),'要求','1000 cm'),fixture(0,V(0),'回帰','原点')]},
+ {id:'call',title:'複数ファイル',subtitle:'依存 · 純粋な関数呼出',icon:'↗',entry:'fee',arg:'count',unit:'整数 0〜20',range:[0,20],file:'pricing.py',
+  phrases:['個数が3の時だけ料金7に修正してください','3個の場合の料金を7に修正','3個の料金を7にして'],
+  requirement:'個数3の時だけ料金7、その他は料金2。依存する判定関数は変更しない。',example:'3 → 7（旧 5）',
+  functions:[{name:'fee',arg:'count',file:'pricing.py',body:choose(call('eligible_count'),C(5),C(2))},{name:'eligible_count',arg:'count',file:'rules.py',body:cmp('===',A(),C(3))}],mutation:'const',values:[0,1,2,5,7,8,10],
+  search:[fixture(3,V(7),'要求','該当'),fixture(4,V(2),'回帰','対象外'),fixture(0,V(2),'回帰','ゼロ')],
+  tests:[fixture(3,V(7),'要求','該当個数'),fixture(0,V(2),'回帰','個数0'),fixture(1,V(2),'回帰','個数1'),fixture(2,V(2),'回帰','前の値'),fixture(4,V(2),'回帰','次の値'),fixture(20,V(2),'回帰','上限')]}
+];
+const clone=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function fmt(x){if(!x)return '未測定';return x.kind==='value'?String(x.value):x.kind==='error'?'例外: '+x.code:'保留: '+x.reason}
+const equal=(a,b)=>a?.kind===b?.kind&&(a.kind==='value'?Object.is(a.value,b.value):a.kind==='error'?a.code===b.code:a.reason===b.reason);
+function evaluate(c,program,input){
+ if(!Number.isSafeInteger(input)||input<c.range[0]||input>c.range[1])return H('整数・範囲外');
+ let steps=0;
+ function run(node,x,stack){
+  if(!node||++steps>64||stack.length>4)return H('限定AST上限');
+  const value=n=>run(n,x,stack);
+  switch(node.op){
+   case 'arg':return V(x);
+   case 'const':return Number.isSafeInteger(node.value)?V(node.value):H('定数範囲外');
+   case 'throw':return node.code==='INVALID_QUANTITY'?E(node.code):H('未対応例外');
+   case 'if':{const cond=value(node.test);return cond.kind==='value'&&typeof cond.value==='boolean'?value(cond.value?node.yes:node.no):H('条件不明')}
+   case 'cmp':{const a=value(node.left),b=value(node.right);if(a.kind!=='value'||b.kind!=='value'||typeof a.value!=='number'||typeof b.value!=='number')return H('比較型不明');
+    switch(node.operator){case '>':return V(a.value>b.value);case '>=':return V(a.value>=b.value);case '<':return V(a.value<b.value);case '<=':return V(a.value<=b.value);case '===':return V(a.value===b.value);case '!==':return V(a.value!==b.value);default:return H('未知演算')}}
+   case 'mul':{const a=value(node.left),b=value(node.right);if(a.kind!=='value'||b.kind!=='value')return H('積の型不明');const v=a.value*b.value;return Number.isSafeInteger(v)?V(v):H('数値上限')}
+   case 'call':{const a=value(node.input),f=program.find(f=>f.name===node.name);return f&&!stack.includes(f.name)&&a.kind==='value'&&Number.isSafeInteger(a.value)?run(f.body,a.value,[...stack,f.name]):H('未知または循環依存')}
+   default:return H('未知AST');
+  }
+ }
+ const f=program.find(f=>f.name===c.entry);return f?run(f.body,input,[f.name]):H('対象関数不明');
+}
+function expression(n,arg){
+ switch(n.op){case 'arg':return arg;case 'const':return String(n.value);case 'cmp':return expression(n.left,arg)+' '+({'===':'==','!==':'!='}[n.operator]||n.operator)+' '+expression(n.right,arg);case 'mul':return expression(n.left,arg)+' * '+expression(n.right,arg);case 'call':return n.name+'('+expression(n.input,arg)+')';default:return '?'}
+}
+function bodyLines(n,arg,indent='    '){
+ if(n.op==='if')return [indent+'if '+expression(n.test,arg)+':',...bodyLines(n.yes,arg,indent+'    '),...bodyLines(n.no,arg,indent)];
+ if(n.op==='throw')return [indent+'raise ValueError("'+n.code+'")'];
+ return [indent+'return '+expression(n,arg)];
+}
+function renderFunction(c,f){const imports=c.id==='call'&&f.name===c.entry?['from rules import eligible_count','']:[];return [...imports,'def '+f.name+'('+f.arg+'): ',...bodyLines(f.body,f.arg)].join('\n')+'\n'}
+function depNames(n,out=new Set()){if(n.op==='call')out.add(n.name);for(const v of Object.values(n))if(v&&typeof v==='object')depNames(v,out);return out}
+function parseRequirement(raw,c){
+ if(typeof raw!=='string'||(typeof raw.isWellFormed==='function'?!raw.isWellFormed():/[\uD800-\uDFFF]/u.test(raw))||raw.length>600||!raw.trim())return {ok:false,reason:'要件を入力してください。600文字以内です。'};
+ const s=raw.normalize('NFKC').trim().replace(/[。！!]+$/u,'');
+ if(s.startsWith('{')){
+  const m=/^\{\s*"case"\s*:\s*"(boundary|exception|unit|call)"\s*,\s*"intent"\s*:\s*"repair"\s*\}$/u.exec(s);
+  if(!m)return {ok:false,reason:'型付き入力は例示の2項目のみ。余分・重複・未知の項目は拒否します。'};
+  if(m[1]!==c.id)return {ok:false,reason:'選択中の実験と型付きの対象が異なります。対象を明示して選び直してください。'};
+  return {ok:true,mode:'型付き',normalized:s}
+ }
+ if(/^(?:[「『"'“]|もし|仮に)|(?:ではなく|しないで|しなくて|修正不要|やめて|公開|送信|実行|削除|引用|と言った|という文|と書いて)/u.test(s))return {ok:false,reason:'否定・引用・複合・外部操作は受け付けません。肯定の修復指示を1つ指定してください。'};
+ if(c.phrases.includes(s))return {ok:true,mode:'限定自然文',normalized:s};
+ return {ok:false,reason:'この合成課題に対応する明確な要件に絞れません。例文または型付きJSONを選んでください。'};
+}
+function targets(n,mode,path=[],out=[]){
+ if(n.op===mode)out.push({path,original:mode==='cmp'?n.operator:n.value});
+ for(const [k,v] of Object.entries(n))if(v&&typeof v==='object')targets(v,mode,[...path,k],out);return out;
+}
+function getNode(tree,path){return path.reduce((q,k)=>q[k],tree)}
+function construct(c){
+ const idx=c.functions.findIndex(f=>f.name===c.entry),f=c.functions[idx],list=targets(f.body,c.mutation),values=c.mutation==='cmp'?['<','<=','>','>=','===','!==']:c.values;
+ let tried=0,accepted=[];
+ for(const t of list)for(const x of values){if(x===t.original)continue;
+  const p=clone(c.functions),n=getNode(p[idx].body,t.path);if(c.mutation==='cmp')n.operator=x;else n.value=x;tried++;
+  if(c.search.every(test=>equal(evaluate(c,p,test.input),test.expected)))accepted.push({p,original:t.original,replacement:x});
+ }
+ if(accepted.length!==1)return {ok:false,tried,accepted:accepted.length};
+ const v=accepted[0],before=renderFunction(c,f),after=renderFunction(c,v.p[idx]);const old=before.trimEnd().split('\n'),fresh=after.trimEnd().split('\n');let edits=0,lines=['--- a/'+f.file,'+++ b/'+f.file,'@@ -1,'+old.length+' +1,'+fresh.length+' @@'];
+ for(let i=0;i<old.length;i++){if(old[i]===fresh[i])lines.push(' '+old[i]);else{edits++;lines.push('-'+old[i],'+'+fresh[i]);}}
+ if(edits!==1||old.length!==fresh.length)return {ok:false,tried,accepted:accepted.length};
+ return {ok:true,program:v.p,tried,accepted:accepted.length,patch:lines.join('\n')+'\n',original:v.original,replacement:v.replacement,before,after};
+}
+function negativeTests(c){
+ const phrase=c.phrases[0];return [
+  {label:'否定された指示',pass:()=>!parseRequirement('修正しないでください。'+phrase,c).ok},
+  {label:'引用した指示',pass:()=>!parseRequirement('「'+phrase+'」',c).ok},
+  {label:'外部送信を追加',pass:()=>!parseRequirement(phrase+'、外部へ送信して',c).ok},
+  {label:'別実験への要求',pass:()=>!parseRequirement(cases.find(x=>x.id!==c.id).phrases[0],c).ok},
+  {label:'入力範囲外',pass:()=>evaluate(c,c.functions,c.range[1]+1).kind==='hold'}
+ ];
+}
+let selected=cases[0],revision=0,phase='idle',analysis=null,candidate=null,results=[],negative=[],approved=null,runSerial=0,statusText='要件の解析を始めてください。',statusClass='';
+const steps=[['要件固定','対象と意図'],['関連コード','依存・ファイル'],['候補生成','1箇所の変更'],['自動テスト','前後・回帰・負例'],['明示確認','差分と報告を保存']];
+function setStatus(text,cl=''){statusText=text;statusClass=cl;$('status').textContent=text;$('status').className='status'+(cl?' '+cl:'')}
+function invalidate(reason='要件の解析を始めてください。',hold=false){
+ revision++;runSerial++;phase=hold?'hold':'idle';analysis=null;candidate=null;results=[];negative=[];approved=null;$('review').checked=false;setStatus(reason,hold?'hold':'');render();
+}
+function fillExample(kind='natural'){
+ $('request').value=kind==='typed'?JSON.stringify({case:selected.id,intent:'repair'}):selected.phrases[0];invalidate('例文を入力しました。要件の解析へ進めます。');
+}
+function selectCase(c){selected=c;fillExample();renderCases();renderSources();$('helpText').textContent=c.requirement+' 例: 「'+c.phrases.join('」 / 「')+'」 型付き: '+JSON.stringify({case:c.id,intent:'repair'});}
+function renderCases(){
+ $('caseList').replaceChildren();
+ cases.forEach((c,i)=>{const b=make('button','','case');b.type='button';b.dataset.case=c.id;b.setAttribute('aria-pressed',String(c===selected));b.append(make('span','0'+(i+1)+' / '+c.icon,'case-num'),make('strong',c.title),make('small',c.subtitle));b.addEventListener('click',()=>selectCase(c));$('caseList').append(b)});
+}
+function renderSources(){
+ const graph=$('graph');graph.replaceChildren();
+ const root=make('span',selected.entry+'('+selected.arg+')','node target');graph.append(root);
+ for(const dep of depNames(selected.functions[0].body)){graph.append(make('span','→','edge'),make('span',dep+'()','node'))}
+ if(!depNames(selected.functions[0].body).size)graph.append(make('span','→','edge'),make('span','局所演算','node'));
+ const files=$('files');files.replaceChildren();
+ for(const f of selected.functions){const h=make('div','','file-head');h.append(make('span',f.file),make('span',f.name===selected.entry?'候補対象':'読取専用依存'));const pre=make('pre',renderFunction(selected,f));pre.tabIndex=0;files.append(h,pre);}
+}
+function renderSteps(){
+ const levels={idle:-1,hold:-1,analyzed:1,candidate:2,testing:3,tested:3,approved:4,failed:3,cancelled:-1},lv=levels[phase]??-1;
+ $('steps').replaceChildren();steps.forEach((s,i)=>{const li=make('li');let state='待機';
+  if(phase==='hold'&&i===0){li.className='hold';state='保留'}else if(i<=lv){if(i===3&&phase==='testing'){li.className='current';state='実行中'}else if(i===3&&phase==='failed'){li.className='hold';state='失敗'}else{li.className='done';state='完了'}}else if(i===lv+1&&phase!=='hold'&&phase!=='cancelled'){li.className='current';state='次へ'}
+  const name=make('div');name.append(make('strong',s[0]),make('small',s[1],'small'));li.append(make('b',String(i+1)),name,make('span',state));$('steps').append(li)});
+}
+function renderPlan(){
+ const p=$('plan');p.replaceChildren();if(!analysis){p.append(make('li','要件解析後に表示します。'));return;}
+ for(const text of ['目的: '+selected.requirement,'入力範囲: '+selected.unit,'対象: '+selected.entry+' / '+selected.file,'候補探索: '+(selected.mutation==='cmp'?'比較演算子を1つ選ぶ':'数値定数を1つ変更')+'。他ファイルは読取専用。','探索例 '+selected.search.length+' 件と、別の回帰・要求テストで確認する。'])p.append(make('li',text));
+}
+function renderDiff(){
+ const d=$('diff');d.replaceChildren();
+ if(!candidate){d.textContent='未生成';$('candidateNote').textContent='元コードは変更されません。';return;}
+ for(const line of candidate.patch.trimEnd().split('\n')){const sp=make('span',line,line.startsWith('+++')||line.startsWith('+')?'plus':line.startsWith('---')||line.startsWith('-')?'minus':'');d.append(sp,document.createTextNode('\n'));}
+ $('candidateNote').textContent='候補探索 '+candidate.tried+' 通り / 条件一致 '+candidate.accepted+' 件。1箇所のみ。独立テストは別工程です。'
+}
+function tag(label,pass){return make('span',label+' '+(pass?'✓':'×'),'tag '+(pass?'pass':'fail'))}
+function renderTests(){
+ const t=$('testRows');t.replaceChildren();
+ if(!results.length&&!negative.length){t.append(make('p','結果はここに表示されます。未測定の状態は点数に含めません。','empty'));return;}
+ for(const r of results){const row=make('div','','testrow'),content=make('div'),tags=make('div','','tags');content.append(make('p',r.group+' · '+r.label+'  ['+r.input+']'),make('small','期待 '+fmt(r.expected)+' / 前 '+fmt(r.before)+' / 後 '+fmt(r.after)));tags.append(tag('前',r.beforePass),tag('後',r.afterPass));row.append(content,tags);t.append(row);}
+ for(const r of negative){const row=make('div','','testrow'),content=make('div'),tags=make('div','','tags');content.append(make('p','負例 · '+r.label),make('small','実際の拒否判定'));tags.append(tag('拒否',r.pass));row.append(content,tags);t.append(row);}
+}
+function renderScores(){
+ const done=phase==='tested'||phase==='approved'||phase==='failed',n=results.length,total=selected.tests.length;
+ const count=key=>results.filter(t=>t[key]).length,reg=results.filter(t=>t.group==='回帰'),regN=selected.tests.filter(t=>t.group==='回帰').length;
+ const measured=n>0;
+ $('beforeScore').textContent=measured?count('beforePass')+'/'+total:'—';$('afterScore').textContent=measured?count('afterPass')+'/'+total:'—';
+ $('beforeSub').textContent=done?'合成テスト':measured?'実行中':'未測定';$('afterSub').textContent=done?'合成テスト':measured?'実行中':'未測定';
+ $('regScore').textContent=reg.length?reg.filter(t=>t.afterPass).length+'/'+regN:'—';$('negScore').textContent=negative.length?negative.filter(t=>t.pass).length+'/'+negativeTests(selected).length:'—';
+ $('scoreNote').textContent=done?'対象の合成テスト結果です。正式SWE-benchは未測定。':phase==='testing'?'テスト中。未実行行はまだ合格にしません。':'候補生成後、自動テストを実行してください。';
+ const nt=total+negativeTests(selected).length,passed=n+negative.length,pct=Math.round(passed*100/nt);
+ $('progress').value=pct;$('testProgress').setAttribute('aria-valuenow',String(pct));$('progressText').textContent=phase==='testing'?passed+'/'+nt+' 件実行':done?passed+'/'+nt+' 件完了':'未実行';
+}
+function candidateIdentity(){return candidate?JSON.stringify({revision,case:selected.id,request:analysis?.normalized,patch:candidate.patch,results,negative}):null}
+function render(){
+ renderSteps();renderPlan();renderDiff();renderTests();renderScores();
+ $('status').textContent=statusText;$('status').className='status'+(statusClass?' '+statusClass:'');
+ $('generate').disabled=phase!=='analyzed';$('run').disabled=phase!=='candidate';$('cancel').disabled=!['analyzed','candidate','testing','tested','failed','approved'].includes(phase);
+ $('review').disabled=phase!=='tested';$('approve').disabled=phase!=='tested'||!$('review').checked;
+ const enabled=phase==='approved'&&approved?.identity===candidateIdentity();
+ $('savePatch').disabled=!enabled;$('saveReport').disabled=!enabled;
+ $('confirmState').textContent=enabled?'確定ID '+approved.id+' · 差分保存可能（未適用）':'未確定・保存できません';
+}
+$('request').addEventListener('input',()=>invalidate('入力が変わりました。旧結果と確認を失効しました。'));
+$('example').addEventListener('click',()=>fillExample());$('typed').addEventListener('click',()=>fillExample('typed'));
+$('reset').addEventListener('click',()=>fillExample());$('review').addEventListener('change',render);
+$('analyze').addEventListener('click',()=>{
+ invalidate('要件を調べています。');
+ const a=parseRequirement($('request').value,selected);
+ if(!a.ok){phase='hold';setStatus(a.reason,'hold');render();return;}
+ analysis=a;phase='analyzed';setStatus(a.mode+'として要件を固定: '+selected.requirement+' 関連コードを確認してください。','good');render();
+});
+$('generate').addEventListener('click',()=>{
+ if(phase!=='analyzed'||!analysis)return;
+ const result=construct(selected);if(!result.ok){phase='hold';setStatus('一意の候補がありません。探索 '+result.tried+' 通り、条件一致 '+result.accepted+' 件。保存しません。','hold');render();return;}
+ candidate=result;phase='candidate';setStatus('1箇所の修正候補を生成しました。自動テストで実際に確かめてください。','good');render();
+});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$('run').addEventListener('click',async()=>{
+ if(phase!=='candidate'||!candidate)return;
+ const serial=++runSerial,c=selected,p=candidate.program;results=[];negative=[];phase='testing';setStatus('修正前と候補を同じ期待値で評価しています。');render();
+ for(const test of c.tests){await sleep(28);if(serial!==runSerial)return;const before=evaluate(c,c.functions,test.input),after=evaluate(c,p,test.input);results.push({...test,before,after,beforePass:equal(before,test.expected),afterPass:equal(after,test.expected)});render();}
+ for(const test of negativeTests(c)){await sleep(28);if(serial!==runSerial)return;negative.push({label:test.label,pass:test.pass()});render();}
+ if(serial!==runSerial)return;
+ const good=results.every(x=>x.afterPass)&&negative.every(x=>x.pass);phase=good?'tested':'failed';$('review').checked=false;
+ setStatus(good?'全ての限定テストを通過しました。差分を読み、確認した場合だけ確定してください。':'検証失敗。候補は保存できません。失敗したテストを確認してください。',good?'good':'hold');render();
+});
+$('cancel').addEventListener('click',()=>{invalidate('取り消しました。候補・テスト結果・確認を破棄しました。');phase='cancelled';render();});
+$('approve').addEventListener('click',()=>{
+ if(phase!=='tested'||!$('review').checked||!candidate||!results.every(x=>x.afterPass)||!negative.every(x=>x.pass))return;
+ approved={identity:candidateIdentity(),id:'LAB-'+String(revision).padStart(4,'0')};phase='approved';setStatus('この合成差分を確定しました。明示ダウンロードのみ可能です。','good');render();
+});
+function download(name,type,data){
+ if(phase!=='approved'||approved?.identity!==candidateIdentity())return;
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),250);setStatus(name+' をダウンロードに渡しました。元コードへの適用は行っていません。','good');
+}
+$('savePatch').addEventListener('click',()=>download('pink-lab-'+selected.id+'.patch','text/plain;charset=utf-8',candidate.patch));
+$('saveReport').addEventListener('click',()=>download('pink-lab-'+selected.id+'-results.json','application/json;charset=utf-8',JSON.stringify({format:'pink-engineering-lab/1',scope:'synthetic educational only',case:selected.id,requirement:selected.requirement,request:analysis.normalized,confirmation:approved.id,patch:candidate.patch,results,negative,officialSweBench:'unmeasured',applied:false,executedUserCode:false},null,2)+'\n'));
+selectCase(selected);
+})();
+</script>
+</body>
+</html>
