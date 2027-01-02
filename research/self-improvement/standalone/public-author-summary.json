@@ -1,0 +1,302 @@
+{
+  "checks": 6461,
+  "schemaCases": 78,
+  "schemaValid": 7,
+  "schemaHOLD": 71,
+  "trap": 0,
+  "wasm": 0,
+  "invalidOptions": 5,
+  "sourcePinsUnchanged": true,
+  "independent": "NOT_RUN",
+  "scope": "public standalone author synthetic fixture; independent blind evaluation not performed on this variant",
+  "scenarios": [
+    {
+      "name": "full",
+      "stop": "FIXED_FINITE_GOAL",
+      "baseline": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 36,
+          "total": 36
+        },
+        "verify": {
+          "correct": 33,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "rounds": 6,
+      "attempts": 306,
+      "accepted": 6,
+      "rejected": 300,
+      "metrics": {
+        "evaluations": 25740,
+        "astNodes": 110018,
+        "coreCalls": 4004
+      }
+    },
+    {
+      "name": "equal-output-ambiguity",
+      "stop": "AMBIGUOUS_CANDIDATES",
+      "baseline": {
+        "train": {
+          "correct": 0,
+          "total": 2
+        },
+        "verify": {
+          "correct": 0,
+          "total": 2
+        },
+        "regression": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 0,
+          "total": 2
+        },
+        "verify": {
+          "correct": 0,
+          "total": 2
+        },
+        "regression": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "rounds": 1,
+      "attempts": 18,
+      "accepted": 0,
+      "rejected": 18,
+      "metrics": {
+        "evaluations": 114,
+        "astNodes": 1194,
+        "coreCalls": 0
+      }
+    },
+    {
+      "name": "different-output-ambiguity",
+      "stop": "AMBIGUOUS_CANDIDATES",
+      "baseline": {
+        "train": {
+          "correct": 1,
+          "total": 3
+        },
+        "verify": {
+          "correct": 1,
+          "total": 3
+        },
+        "regression": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 1,
+          "total": 3
+        },
+        "verify": {
+          "correct": 1,
+          "total": 3
+        },
+        "regression": {
+          "correct": 2,
+          "total": 2
+        }
+      },
+      "rounds": 1,
+      "attempts": 4,
+      "accepted": 0,
+      "rejected": 4,
+      "metrics": {
+        "evaluations": 40,
+        "astNodes": 280,
+        "coreCalls": 0
+      }
+    },
+    {
+      "name": "duplicate",
+      "stop": "FIXED_FINITE_GOAL",
+      "baseline": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 36,
+          "total": 36
+        },
+        "verify": {
+          "correct": 33,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "rounds": 6,
+      "attempts": 327,
+      "accepted": 6,
+      "rejected": 321,
+      "metrics": {
+        "evaluations": 25740,
+        "astNodes": 110018,
+        "coreCalls": 4004
+      }
+    },
+    {
+      "name": "round-cap",
+      "stop": "ROUND_LIMIT",
+      "baseline": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 14,
+          "total": 36
+        },
+        "verify": {
+          "correct": 11,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "rounds": 1,
+      "attempts": 102,
+      "accepted": 1,
+      "rejected": 101,
+      "metrics": {
+        "evaluations": 8730,
+        "astNodes": 35013,
+        "coreCalls": 1358
+      }
+    },
+    {
+      "name": "candidate-cap",
+      "stop": "CANDIDATE_BUDGET",
+      "baseline": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "rounds": 1,
+      "attempts": 1,
+      "accepted": 0,
+      "rejected": 1,
+      "metrics": {
+        "evaluations": 90,
+        "astNodes": 347,
+        "coreCalls": 14
+      }
+    },
+    {
+      "name": "budget-abort-eligible",
+      "stop": "CANDIDATE_BUDGET",
+      "baseline": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "final": {
+        "train": {
+          "correct": 8,
+          "total": 36
+        },
+        "verify": {
+          "correct": 6,
+          "total": 33
+        },
+        "regression": {
+          "correct": 21,
+          "total": 21
+        }
+      },
+      "rounds": 1,
+      "attempts": 10,
+      "accepted": 0,
+      "rejected": 10,
+      "metrics": {
+        "evaluations": 900,
+        "astNodes": 3470,
+        "coreCalls": 140
+      }
+    }
+  ],
+  "publicCpuSortAuthorChecks": 64
+}
