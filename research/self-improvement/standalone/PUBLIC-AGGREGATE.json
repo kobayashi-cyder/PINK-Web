@@ -1,0 +1,13 @@
+{
+  "schema": "public-aggregate-only/1",
+  "description": "Separate synthetic known-baseline research, not an independent score for the public example",
+  "knownBaselineCases": 398,
+  "proposedImprovementTasks": 18,
+  "baselineDifferencesObserved": 0,
+  "implementedCandidateCount": 0,
+  "adoptedCandidateCount": 0,
+  "stopReason": "NO_IMPLEMENTED_CANDIDATE_NO_PROGRESS",
+  "productionModified": false,
+  "rawRecordsIncluded": false,
+  "relatedSourceIncluded": false
+}
