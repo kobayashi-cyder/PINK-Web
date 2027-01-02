@@ -1,0 +1,82 @@
+{
+  "scope": "public standalone educational DSL plus synthetic author data; no independent blind fixtures, raw related research, private Full code, WASM binary, credentials, private paths, personal data, internal access references",
+  "fileCount": 13,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3195,
+      "sha256": "2c03ca8101e541a0adb8086d11789e2d520fc18b242c1e4215ff4b5c647c9df7"
+    },
+    {
+      "path": "PUBLIC-AGGREGATE.json",
+      "bytes": 469,
+      "sha256": "eeb4a2270b2919be213db05367cf34bd108524a41aa8c0a53a26ef83f3b62e69"
+    },
+    {
+      "path": "public-author-summary.json",
+      "bytes": 5914,
+      "sha256": "ab5960f1978f6cbfa723d954fd14ed1f87ecd4499e92052f2dfca892ac4f3c4a"
+    },
+    {
+      "path": "public-cpu-sort.cjs",
+      "bytes": 2410,
+      "sha256": "3e725b7a47152f83e707058798a93e19c7a695dd2875a7fe037ca9704a08d180"
+    },
+    {
+      "path": "pink-self-improvement02.cjs",
+      "bytes": 17066,
+      "sha256": "0ab7ea9b152a3f0bdee6b0b95a1628dee3e4bee454e0e719063ce32fdb1b751c"
+    },
+    {
+      "path": "qa-public-cpu-sort.cjs",
+      "bytes": 1723,
+      "sha256": "c1bb4326970459cf9bc3d935461043cb2f5b2b089ff8b1437d81340b60b65c1c"
+    },
+    {
+      "path": "qa-self-improvement02.cjs",
+      "bytes": 7306,
+      "sha256": "a8dbc12b1134c92fac188683b4e50c8b8fe647612bb1c8466153968c7591adb8"
+    },
+    {
+      "path": "make-fixtures.py",
+      "bytes": 4451,
+      "sha256": "05053addcbed35f738c7dafb528f40406184d5d1ea3b827a6200b3f6eb53386f"
+    },
+    {
+      "path": "fixed-train.json",
+      "bytes": 4057,
+      "sha256": "c97607e3299b25903480fb5506b5a6bc68b06e27e42c313f1595fcaffd93040f"
+    },
+    {
+      "path": "fixed-verify.json",
+      "bytes": 3855,
+      "sha256": "80181b45db1307882f161fe45bd748c3db8b2fffa50174269f12a0ce6d8060fc"
+    },
+    {
+      "path": "fixed-regression.json",
+      "bytes": 2362,
+      "sha256": "2589e946f20f829a14c92abca6c66fe0c41f20f62956c62f3597ea34fb0109fc"
+    },
+    {
+      "path": "fixed-ambiguity.json",
+      "bytes": 795,
+      "sha256": "cc2a555c6fdfb3013ecc58693b7dc0fd5f5289015aa8cf778b2df64f75fc18fa"
+    },
+    {
+      "path": "fixed-mixed.json",
+      "bytes": 1066,
+      "sha256": "5e8b2a0891ccd57199026b1f4b17d574f52aa1628fcd67f1b2230f88361a7959"
+    }
+  ],
+  "patternReview": {
+    "absolute-private-path": 0,
+    "email": 0,
+    "credential-token": 0,
+    "personal-name": 0,
+    "ads-id": 0,
+    "internal-library-reference": 0
+  },
+  "publicVariantAuthorChecks": 6461,
+  "publicCpuAdapterAuthorChecks": 64,
+  "independentBlindEvaluation": "NOT_RUN_ON_PUBLIC_VARIANT"
+}
